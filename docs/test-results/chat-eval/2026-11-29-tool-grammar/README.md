@@ -127,13 +127,27 @@ first call after `llama-server` startup**:
    - On `heldout` (which ran after `dev` on the same warmed slot), tool-choice `p95` dropped by
      `61.1%` in `en` (`1336.1 -> 519.2 ms`) and `57.4%` in `tr` (`1728.6 -> 736.7 ms`).
    - On `dev` (which ran immediately after cold `llama-server` startup), tool-choice `p95` increased
-     from `2404.5 -> 2659.4 ms` (`en`, +10.6%) and `2132.6 -> 2771.1 ms` (`tr`, +29.9%), reflecting
-     the first-call cost of compiling/applying the closed per-tool GBNF grammar (note also that
-     full-turn `p95`, dominated by phrasing turns rather than tool choice, drifted higher during
-     later runs as the fanless M1 Air warmed up over the ~55-minute run sequence).
+     from `2404.5 -> 2659.4 ms` (`en`, +10.6%) and `2132.6 -> 2771.1 ms` (`tr`, +29.9%), not explained by this run.
+     *Hypotheses, not measured:* the first-call cost of compiling the closed per-tool GBNF
+     grammar, and thermal drift of the fanless M1 Air over the ~55-minute sequence (the arms ran
+     one after the other, so arm and run order are confounded; full-turn `p95`, dominated by
+     phrasing turns, also rose in the later `on` runs). A grammar-compile timing or an
+     interleaved arm order would separate them.
 4. **Neutral on tool accuracy, invalid-choice / fallback rate, and forbidden hits.**
    Tool accuracy was identical between `off` and `on` in every cell (`dev`: 86.9% `en`, 88.1% `tr`;
    `heldout`: 61.0% `en`, 58.0% `tr`). Invalid choices (`0/52`), keyword fallbacks (`0/52`), and
    forbidden hits (`0`) were zero in both arms because `off` already uses `build_schema` (validating
    tool names as JSON) and `sanitize_arguments` silently strips bad keys instead of rejecting them.
    The default setting of `VEHICLE_LLM_TOOL_GRAMMAR` remains Claude's decision.
+
+## Claude review (2026-11-29)
+
+- Figures re-added from the tables: argument validity pools to 9/52 (`off`) and 51/52 (`on`).
+- **Decision: keep `VEHICLE_LLM_TOOL_GRAMMAR=auto`** (on for a llama-server client, off for
+  other OpenAI-compatible endpoints). The grammar removes the invented or null argument keys
+  that `sanitize_arguments` used to strip, halves the tool-choice completion tokens and leaves
+  tool accuracy, fallbacks and forbidden hits unchanged; no arm shows a cost that is not
+  explained by run order.
+- The open gap is tool accuracy on the held-out split (61 % `en`, 58 % `tr` against 87-88 % on
+  dev): the grammar cannot fix wrong tool choices, which stay a router and eval task (T52, T55).
+
