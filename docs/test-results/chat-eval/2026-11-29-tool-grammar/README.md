@@ -1,7 +1,7 @@
 # 2026-11-29 — T59 Tool-Choice GBNF Grammar Measurement (`off` vs. `on`)
 
-`Provenance: synthetic` (8 synthetic demo rides in the local demo data set; no real ride or GPS
-position data, D-033).
+`Provenance: synthetic` (8 synthetic demo rides in the local demo data set, from a local log, not
+committed; no real ride or GPS position data, D-033).
 
 Measures the effect of the closed per-tool JSON-schema grammar compiled by `llama-server`
 (`planner.build_grammar_schema`, merged in `vehicle-server#125`, switch and telemetry added in
@@ -54,7 +54,9 @@ uv run vehicle-server chat-eval \
 ```
 
 Compact aggregate JSON (no raw `answer` fields, no held-out item text): [`summary.json`](summary.json).
-Raw per-run JSONs and Turkish logs were kept in `/tmp` outside git and deleted after aggregation (D-125).
+Raw per-run JSONs and Turkish logs were kept in `/tmp` outside git and deleted after aggregation (no raw model answers in public results pages: `AGENTS.base.md` section 3, "Public results pages", and D-033).
+
+Measured on `fef2cfd`, before the dev set grew to 207 items and before `85ae7f2`; not re-run on merged `main`.
 
 ---
 
@@ -67,21 +69,21 @@ latencies vary across the 3 repeats). All 12 runs exited 0 with **0** request er
 
 ### Dev Split (160 items / run; 3 cold runs pooled)
 
-| Arm | Locale | Tool acc | LLM tool-choice calls / run | Arg validity (`args_unchanged`) | Invalid / fallback | Forbidden hits | Tool-choice latency p50 / p95 (`k=3` pooled) | Tool-choice tokens / run (prompt + cached / completion) |
+| Arm | Locale | Tool acc | LLM tool-choice calls / run | Arg validity (`args_unchanged`) | Invalid / fallback | Forbidden hits | Tool-choice latency p50 / p95 (effective n = distinct calls, each repeated 3x) | Tool-choice tokens / run (prompt + cached / completion) |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| `off` | `en` | 86.9% (139/160) | 17 | **23.5%** (4/17) | 0 / 0 (0.0%) | 0 | 684.8 / 2404.5 ms (`n=51`) | 1224 + 9054 / **442** |
-| `on` | `en` | 86.9% (139/160) | 17 | **100.0%** (17/17) | 0 / 0 (0.0%) | 0 | 541.9 / 2659.4 ms (`n=51`) | 1224 + 9054 / **250** |
-| `off` | `tr` | 88.1% (141/160) | 15 | **13.3%** (2/15) | 0 / 0 (0.0%) | 0 | 701.6 / 2132.6 ms (`n=45`) | 1174 + 7843 / **445** |
-| `on` | `tr` | 88.1% (141/160) | 15 | **93.3%** (14/15) | 0 / 0 (0.0%) | 0 | 649.5 / 2771.1 ms (`n=45`) | 1174 + 7843 / **241** |
+| `off` | `en` | 86.9% (139/160) | 17 | **23.5%** (4/17) | 0 / 0 (0.0%) | 0 | 684.8 / 2404.5 ms (`n=17` distinct calls x 3) | 1224 + 9054 / **442** |
+| `on` | `en` | 86.9% (139/160) | 17 | **100.0%** (17/17) | 0 / 0 (0.0%) | 0 | 541.9 / 2659.4 ms (`n=17` distinct calls x 3) | 1224 + 9054 / **250** |
+| `off` | `tr` | 88.1% (141/160) | 15 | **13.3%** (2/15) | 0 / 0 (0.0%) | 0 | 701.6 / 2132.6 ms (`n=15` distinct calls x 3) | 1174 + 7843 / **445** |
+| `on` | `tr` | 88.1% (141/160) | 15 | **93.3%** (14/15) | 0 / 0 (0.0%) | 0 | 649.5 / 2771.1 ms (`n=15` distinct calls x 3) | 1174 + 7843 / **241** |
 
 ### Frozen Held-Out Split (100 items / run; 3 cold runs pooled; scored only)
 
-| Arm | Locale | Tool acc | LLM tool-choice calls / run | Arg validity (`args_unchanged`) | Invalid / fallback | Forbidden hits | Tool-choice latency p50 / p95 (`k=3` pooled) | Tool-choice tokens / run (prompt + cached / completion) |
+| Arm | Locale | Tool acc | LLM tool-choice calls / run | Arg validity (`args_unchanged`) | Invalid / fallback | Forbidden hits | Tool-choice latency p50 / p95 (effective n = distinct calls, each repeated 3x) | Tool-choice tokens / run (prompt + cached / completion) |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| `off` | `en` | 61.0% (61/100) | 13 | **7.7%** (1/13) | 0 / 0 (0.0%) | 0 | 626.1 / 1336.1 ms (`n=39`) | 217 + 7282 / **309** |
-| `on` | `en` | 61.0% (61/100) | 13 | **100.0%** (13/13) | 0 / 0 (0.0%) | 0 | 387.8 / 519.2 ms (`n=39`) | 217 + 7282 / **147** |
-| `off` | `tr` | 58.0% (58/100) | 7 | **28.6%** (2/7) | 0 / 0 (0.0%) | 0 | 669.6 / 1728.6 ms (`n=21`) | 184 + 3921 / **186** |
-| `on` | `tr` | 58.0% (58/100) | 7 | **100.0%** (7/7) | 0 / 0 (0.0%) | 0 | 547.3 / 736.7 ms (`n=21`) | 184 + 3921 / **80** |
+| `off` | `en` | 61.0% (61/100) | 13 | **7.7%** (1/13) | 0 / 0 (0.0%) | 0 | 626.1 / 1336.1 ms (`n=13` distinct calls x 3) | 217 + 7282 / **309** |
+| `on` | `en` | 61.0% (61/100) | 13 | **100.0%** (13/13) | 0 / 0 (0.0%) | 0 | 387.8 / 519.2 ms (`n=13` distinct calls x 3) | 217 + 7282 / **147** |
+| `off` | `tr` | 58.0% (58/100) | 7 | **28.6%** (2/7) | 0 / 0 (0.0%) | 0 | 669.6 / 1728.6 ms (`n=7` distinct calls x 3) | 184 + 3921 / **186** |
+| `on` | `tr` | 58.0% (58/100) | 7 | **100.0%** (7/7) | 0 / 0 (0.0%) | 0 | 547.3 / 736.7 ms (`n=7` distinct calls x 3) | 184 + 3921 / **80** |
 
 ### Per-Run Latency Summary (All 12 Runs, Source: `summary.json`)
 
@@ -105,9 +107,8 @@ latencies vary across the 3 repeats). All 12 runs exited 0 with **0** request er
 ## Reading: Does the Grammar Help, Hurt, or Do Nothing?
 
 The measured effect of `VEHICLE_LLM_TOOL_GRAMMAR=on` vs. `off` on `qwen2.5-1.5b-instruct-q4_k_m` is
-**mixed — strongly positive on argument cleanliness, completion tokens, and warm tool-choice latency,
-neutral on tool accuracy and invalid/fallback rate, with a small cold-start p95 overhead on the
-first call after `llama-server` startup**:
+**mixed: strongly positive on argument cleanliness and completion tokens, not conclusive on
+latency, neutral on tool accuracy and invalid/fallback rate**:
 
 1. **Helps — Argument validity rises from 17.3% (9/52) to 98.1% (51/52) across all suites/locales.**
    With `off`, the 1.5B model frequently emits invented or null-valued argument keys that
@@ -120,16 +121,19 @@ first call after `llama-server` startup**:
    completion tokens per run fall from `442 -> 250` (`dev en`, -43.4%), `445 -> 241` (`dev tr`,
    -45.8%), `309 -> 147` (`heldout en`, -52.4%), and `186 -> 80` (`heldout tr`, -57.0%). Prompt and
    cache tokens are byte-identical (`1224+9054`, `1174+7843`, `217+7282`, `184+3921`).
-3. **Helps on warm tool-choice latency; slight cold-start p95 overhead on dev.**
+3. **Latency: not conclusive (arm order confounded, repeats of identical calls).**
+   The effective sample is 17/15/13/7 distinct tool-choice calls repeated 3 times (not 51/45/39/21
+   independent samples). The same configuration measured 328.7 / 320.4 ms p50 in
+   2026-11-29-router-split (arm A), so differences below about 40% are within run-to-run noise.
    - Median (`p50`) tool-choice latency improved in all four cells: `dev en` `684.8 -> 541.9 ms`
      (-20.9%), `dev tr` `701.6 -> 649.5 ms` (-7.4%), `heldout en` `626.1 -> 387.8 ms` (-38.1%),
      `heldout tr` `669.6 -> 547.3 ms` (-18.3%).
    - On `heldout` (which ran after `dev` on the same warmed slot), tool-choice `p95` dropped by
      `61.1%` in `en` (`1336.1 -> 519.2 ms`) and `57.4%` in `tr` (`1728.6 -> 736.7 ms`).
    - On `dev` (which ran immediately after cold `llama-server` startup), tool-choice `p95` increased
-     from `2404.5 -> 2659.4 ms` (`en`, +10.6%) and `2132.6 -> 2771.1 ms` (`tr`, +29.9%), not explained by this run.
+     from `2404.5 -> 2659.4 ms` (`en`, +10.6%) and `2132.6 -> 2771.1 ms` (`tr`, +29.9%), unexplained; run order is only a hypothesis.
      *Hypotheses, not measured:* the first-call cost of compiling the closed per-tool GBNF
-     grammar, and thermal drift of the fanless M1 Air over the ~55-minute sequence (the arms ran
+     grammar, and thermal drift of the fanless M1 Air over the ~55-minute sequence (from a local log, not committed; the arms ran
      one after the other, so arm and run order are confounded; full-turn `p95`, dominated by
      phrasing turns, also rose in the later `on` runs). A grammar-compile timing or an
      interleaved arm order would separate them.
@@ -145,7 +149,7 @@ first call after `llama-server` startup**:
 - Figures re-added from the tables: argument validity pools to 9/52 (`off`) and 51/52 (`on`).
 - **Decision: keep `VEHICLE_LLM_TOOL_GRAMMAR=auto`** (on for a llama-server client, off for
   other OpenAI-compatible endpoints). The grammar removes the invented or null argument keys
-  that `sanitize_arguments` used to strip, halves the tool-choice completion tokens and leaves
+  that `sanitize_arguments` used to strip, reduces tool-choice completion tokens by 43-57% and leaves
   tool accuracy, fallbacks and forbidden hits unchanged; no arm shows a cost that is not
   explained by run order.
 - The open gap is tool accuracy on the held-out split (61 % `en`, 58 % `tr` against 87-88 % on
