@@ -99,7 +99,7 @@ All tools below are **proposed** read-only `vehicle-mcp` tools (strictly no writ
 
 ### Proposed Tool 1: `kg_signal_relations`
 
-- **Description (126 chars):** `Look up faults, alert rules, derived dependents and constants linked to one signal. Definitions only, not a diagnosis.`
+- **Description (118 chars):** `Look up faults, alert rules, derived dependents and constants linked to one signal. Definitions only, not a diagnosis.`
 - **Arguments:**
   - `signal` (`str`, required; `<= 80` chars: `Signal or topic name, e.g. coolant or COOLANT_TEMP.`)
   - `direction` (`str`, optional; enum `["up", "down", "unstable", "absent"]`; `Optional observed direction to filter matching symptoms.`)
@@ -117,16 +117,16 @@ All tools below are **proposed** read-only `vehicle-mcp` tools (strictly no writ
     ],
     "unconfirmed_signal_links": {
       "kind": "data_only",
-      "count": 5,
+      "count": 8,
       "related_signals": [{"id": "derived.coolant_rate", "label": "coolant rate", "unit": "degC/min"}]
     }
   }
   ```
-  *(Note: unconfirmed fault entries are aggregated into `unconfirmed_signal_links` as counts + related signals only — zero unconfirmed fault IDs or wording exposed.)*
+  *(Note: `count: 8` is derived from `faults/catalog.yaml`: `COL-001`..`COL-006`, `FUE-008` and `FUE-009` are the unconfirmed entries that need `did.COOLANT_TEMP`; `LUB-002` is displayable. Other example values are illustrative. Unconfirmed fault entries are aggregated into `unconfirmed_signal_links` as counts + related signals only — zero unconfirmed fault IDs or wording exposed.)*
 
 ### Proposed Tool 2: `kg_subsystem_overview`
 
-- **Description (129 chars):** `List observable signals, alert rules, anomaly residuals and displayable faults for one bike subsystem. Not a diagnosis.`
+- **Description (119 chars):** `List observable signals, alert rules, anomaly residuals and displayable faults for one bike subsystem. Not a diagnosis.`
 - **Arguments:**
   - `subsystem` (`str`, required; enum of the 14 `subsystems` from defs; `Subsystem name, e.g. cooling or charging.`)
   - `session_id` (`str`, optional; `Optional ride id to attach latest measured signal values.`)
@@ -137,18 +137,19 @@ All tools below are **proposed** read-only `vehicle-mcp` tools (strictly no writ
     "diagnosis": false,
     "subsystem": "charging",
     "signals": [{"id": "did.BATTERY_VOLTAGE", "label": "battery voltage", "unit": "V", "measured": {"min": 12.1, "mean": 13.9, "max": 14.3}}],
-    "residuals": ["charging.output_vs_rpm"],
+    "residuals": [],
+    "unconfirmed_residual_count": 1,
     "alert_rules": [{"id": "ALR-002", "class": "P1", "condition": "below", "threshold": 12.4, "unit": "V", "status": "PROVISIONAL"}],
     "displayable_fault_count": 0,
     "unconfirmed_fault_count": 5,
     "displayable_faults": []
   }
   ```
-  *(Totals reconcile: `displayable_fault_count + unconfirmed_fault_count = total entries in subsystem`, e.g. `0 + 5 = 5` for `charging`.)*
+  *(Rule: residuals are returned only when a displayable entry carries them; otherwise they appear only as a count (`unconfirmed_residual_count`). All 5 `charging` entries are unconfirmed, so the example returns no residual name. Totals reconcile: `displayable_fault_count + unconfirmed_fault_count = total entries in subsystem`, e.g. `0 + 5 = 5` for `charging`.)*
 
 ### Proposed Tool 3: `kg_explain_alert`
 
-- **Description (121 chars):** `Explain an in-ride alert rule: threshold, gates, linked signals, constants and displayable catalog causes. Not a diagnosis.`
+- **Description (123 chars):** `Explain an in-ride alert rule: threshold, gates, linked signals, constants and displayable catalog causes. Not a diagnosis.`
 - **Arguments:**
   - `rule_id` (`str`, required; `Alert rule id, e.g. ALR-001.`)
   - `session_id` (`str`, optional; `Optional ride id to include the ride's signal values.`)
