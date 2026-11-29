@@ -39,6 +39,25 @@ def check_refs(where, refs, goals):
             err(f"{where}: {r} is not a safety goal in safety/hara.yaml")
 
 
+def check_local_tests(where, tests):
+    """A test reference into this repo (`tools/...::name`) must name an existing test function.
+
+    References into other repos (a bare file name or another repo's path) are checked there
+    by the traceability matrix, not here.
+    """
+    for t in tests:
+        path, sep, name = str(t).partition("::")
+        if not path.startswith("tools/"):
+            continue
+        f = ROOT / path
+        if not sep or not name:
+            err(f"{where}: test {t!r} must be <path>::<test name>")
+        elif not f.is_file():
+            err(f"{where}: test file {path} does not exist")
+        elif not re.search(rf"^\s*def {re.escape(name)}\(", f.read_text(encoding="utf-8"), re.M):
+            err(f"{where}: {path} has no test {name}")
+
+
 def need(where, d, keys):
     for k in keys:
         if k not in d or d[k] in (None, ""):
@@ -104,6 +123,8 @@ for f in files:
         need(w, r, ["id", "text", "type", "derives_from", "allocated_to", "verification", "status"])
         if "tests" not in r or not isinstance(r["tests"], list):
             err(f"{w}: tests must be a list (may be empty)")
+        else:
+            check_local_tests(w, r["tests"])
         m = re.fullmatch(r"REQ-([A-Z_]+)-(\d{3})", rid)
         if not m:
             err(f"{w}: id must match REQ-<DOMAIN>-NNN")

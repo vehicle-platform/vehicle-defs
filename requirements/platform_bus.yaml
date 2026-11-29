@@ -10,7 +10,7 @@ requirements:
     allocated_to: "vehicle-defs tools/codegen"
     verification: "host test"
     status: implemented
-    tests: ["tools/codegen/tests/test_e2e.py::test_safety_range_requires_e2e"]
+    tests: ["tools/codegen/tests/test_dbc_checks.py::test_safety_range_requires_e2e"]
   - id: REQ-PLATFORM_BUS-002
     text: "The E2E receiver shall use CRC-8 J1850 and a 4-bit counter, max delta 1 and timeout 3 x cycle, and shall treat INITIAL as not usable."
     type: TSR
@@ -26,7 +26,7 @@ requirements:
     allocated_to: "vehicle-defs tools/codegen"
     verification: "host test"
     status: implemented
-    tests: []
+    tests: ["tools/codegen/tests/test_dbc_checks.py::test_all_zero_decodes_to_no_information", "tools/codegen/tests/test_dbc_checks.py::test_permissive_raw_zero_is_rejected"]
   - id: REQ-PLATFORM_BUS-004
     text: "The rt-core heartbeat 0x081 shall report NODE_MODE DEGRADED while a heartbeat-class DTC is active, the vehicle tester is latched or the EKF is stalled."
     type: TSR
