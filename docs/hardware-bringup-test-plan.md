@@ -46,7 +46,7 @@
 | S6 | Pi 5 on the platform bus | MCP2515 on the Pi (SO/INT level-shifted), `candump` | frames appear; the 27 W supply is used (STATUS: marginal supply) | |
 | S7 | Sealed box and ports | after drilling: install the gland, vent and service socket, close the lid, 30 min submersion with tissue inside | tissue dry; ports work with the cap on and off | |
 | S8 | Noise on the planned cable | the sensor on its real cable length (engine run to the Main Box position), logic analyzer or a read loop of the ID register at 1 MHz SPI, ignition coil running (or a spark source on the bench) | no errors in 10 minutes of reads (proposal); if errors: slower clock, ferrite, shield grounding, then Q-043 options | |
-| S9 | Service port | USB isolator + laptop through the sealed USB-C: flash, SWD debug, console | all three work through the panel socket; no path to the vehicle bus (D-142 item 3) | |
+| S9 | Service port | USB isolator + laptop through the sealed USB port: flash, SWD debug, console | all three work through the panel socket; no path to the vehicle bus (D-142 item 3) | |
 
 ## Order of work
 

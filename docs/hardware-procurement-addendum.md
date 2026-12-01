@@ -10,9 +10,9 @@ Cable glands (PG7 class) are bought. **No Deutsch DT connectors are bought yet.*
 
 | Item | Qty | Use | Notes |
 |---|---|---|---|
-| IP67 panel-mount USB-C socket with cap (female-to-female feed-through or a socket with a flying lead) | 4 (3 + 1 spare) | Main Box: H743 ST-LINK, G474 ST-LINK; ESP32 box | Hole size and thread from the product datasheet (**CONFIRM**). Short USB-C extension cable inside the box |
+| IP67 panel-mount USB socket with cap (USB-C or USB-A panel side; female feed-through or a socket with a flying lead) | 4 (3 + 1 spare) | Main Box: H743 ST-LINK, G474 ST-LINK; ESP32 box | Hole size and thread from the product datasheet (**CONFIRM**). The Nucleo side is **micro-USB** (the NUCLEO-H743ZI2 ST-LINK socket CN1 is micro-B, not USB-C; check the G474 board and the ESP32 board in hand) |
 | IP67 panel-mount RJ45 feed-through with cap | 2 (1 + 1 optional) | Pi 5 box; optional sealed hole on the H743 Main Box (no firmware use, D-142 item 2) | Rectangular or round cut-out depends on the product (**CONFIRM**) |
-| Short USB-C extension cables (0.2-0.3 m) | 4 | inside the boxes, Nucleo to the panel socket | Keep short; use a data-capable cable |
+| Short data cables inside the box (0.2-0.3 m), micro-B plug to the panel socket's plug type | 4 | Nucleo ST-LINK to the panel socket | Must be **data** cables (many micro-USB cables are charge-only); keep short; strain-relief the micro-B plug |
 | USB isolator (full-speed) | 1 | laptop to the bike while the engine runs or charges | Ground-loop and transient protection |
 | USB ESD/TVS array | 4 | on the Nucleo side of each exposed USB port if the board has none | **CONFIRM** against the Nucleo schematic |
 | M12 ePTFE vent plug | 3 | Main Box, Pi box, ESP32 box (pressure equalisation, condensation) | One per box; the vent faces down or sideways |
