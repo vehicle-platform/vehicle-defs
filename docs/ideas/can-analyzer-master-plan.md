@@ -47,7 +47,7 @@ To answer the architectural question: *"Can all kinds of CAN analyses currently 
 - ❌ **No Byte Sniffer / Activity Heatmap:** No SavvyCAN-style color-coded byte diff (green = up, red = down, yellow = toggle) or Notch filter for reverse engineering undocumented ECUs.
 - ❌ **No Interactive Oscilloscope / Waveform Viewer:** No graphical plotting of signals (RPM, Speed, TPS, Lean Angle) over time with dual cursors, zoom, or panning.
 - ❌ **No Live UDS Diagnostic Console:** No UI to inspect DTCs, ISO 14229-1 status bitmasks, or D-080 Freeze Frames.
-- ❌ **No Bus Load & Health Gauges:** No real-time Bus Load (%) meter, error frame counters, or live AUTOSAR E2E CRC8 / alive counter verification.
+- ✅ **Bus Load & Health Gauges (since this plan was written):** `BusLoadMeter` and `HealthPanel` exist in `vehicle-analyzer` (`src/components/HealthPanel.tsx`, `src/state/captureStore.ts`). Not yet verified against the plan's full list: error frame counters and live E2E CRC8 / alive counter verification.
 - ❌ **No 3D Telemetry or Map Visualization:** No Three.js 3D motorcycle lean orientation or GPS trajectory heatmap.
 - ❌ **No Time Machine / Playback Scrubber:** No capability to replay a recorded session at variable speeds ($0.5\times - 5\times$) with synchronized frame stepping.
 - ❌ **No Desktop Hardware HAL:** No native desktop application interfacing directly with USB-CAN adapters on Mac, Linux, or Windows.
