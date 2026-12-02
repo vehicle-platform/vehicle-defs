@@ -183,6 +183,22 @@ Needs the bike: wind/engine noise validation, helmet fit and mic position, SCO b
 
 **Recommendation (proposal, OPEN DECISION for the user):** now: **C2** (hand over to Google Maps with `mode=l`) behind a voice command, plus the phone/our GPS ride recording continuing as today; keep C1 as a time-boxed spike (one evening, only after the legal text is read and only if the user accepts that Google sees position). Later: evaluate C7 for the commercial phase. Do not build custom turn-by-turn now.
 
+### C.5 Open stack plan (C7, for offline use and the commercial phase)
+
+Decided path for later (D-146 item 4); not started. Markers as above: [K] general knowledge, [U] to verify before work.
+
+| Layer | Candidate | Notes |
+|---|---|---|
+| Map data | OpenStreetMap extract for Turkey (Geofabrik daily extracts) [K] | ODbL licence: attribution "© OpenStreetMap contributors" required; derived databases share-alike [K] |
+| Vector tiles | Protomaps PMTiles (one static file, served by vehicle-server or kept on the phone for offline) or OpenMapTiles schema built with Planetiler [K] | A Turkey extract fits on the phone for offline use; size and build time [U] |
+| Rendering | MapLibre GL in Flutter (`maplibre_gl` plugin) [K] | Open-source fork of Mapbox GL; no per-user fee; plugin maturity on Android/iOS/web [U] |
+| Routing | Valhalla (has a `motorcycle` costing model) or GraphHopper (custom models; motorcycle profile) or OSRM (Lua profiles) [K, U] | Runs on vehicle-server (Pi or VPS, D-077); Valhalla tiles for Turkey on a Pi 5: memory and build time [U]; offline routing on the phone is a later step |
+| Turn-by-turn | Our own guidance: maneuver list from the router, distance triggers from our position (D-144: M8N primary, phone fallback), spoken through our TTS to the intercom (§B) | Largest effort: re-routing, lane/roundabout phrasing, Turkish street-name pronunciation [U] |
+| Search / geocoding | Nominatim or Photon on our server [K] | Public Nominatim forbids heavy use: self-host for the product [K] |
+
+What it gives that C2 cannot: route data inside our app (fuel range vs remaining distance, engine-temperature advice on climbs, ride marks on the route), offline maps, position never leaving our servers (D-076), no per-event cost. What it costs: hosting, building and updating tiles and routing graphs, and our own guidance logic and its testing.
+Suggested order when it starts: (1) map display with PMTiles on the phone, (2) Valhalla on the server with the motorcycle model, route shown on the map, (3) spoken guidance, (4) offline routing.
+
 ## D. Position source
 
 ### D.1 Comparison
@@ -261,7 +277,7 @@ Proposed names, to be reconciled with `vehicle-signal-taxonomy.md` and VSS befor
 - Q5 closed vocabulary: **decided, D-145** (closed vocabulary first, under the assistant's own name; name open as Q-045).
 - Q3 default assistant: **keep Gemini as the phone's default for now** (D-145 item 3); our entry is the BLE handlebar button plus the intercom media-key path.
 - Q4 intercom: the user recalls a "KN Master 2250 Pro" class unit, not confirmed; T1/T2 decide.
-- Q1, Q2, Q7 navigation, Google's access to position, legal read: **open, Q-044**; nothing changes in the app until then.
+- Q1, Q2, Q7 navigation: **decided, D-146** (C2, Google Maps by intent, `mode=l`; C1/C3 not used; the open stack C7 in §C.5 is the documented later path; a legal read is needed only before C1 or a commercial use).
 
 ## G. Sources (fetched or searched 2026-12-02)
 
