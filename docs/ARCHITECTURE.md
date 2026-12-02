@@ -19,7 +19,7 @@ If this file conflicts with the raw document, **this file + DECISIONS.md** gover
 
 | Unit | Chip | Memory (RAM / flash) | CAN peripheral | Repo | Role |
 |---|---|---|---|---|---|
-| Domain controller | STM32H743ZI, single **Cortex-M7** 480 MHz (board NUCLEO-H743ZI2, D-118) | 1 MB / 2 MB, all for rt-core | FDCAN x2 (vehicle + platform bus) | `vehicle-rt-core` | CAN gateway, single vehicle-bus tester, logging, fusion, UDS/ISO-TP, bootloader, XCP, EKF (Layer 2), context, dyno, anomaly safety net, derived signals (D-070), power management and park mode (from io-node, D-072) |
+| Domain controller | STM32H743ZI, single **Cortex-M7** 480 MHz (board NUCLEO-H743ZI, D-118) | 1 MB / 2 MB, all for rt-core | FDCAN x2 (vehicle + platform bus) | `vehicle-rt-core` | CAN gateway, single vehicle-bus tester, logging, fusion, UDS/ISO-TP, bootloader, XCP, EKF (Layer 2), context, dyno, anomaly safety net, derived signals (D-070), power management and park mode (from io-node, D-072) |
 | Safety MCU | separate STM32G474RE, **Cortex-M4F** 170 MHz (board NUCLEO-G474RE; fallback G431RB; D-118) | 128 KB / 512 KB | FDCAN (platform bus only, E2E; D-118) | `vehicle-safety-node` | Lean-angle safety decision (Layer 1, closed form, D-041), own fallback IMU (D-042), blind-spot decision with 2 radars, immobilizer, LED ring and mirror LEDs (Q-026 resolved) |
 | ~~Zone/I/O~~ | ~~STM32G0~~ — retired by D-072 | — | — | `vehicle-io-node` (no code; archive pending) | functions moved to the safety MCU (blind spot, immobilizer) and rt-core (power, park mode) |
 | Connectivity, bike | ESP32-S3 (WROOM module) | 512 KB (+PSRAM) | TWAI x1 (classic) | `vehicle-connectivity-node` | Temporary vehicle-bus tester until rt-core (D-023); then platform bus ↔ BLE bridge to the phone and the helmet, Wi-Fi |
@@ -171,7 +171,7 @@ Requirement–test traceability (Ç8): requirement IDs (`REQ-<DOMAIN>-NNN`) appe
 1. `vehicle-defs` skeleton + codegen + `platform.dbc` draft → `v0.1.0`
 2. `vehicle-hil-bench` host (Python, hardware-free) + Renode
 3. `vehicle-connectivity-node` (migration of existing code)
-4. `vehicle-rt-core` (once the NUCLEO-H743ZI2 arrives, D-118)
+4. `vehicle-rt-core` (once the NUCLEO-H743ZI arrives, D-118)
 5. `vehicle-server` → 6. `vehicle-ml` → 7. `vehicle-safety-node` (the G474 image, D-118) → ~~8. `vehicle-io-node`~~ (retired, D-072) → 9. `vehicle-linux-node` + `vehicle-mcp` → 10. `vehicle-mobile` → 11. `vehicle-analyzer` (D-081; started early by an external tool, 2026-10-20)
 
 The thesis core (Ç1-Ç8) is covered by steps 1-4 above, plus HIL, in this order.
@@ -185,7 +185,7 @@ The thesis core (Ç1-Ç8) is covered by steps 1-4 above, plus HIL, in this order
 | Ç3 | UDS (ISO 14229), two parts: **server** for our own nodes on the platform bus (built scope, D-040: 0x10 (01/03), 0x3E, 0x22, 0x19, 0x14 on *our* ECU), and the **vehicle client** (the poller) that only reads the CL250 (D-037). Not offered yet: 0x27, 0x2E, 0x31 and the bootloader services 0x11, 0x34-0x37; D-040 item 7 requires 0x27 (or an equivalent) before any of 0x10 02, 0x11, 0x2E, 0x31, 0x34-0x37 | `features/uds/`; client released in rt-core v0.3.0, server merged (rt-core#9), not yet tagged | vehicle-rt-core |
 | Ç4 | HIL bench hardware: STM32F4 restbus simulator, transceivers, termination, OBD2 connector, programmable supply | D-001, D-035 | vehicle-hil-bench |
 | Ç5 | HIL bench software: scenario engine, fault injection, automatic evaluation, report | log replay + live model (D-035) | vehicle-hil-bench |
-| Ç6 | Test automation: self-hosted runner, build + static analysis + on-hardware regression per commit | needs the NUCLEO-H743ZI2 and NUCLEO-G474RE (D-118) | all firmware repos |
+| Ç6 | Test automation: self-hosted runner, build + static analysis + on-hardware regression per commit | needs the NUCLEO-H743ZI and NUCLEO-G474RE (D-118) | all firmware repos |
 | Ç7 | Data collection: signal logging, timestamps, metadata, storage schema | `phase0-data-collection-plan.md` | connectivity-node, mobile, server |
 | Ç8 | Process documentation: HARA, requirement–test traceability, FMEA (ISO 26262 approach) | `vehicle-defs/safety/` + `requirements/` (D-113, provisional) | vehicle-defs |
 

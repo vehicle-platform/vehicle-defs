@@ -54,7 +54,7 @@ All four options below are **proposed**; none is selected.
 The GNSS receiver (currently u-blox NEO-M8N on `connectivity-node`, `src/GpsCore.h:20`; moving or splitting UART/PPS to `rt-core` requires verifying hardware wiring — **CONFIRM**) feeds a 1PPS hardware pulse into an STM32H743 timer input-capture pin and UTC time-of-second (`NAV-PVT` / `NAV-TIMEUTC` time fields only, stripping lat/lon/height per invariant 7 / D-076) into `rt-core`, which then distributes time to the platform bus (as in Option a) or to `linux-node`.
 
 - **What it needs per node:**
-  - Hardware: 1PPS signal line from GNSS module to an `rt-core` STM32H743 timer input-capture pin (**CONFIRM** pinout on NUCLEO-H743ZI2 and whether the specific NEO-M8N breakout exposes TIMEPULSE/1PPS); GNSS UART time messages (either GNSS moves to `rt-core`, or `conn` forwards UTC second only while 1PPS wires to `rt-core`).
+  - Hardware: 1PPS signal line from GNSS module to an `rt-core` STM32H743 timer input-capture pin (**CONFIRM** pinout on NUCLEO-H743ZI and whether the specific NEO-M8N breakout exposes TIMEPULSE/1PPS); GNSS UART time messages (either GNSS moves to `rt-core`, or `conn` forwards UTC second only while 1PPS wires to `rt-core`).
   - `rt-core`: TIM input-capture ISR latching `hal_time` / microsecond timer on each 1PPS rising edge, disciplining a software PLL/offset to UTC, and publishing the resulting UTC-anchored time on the platform bus (Option a).
   - `linux-node`: optional PPS tap or CAN-derived time sync (`chrony` refclock) if Pi 5 needs offline UTC without cellular/Wi-Fi.
   - `safety-node`: unaffected (continues on local monotonic HSE clock; invariant 3).
