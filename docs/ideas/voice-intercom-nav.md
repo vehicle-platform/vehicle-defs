@@ -255,6 +255,14 @@ Proposed names, to be reconciled with `vehicle-signal-taxonomy.md` and VSS befor
 6. Position primary: confirm "our module primary, phone fallback, source tag stored" and that phone location may be recorded to the user's server.
 7. Is a legal read of the Google Maps Platform terms (non-commercial line, section 3.2.3, no-sensor-combination claims) wanted before any C1 work?
 
+### F.1 Answers (2026-12-02)
+
+- Q6 position: **decided, D-144** (M8N primary, phone fallback, source tag stored, EKF uses only the module).
+- Q5 closed vocabulary: **decided, D-145** (closed vocabulary first, under the assistant's own name; name open as Q-045).
+- Q3 default assistant: **keep Gemini as the phone's default for now** (D-145 item 3); our entry is the BLE handlebar button plus the intercom media-key path.
+- Q4 intercom: the user recalls a "KN Master 2250 Pro" class unit, not confirmed; T1/T2 decide.
+- Q1, Q2, Q7 navigation, Google's access to position, legal read: **open, Q-044**; nothing changes in the app until then.
+
 ## G. Sources (fetched or searched 2026-12-02)
 
 | Topic | URL | Used for |
