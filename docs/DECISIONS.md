@@ -1215,6 +1215,10 @@ Both modes share the scenario format and the evaluation/report. Before hardware 
 3. Every cloud request passes a redaction layer: no latitude, longitude, height, addresses, place names derived from position, ride traces, VIN or user identifiers. Position and ride data stay on the user's own server (D-076 unchanged); a question that needs position is answered on the local path or by a tool on our server, never by sending the position to the cloud.
 4. Which host serves the cloud model is open (Q-046). Moving the local LLM off the Pi (to the user's server or the cloud) is decided when the vision workload is measured, not now.
 - Why: general questions get a capable model at low cost, bike data and position stay under the user's control, and the assistant still works without network.
+- Amendment 1 (2026-12-03, user: "if it can answer general questions without the cloud, let it, but not if it will talk nonsense"; "drop the decimals by default when sending, give the full value if the user wants"; a per-user on/off switch; implemented in vehicle-server#138 and #139):
+  1. Per-user switch `cloud_general`, default OFF; the server flag `VEHICLE_CHAT_CLOUD_GENERAL` stays the master switch and both must be on. With the user switch off a general question never reaches any cloud provider.
+  2. Numbers toward the cloud: by default lone decimals with 4+ places in the coordinate range are removed (strict); a per-user `full_numbers` option turns off only that heuristic. Position, coordinates in any recognised format, addresses, traces, VIN and identifiers are removed in every mode.
+  3. When the cloud is not available, the local model may answer a general question best-effort through a deterministic guard (length, `general_ok`, no numbers, dates or names absent from the question, no trivial self-contradiction) with a localised "offline answer, may be inaccurate" note; a rejected answer gets the fixed "not available offline" sentence. Default ON (`VEHICLE_CHAT_OFFLINE_GENERAL`); the guard pass rate and correctness are measured with the general-question eval set before it is trusted.
 
 ## Open questions (awaiting decision)
 
