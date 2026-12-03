@@ -1165,7 +1165,14 @@ Both modes share the scenario format and the evaluation/report. Before hardware 
 4. Drill and deburr before any electronics go in; hole size and wall fit come from the socket datasheet; ports face down or sideways, caps on a lanyard; run the water test (`hardware-bringup-test-plan.md` S7) before the box goes on the bike.
 - Why: the lid gasket and the board connectors wear out if the box is opened for every change; an open socket is not IP67.
 
-**D-144 — Position source: our NEO-M8N is primary, the phone is the fallback; the EKF uses only our module** (2026-12-02, user: "I accept the position source: the M8N is the primary source, the source it falls back to is the phone; in the EKF we use our module"; proposal in `docs/ideas/voice-intercom-nav.md` §D; D-076, invariant 3; D-143 is in an open PR, hence the gap)
+**D-143 — A 12-part technical blog series about the project, English, kept in the repo** (2026-12-02, user chose "English, in the repo" and "12 posts, deep technical" from Claude's options; D-033, D-125)
+1. The series has 12 posts at a deep technical level (code excerpts, measurements, figures) for an engineer reader. Writing is NOT started: the user said "not now", only the decision is recorded.
+2. Language and place: English only (D-125), stored in `vehicle-workspace` under `docs/blog/` (to be created when writing starts), public with the repo (D-033).
+3. Content rules: no keys, no real GPS or ride data, no personal data (D-033, invariant 7); every claim cites a decision, a file or a measurement; unmeasured values are marked as such (hardware is not built yet, alert thresholds are PROVISIONAL on synthetic data).
+4. Topics, order and the cadence are left for the session that starts the series.
+- Why: a thesis and portfolio record in the repo itself; the public repo keeps the posts next to the code they describe.
+
+**D-144 — Position source: our NEO-M8N is primary, the phone is the fallback; the EKF uses only our module** (2026-12-02, user: "I accept the position source: the M8N is the primary source, the source it falls back to is the phone; in the EKF we use our module"; proposal in `docs/ideas/voice-intercom-nav.md` §D; D-076, invariant 3)
 1. Primary: the u-blox NEO-M8N on rt-core (H743), up to 10 Hz, with PPS as the time authority; it reaches vehicle-server over the platform CAN bus and Kuksa.
 2. Fallback: the phone's GNSS, used only when the bike is off or the module has no valid fix. Every stored fix carries a source tag (`bike`, `phone`, `none`); when both exist, both are stored so accuracy can be compared later. Storage follows D-076 unchanged (the user's own servers, and the LLM only through vehicle-mcp; never committed).
 3. The EKF, the context logic and every safety-related use take position only from our module; phone fixes never feed the EKF or the safety path (invariant 3).
