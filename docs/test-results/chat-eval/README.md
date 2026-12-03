@@ -31,3 +31,4 @@ fixed question set, so every assistant change has a before/after number (TASKS T
 | 2026-11-27 | Multi-turn prompt-cache round 3 (T72, cold restart per run & locale, `mt-01`..`mt-15`) | [2026-11-27-multiturn-cache-round3](2026-11-27-multiturn-cache-round3/README.md) |
 | 2026-11-29 | T59 tool-choice GBNF grammar (`off` vs `on`, `en`/`tr`, dev + held-out, 3 cold runs) | [2026-11-29-tool-grammar](2026-11-29-tool-grammar/README.md) |
 | 2026-11-29 | T52 router/phraser split (single vs 0.5B router vs 1.5B router, `en`/`tr`, dev + held-out, k = 1) | [2026-11-29-router-split](2026-11-29-router-split/README.md) |
+| 2026-12-04 | T78 eval hardening (frozen held-out set, bootstrap CIs, CI gate; offline path only, live re-measure pending) | [2026-12-04-eval-hardening](2026-12-04-eval-hardening/README.md) |
