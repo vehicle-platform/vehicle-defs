@@ -38,7 +38,7 @@
 
 | # | Test | Method | Pass criteria (proposal) | Result |
 |---|---|---|---|---|
-| S1 | H743 power-on | `NUCLEO-H743ZI2` on USB only, pre-power-on checklist of `vehicle-rt-core/cubemx/README.md`, console on the ST-LINK VCP | clock tree up (D-134), reset cause reads correctly, IWDG resets a hung loop, LD1 status | |
+| S1 | H743 power-on | `NUCLEO-H743ZI` (MB1137, D-147) on USB only (JP3 on U5V, JP1 OFF), pre-power-on checklist of `vehicle-rt-core/cubemx/README.md`, console on the ST-LINK VCP | clock tree up (D-134), reset cause reads correctly, IWDG resets a hung loop, LD1 status | |
 | S2 | FDCAN internal loopback | H743 FDCAN1 and FDCAN2 in internal loopback (no transceiver needed) | frames sent equal frames received, filters work | |
 | S3 | Platform bus on the desk | H743 FDCAN2 and G474 FDCAN1, one `SN65HVD230` each, twisted pair, 120 ohm at both ends only | E2E-protected frames pass both ways; unplugging a node raises the expected fault; both bus-off caps (D-139) behave | |
 | S4 | Board A power chain | bench supply, current limit 0.3 A first: reverse polarity, ramp 9-16 V, measure the 5 V and 3.3 V rails and ripple, then the 1 kHz battery divider | reverse input draws no current; rails within tolerance 9-16 V; TVS never conducts below 16 V; no load-dump test | |
