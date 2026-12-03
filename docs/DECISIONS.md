@@ -1236,6 +1236,16 @@ Both modes share the scenario format and the evaluation/report. Before hardware 
 - Not chosen: keeping graphite and teal; filled rounded cards; glow on every element (night glare, nothing stands out).
 - Why: the rider reads a phone on the handlebar at night in glances; open black, bright numerals and light only where something is live or wrong are readable at a glance and do not look like a generic chat app.
 
+**D-152 — PROVISIONAL (Claude) — Kanthaka logo, blue headers and the launch intro; extends D-150 and D-151** (2026-12-04, user approved the logo; preview `learning/repos/vehicle-mobile/artifacts/12-kanthaka-ekranlar.html`; D-150, D-151, Q-045)
+1. **Logo.** A badge K with a horse head (Kanthaka, the horse) in negative space, brand blue #4FCDFF on black, source `vehicle-mobile/assets/brand/kanthaka-logo.svg`. Approved by the user on 2026-12-04; final.
+2. **Placement.** Top-left of the app bar on the phone layout; at the top of the navigation rail, with the word KANTHAKA beside it, on the wide and web layouts. App icons (Android adaptive with black background, web favicon and manifest icons, macOS) use the same mark; the native splash is pure black.
+3. **Blue headers.** App-bar titles use the theme accent with the soft cockpit glow (#4FCDFF in the dark theme); the light and sunlight themes keep their own accent so contrast stays within the tested limits.
+4. **Launch intro.** Pure black screen: the logo fades in (0 to 1.2 s), then the quote fades in below it in white (Instrument Sans regular) with a small grey source line; the app opens at about 4.2 s or on tap. Reduced motion: no fades, same timing, tap skips. The intro never shows when the bike is known to be moving (RideMotion state; unknown at cold start counts as not moving) and ends if the bike starts moving. Settings toggle "Launch quote", default on.
+5. **Quote: Dhammapada 21.** "Attention is the path to the deathless; inattention, the path to death." (appamado amatapadam, pamado maccuno padam). The wording is our own translation from the Pali, so there is no copyright question; the Turkish version is ours as well. It is kept verbatim, including the word "death".
+- Why this quote: the user's view is that attention matters most on a motorcycle; the quote is a reminder to stay attentive, not to die.
+- Trademark: before any commercial use, run the trademark search for the name and the logo (Q-045 note: TURKPATENT, classes 9, 12, 42).
+- Not chosen: a splash image on the native layer (the intro screen does it, and the native splash stays black to avoid a flash); showing the intro while riding.
+
 ## Open questions (awaiting decision)
 
 | ID | Question | When to resolve | Note |
