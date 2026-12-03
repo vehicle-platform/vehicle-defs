@@ -1015,7 +1015,7 @@ def generate_dart(schema: dict[str, Any]) -> dict[str, str]:
     barrel = (
         DART_BANNER
         + "\nexport 'alert_rules.dart';\nexport 'ble_schema.dart';"
-        + "\nexport 'vehicle_signals.dart';\n"
+        + "\nexport 'vehicle_derived.dart';\nexport 'vehicle_signals.dart';\n"
     )
     return {
         "pubspec.yaml": pubspec,

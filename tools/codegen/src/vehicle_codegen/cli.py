@@ -9,11 +9,13 @@ from pathlib import Path
 
 from . import (
     alert_rules,
+    categories,
     config,
     faults,
     gen_ble,
     gen_c,
     gen_catalog,
+    gen_catalog_all,
     gen_position,
     gen_python,
     gen_uds,
@@ -37,6 +39,7 @@ def run_checks(with_vss: bool = True) -> list[str]:
     platform_db = load_dbc(config.PLATFORM_DBC)
     errors += check_platform_dbc(platform_db)
     errors += check_cl250_dbc(load_dbc(config.CL250_DBC))
+    errors += categories.check_categories(load_yaml(config.CATEGORIES_YAML))
     errors += check_vehicle(load_yaml(config.VEHICLE_YAML), platform_db)
     iso = load_yaml(config.ISO14229_YAML)
     iso_errors = gen_uds.check_iso(iso)
@@ -143,6 +146,9 @@ def render_all(with_vss: bool = True) -> dict[Path, str]:
     cand = load_yaml(config.OBD_CATALOG_YAML)
     files[Path("dart") / "vehicle_defs" / "lib" / "vehicle_signals.dart"] = (
         gen_catalog.generate_dart(cand, vehicle)
+    )
+    files[Path("dart") / "vehicle_defs" / "lib" / "vehicle_derived.dart"] = (
+        gen_catalog_all.generate_dart(cand, vehicle, derived)
     )
     py = Path("python") / "vehicle_defs"
     files[py / "__init__.py"] = gen_python.generate_init_py()

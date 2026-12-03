@@ -13,7 +13,7 @@ from typing import Any
 
 from cantools.database.can import Database
 
-from . import config
+from . import categories, config
 
 DERIVED_CLASSES = ("A", "B", "C", "D")
 # Class -> the only allowed `output` list (D-070 item 4: no CAN or VSS without a consumer).
@@ -36,6 +36,7 @@ DERIVED_UNITS = frozenset({
 
 SIGNAL_REQUIRED = (
     "class",
+    "group",
     "description",
     "catalog",
     "unit",
@@ -57,7 +58,15 @@ SIGNAL_OPTIONAL = (
     "values",
     "bits",
 )
-SENSOR_KEYS = {"description", "unit", "sample_period_ms", "stale_after_ms", "phase0", "rt_core"}
+SENSOR_KEYS = {
+    "group",
+    "description",
+    "unit",
+    "sample_period_ms",
+    "stale_after_ms",
+    "phase0",
+    "rt_core",
+}
 RECORD_KEYS = {"did", "description"}
 WINDOW_KEYS = {"description", "opens_on", "conditions", "min_duration_ms", "record"}
 WINDOW_OPTIONAL = {"stable", "max_duration_ms"}
@@ -197,6 +206,8 @@ def _check_sensors(
             continue
         if s["unit"] not in DERIVED_UNITS:
             errors.append(f"{where}: unit {s['unit']!r} not in DERIVED_UNITS")
+        if s["group"] not in categories.ids():
+            errors.append(f"{where}: group {s['group']!r} not in signal_categories.yaml")
         period, stale = s["sample_period_ms"], s["stale_after_ms"]
         if not _is_pos_int(period) or not _is_pos_int(stale) or stale > U16_MAX:
             errors.append(f"{where}: sample_period_ms and stale_after_ms must be integers > 0")
@@ -347,6 +358,25 @@ def _check_windows(doc: dict[str, Any], vehicle: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _check_group(where: str, sig: dict[str, Any]) -> list[str]:
+    """The category rules 1-3 of derived/signal_categories.yaml; the topic of a class-A
+    signal (rule 4) is a judgement, only its membership is checked."""
+    group, cls = sig["group"], sig["class"]
+    if group not in categories.ids():
+        return [f"{where}: group {group!r} not in signal_categories.yaml"]
+    if sig.get("window"):
+        want = "health_windows"
+    elif cls in ("C", "D"):
+        want = "trends"
+    elif cls == "B":
+        want = "link_health" if sig.get("record") == "RIDE_ECU_HEALTH" else "ride_summary"
+    elif group in ("health_windows", "trends", "ride_summary"):
+        return [f"{where}: a class-A signal cannot be in {group}"]
+    else:
+        return []
+    return [] if group == want else [f"{where}: group must be {want} (category rule)"]
+
+
 def _check_signal(
     name: str,
     sig: dict[str, Any],
@@ -365,6 +395,7 @@ def _check_signal(
     cls = sig["class"]
     if cls not in DERIVED_CLASSES:
         return [f"{where}: class must be one of {DERIVED_CLASSES}"]
+    errors += _check_group(where, sig)
     if not isinstance(sig["description"], str) or not sig["description"].strip():
         errors.append(f"{where}: description must be text")
     if sig["catalog"] not in catalog:

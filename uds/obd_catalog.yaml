@@ -46,7 +46,7 @@
 # are long and are not decoded here.
 #
 # `identification`: ISO 14229-1 Annex C identification DIDs read with 0x22, ASCII,
-# variable length (no `length`). 0xF18C (ECU serial number) and 0xF190 (VIN) are
+# variable length (no `length`), group `diagnostics` (the taxonomy is derived/signal_categories.yaml). 0xF18C (ECU serial number) and 0xF190 (VIN) are
 # deliberately absent: personal data (D-059 keeps only the VIN's WMI, D-033). The
 # request [0x22, hi, lo] must pass tester_policy and the frame gate (codegen checks).
 #
@@ -73,20 +73,20 @@ polled:
   ACCEL_PEDAL_POS_D: {group: engine, label: Throttle grip D}
   COMMANDED_THROTTLE: {group: engine, label: Commanded throttle}
   RELATIVE_ACCEL_PEDAL_POS: {group: engine, label: Relative grip}
-  INTAKE_MAP: {group: air, label: Intake MAP}
-  MAF_RATE: {group: air, label: Air flow}
-  COMMANDED_EQUIV_RATIO: {group: air, label: Commanded lambda}
+  INTAKE_MAP: {group: air_intake, label: Intake MAP}
+  MAF_RATE: {group: air_intake, label: Air flow}
+  COMMANDED_EQUIV_RATIO: {group: emissions, label: Commanded lambda}
   SHORT_TERM_FUEL_TRIM_B1: {group: fuel, label: Short fuel trim}
   INJECTION_TIMING: {group: fuel, label: Injection timing}
   ENGINE_FUEL_RATE: {group: fuel, label: Fuel rate}
-  DEMAND_TORQUE_PCT: {group: torque, label: Demanded torque}
-  ACTUAL_TORQUE_PCT: {group: torque, label: Actual torque}
-  BAROMETRIC_PRESSURE: {group: air, label: Barometric}
+  DEMAND_TORQUE_PCT: {group: engine, label: Demanded torque}
+  ACTUAL_TORQUE_PCT: {group: engine, label: Actual torque}
+  BAROMETRIC_PRESSURE: {group: air_intake, label: Barometric}
   LONG_TERM_FUEL_TRIM_B1: {group: fuel, label: Long fuel trim}
   FUEL_PRESSURE: {group: fuel, label: Fuel pressure}
   FUEL_RAIL_PRESSURE_REL: {group: fuel, label: Rail pressure (rel)}
   FUEL_RAIL_PRESSURE_GAUGE: {group: fuel, label: Rail pressure}
-  COMMANDED_EVAP_PURGE: {group: fuel, label: EVAP purge}
+  COMMANDED_EVAP_PURGE: {group: emissions, label: EVAP purge}
   FUEL_LEVEL: {group: fuel, label: Fuel level}
   ETHANOL_PERCENT: {group: fuel, label: Ethanol}
   INTAKE_AIR_TEMP: {group: temperature, label: Intake air}
@@ -94,21 +94,20 @@ polled:
   AMBIENT_AIR_TEMP: {group: temperature, label: Ambient}
   ENGINE_OIL_TEMP: {group: temperature, label: Oil}
   RUN_TIME_SINCE_START: {group: engine, label: Run time}
-  DISTANCE_WITH_MIL: {group: diagnostic, label: Distance with MIL}
-  WARMUPS_SINCE_CLEAR: {group: diagnostic, label: Warm-ups since clear}
-  DISTANCE_SINCE_CLEAR: {group: diagnostic, label: Distance since clear}
-  TIME_WITH_MIL: {group: diagnostic, label: Time with MIL}
-  TIME_SINCE_CLEAR: {group: diagnostic, label: Time since clear}
-  REFERENCE_TORQUE: {group: torque, label: Reference torque}
+  DISTANCE_WITH_MIL: {group: diagnostics, label: Distance with MIL}
+  WARMUPS_SINCE_CLEAR: {group: diagnostics, label: Warm-ups since clear}
+  DISTANCE_SINCE_CLEAR: {group: diagnostics, label: Distance since clear}
+  TIME_WITH_MIL: {group: diagnostics, label: Time with MIL}
+  TIME_SINCE_CLEAR: {group: diagnostics, label: Time since clear}
+  REFERENCE_TORQUE: {group: engine, label: Reference torque}
 
-groups: [engine, motion, air, fuel, temperature, electrical, torque, diagnostic]
 
 candidates:
   - obd_pid: 0x01
     did: 0xF401
     name: MONITOR_STATUS
     label: Monitor status
-    group: diagnostic
+    group: diagnostics
     length: 4
     description: "Monitor status since DTCs cleared (SAE J1979 PID 0x01): MIL, DTC count, ignition type and the readiness bytes B-D (raw, SAE J1979 table)."
     fields:
@@ -163,7 +162,7 @@ candidates:
     did: 0xF412
     name: SECONDARY_AIR_STATUS
     label: Secondary air
-    group: air
+    group: emissions
     length: 1
     description: "Commanded secondary air status (SAE J1979 PID 0x12)."
     fields:
@@ -173,7 +172,7 @@ candidates:
     did: 0xF413
     name: O2_SENSORS_PRESENT_2B
     label: O2 sensors (2 banks)
-    group: air
+    group: emissions
     length: 1
     description: "Oxygen sensors present, 2 banks (SAE J1979 PID 0x13): raw bitfield, bit 0 = B1S1 ... bit 7 = B2S4."
     fields:
@@ -183,7 +182,7 @@ candidates:
     did: 0xF414
     name: O2_S1
     label: O2 sensor 1
-    group: air
+    group: emissions
     length: 2
     description: "Oxygen sensor 1 voltage and short term fuel trim (SAE J1979 PID 0x14); trim 0xFF = sensor not used for the trim."
     fields: &o2_conventional
@@ -194,7 +193,7 @@ candidates:
     did: 0xF415
     name: O2_S2
     label: O2 sensor 2
-    group: air
+    group: emissions
     length: 2
     description: "Oxygen sensor 2 voltage and short term fuel trim (SAE J1979 PID 0x15); trim 0xFF = sensor not used for the trim."
     fields: *o2_conventional
@@ -203,7 +202,7 @@ candidates:
     did: 0xF416
     name: O2_S3
     label: O2 sensor 3
-    group: air
+    group: emissions
     length: 2
     description: "Oxygen sensor 3 voltage and short term fuel trim (SAE J1979 PID 0x16); trim 0xFF = sensor not used for the trim."
     fields: *o2_conventional
@@ -212,7 +211,7 @@ candidates:
     did: 0xF417
     name: O2_S4
     label: O2 sensor 4
-    group: air
+    group: emissions
     length: 2
     description: "Oxygen sensor 4 voltage and short term fuel trim (SAE J1979 PID 0x17); trim 0xFF = sensor not used for the trim."
     fields: *o2_conventional
@@ -221,7 +220,7 @@ candidates:
     did: 0xF418
     name: O2_S5
     label: O2 sensor 5
-    group: air
+    group: emissions
     length: 2
     description: "Oxygen sensor 5 voltage and short term fuel trim (SAE J1979 PID 0x18); trim 0xFF = sensor not used for the trim."
     fields: *o2_conventional
@@ -230,7 +229,7 @@ candidates:
     did: 0xF419
     name: O2_S6
     label: O2 sensor 6
-    group: air
+    group: emissions
     length: 2
     description: "Oxygen sensor 6 voltage and short term fuel trim (SAE J1979 PID 0x19); trim 0xFF = sensor not used for the trim."
     fields: *o2_conventional
@@ -239,7 +238,7 @@ candidates:
     did: 0xF41A
     name: O2_S7
     label: O2 sensor 7
-    group: air
+    group: emissions
     length: 2
     description: "Oxygen sensor 7 voltage and short term fuel trim (SAE J1979 PID 0x1A); trim 0xFF = sensor not used for the trim."
     fields: *o2_conventional
@@ -248,7 +247,7 @@ candidates:
     did: 0xF41B
     name: O2_S8
     label: O2 sensor 8
-    group: air
+    group: emissions
     length: 2
     description: "Oxygen sensor 8 voltage and short term fuel trim (SAE J1979 PID 0x1B); trim 0xFF = sensor not used for the trim."
     fields: *o2_conventional
@@ -257,7 +256,7 @@ candidates:
     did: 0xF41C
     name: OBD_STANDARD
     label: OBD standard
-    group: diagnostic
+    group: diagnostics
     length: 1
     description: "OBD standards this vehicle conforms to (SAE J1979 PID 0x1C): raw code, SAE J1979 table."
     fields:
@@ -267,7 +266,7 @@ candidates:
     did: 0xF41D
     name: O2_SENSORS_PRESENT_4B
     label: O2 sensors (4 banks)
-    group: air
+    group: emissions
     length: 1
     description: "Oxygen sensors present, 4 banks (SAE J1979 PID 0x1D): raw bitfield, bit 0 = B1S1 ... bit 7 = B4S2."
     fields:
@@ -287,7 +286,7 @@ candidates:
     did: 0xF424
     name: O2_S1_WR_VOLTAGE
     label: O2 sensor 1 (WR)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 1 wide range equivalence ratio and voltage (SAE J1979 PID 0x24)."
     fields: &o2_wr_voltage
@@ -298,7 +297,7 @@ candidates:
     did: 0xF425
     name: O2_S2_WR_VOLTAGE
     label: O2 sensor 2 (WR)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 2 wide range equivalence ratio and voltage (SAE J1979 PID 0x25)."
     fields: *o2_wr_voltage
@@ -307,7 +306,7 @@ candidates:
     did: 0xF426
     name: O2_S3_WR_VOLTAGE
     label: O2 sensor 3 (WR)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 3 wide range equivalence ratio and voltage (SAE J1979 PID 0x26)."
     fields: *o2_wr_voltage
@@ -316,7 +315,7 @@ candidates:
     did: 0xF427
     name: O2_S4_WR_VOLTAGE
     label: O2 sensor 4 (WR)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 4 wide range equivalence ratio and voltage (SAE J1979 PID 0x27)."
     fields: *o2_wr_voltage
@@ -325,7 +324,7 @@ candidates:
     did: 0xF428
     name: O2_S5_WR_VOLTAGE
     label: O2 sensor 5 (WR)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 5 wide range equivalence ratio and voltage (SAE J1979 PID 0x28)."
     fields: *o2_wr_voltage
@@ -334,7 +333,7 @@ candidates:
     did: 0xF429
     name: O2_S6_WR_VOLTAGE
     label: O2 sensor 6 (WR)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 6 wide range equivalence ratio and voltage (SAE J1979 PID 0x29)."
     fields: *o2_wr_voltage
@@ -343,7 +342,7 @@ candidates:
     did: 0xF42A
     name: O2_S7_WR_VOLTAGE
     label: O2 sensor 7 (WR)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 7 wide range equivalence ratio and voltage (SAE J1979 PID 0x2A)."
     fields: *o2_wr_voltage
@@ -352,7 +351,7 @@ candidates:
     did: 0xF42B
     name: O2_S8_WR_VOLTAGE
     label: O2 sensor 8 (WR)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 8 wide range equivalence ratio and voltage (SAE J1979 PID 0x2B)."
     fields: *o2_wr_voltage
@@ -361,7 +360,7 @@ candidates:
     did: 0xF42C
     name: COMMANDED_EGR
     label: Commanded EGR
-    group: air
+    group: emissions
     length: 1
     factor_num: 100
     factor_den: 255
@@ -375,7 +374,7 @@ candidates:
     did: 0xF42D
     name: EGR_ERROR
     label: EGR error
-    group: air
+    group: emissions
     length: 1
     factor_num: 25
     factor_den: 32
@@ -389,7 +388,7 @@ candidates:
     did: 0xF434
     name: O2_S1_WR_CURRENT
     label: O2 sensor 1 (WR current)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 1 wide range equivalence ratio and current (SAE J1979 PID 0x34)."
     fields: &o2_wr_current
@@ -400,7 +399,7 @@ candidates:
     did: 0xF435
     name: O2_S2_WR_CURRENT
     label: O2 sensor 2 (WR current)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 2 wide range equivalence ratio and current (SAE J1979 PID 0x35)."
     fields: *o2_wr_current
@@ -409,7 +408,7 @@ candidates:
     did: 0xF436
     name: O2_S3_WR_CURRENT
     label: O2 sensor 3 (WR current)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 3 wide range equivalence ratio and current (SAE J1979 PID 0x36)."
     fields: *o2_wr_current
@@ -418,7 +417,7 @@ candidates:
     did: 0xF437
     name: O2_S4_WR_CURRENT
     label: O2 sensor 4 (WR current)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 4 wide range equivalence ratio and current (SAE J1979 PID 0x37)."
     fields: *o2_wr_current
@@ -427,7 +426,7 @@ candidates:
     did: 0xF438
     name: O2_S5_WR_CURRENT
     label: O2 sensor 5 (WR current)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 5 wide range equivalence ratio and current (SAE J1979 PID 0x38)."
     fields: *o2_wr_current
@@ -436,7 +435,7 @@ candidates:
     did: 0xF439
     name: O2_S6_WR_CURRENT
     label: O2 sensor 6 (WR current)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 6 wide range equivalence ratio and current (SAE J1979 PID 0x39)."
     fields: *o2_wr_current
@@ -445,7 +444,7 @@ candidates:
     did: 0xF43A
     name: O2_S7_WR_CURRENT
     label: O2 sensor 7 (WR current)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 7 wide range equivalence ratio and current (SAE J1979 PID 0x3A)."
     fields: *o2_wr_current
@@ -454,7 +453,7 @@ candidates:
     did: 0xF43B
     name: O2_S8_WR_CURRENT
     label: O2 sensor 8 (WR current)
-    group: air
+    group: emissions
     length: 4
     description: "Oxygen sensor 8 wide range equivalence ratio and current (SAE J1979 PID 0x3B)."
     fields: *o2_wr_current
@@ -585,7 +584,7 @@ candidates:
     did: 0xF48E
     name: ENGINE_FRICTION_TORQUE_PCT
     label: Friction torque
-    group: torque
+    group: engine
     length: 1
     factor_num: 1
     factor_den: 1
@@ -628,49 +627,59 @@ identification:
     name: SPARE_PART_NUMBER
     label: Spare part number
     description: "Vehicle manufacturer spare part number (ISO 14229-1 Annex C)."
+    group: diagnostics
     encoding: ascii
   - did: 0xF188
     name: ECU_SOFTWARE_NUMBER
     label: ECU software number
     description: "Vehicle manufacturer ECU software number (ISO 14229-1 Annex C)."
+    group: diagnostics
     encoding: ascii
   - did: 0xF189
     name: ECU_SOFTWARE_VERSION
     label: ECU software version
     description: "Vehicle manufacturer ECU software version number (ISO 14229-1 Annex C)."
+    group: diagnostics
     encoding: ascii
   - did: 0xF18A
     name: SYSTEM_SUPPLIER_ID
     label: System supplier
     description: "System supplier identifier (ISO 14229-1 Annex C)."
+    group: diagnostics
     encoding: ascii
   - did: 0xF191
     name: ECU_HARDWARE_NUMBER
     label: ECU hardware number
     description: "Vehicle manufacturer ECU hardware number (ISO 14229-1 Annex C)."
+    group: diagnostics
     encoding: ascii
   - did: 0xF192
     name: SUPPLIER_HARDWARE_NUMBER
     label: Supplier HW number
     description: "System supplier ECU hardware number (ISO 14229-1 Annex C)."
+    group: diagnostics
     encoding: ascii
   - did: 0xF193
     name: SUPPLIER_HARDWARE_VERSION
     label: Supplier HW version
     description: "System supplier ECU hardware version number (ISO 14229-1 Annex C)."
+    group: diagnostics
     encoding: ascii
   - did: 0xF194
     name: SUPPLIER_SOFTWARE_NUMBER
     label: Supplier SW number
     description: "System supplier ECU software number (ISO 14229-1 Annex C)."
+    group: diagnostics
     encoding: ascii
   - did: 0xF195
     name: SUPPLIER_SOFTWARE_VERSION
     label: Supplier SW version
     description: "System supplier ECU software version number (ISO 14229-1 Annex C)."
+    group: diagnostics
     encoding: ascii
   - did: 0xF197
     name: SYSTEM_NAME
     label: System name
     description: "System name or engine type (ISO 14229-1 Annex C)."
+    group: diagnostics
     encoding: ascii

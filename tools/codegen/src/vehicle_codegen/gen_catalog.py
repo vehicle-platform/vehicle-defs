@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from . import categories
 from .yaml_checks import frame_allowed, request_allowed, single_frame
 
 SOURCE = "uds/vehicle_cl250.yaml + uds/obd_catalog.yaml"
@@ -36,7 +37,7 @@ _FIELD_OPTIONAL = ("size", "bit", "bits", "enum", "not_used_raw")
 _FIELD_SIZES = (1, 2, 3, 4)
 # ISO 14229-1 Annex C identification DIDs. 0xF18C (serial number) and 0xF190 (VIN) are
 # personal data (D-033, D-059) and never listed.
-_IDENT_REQUIRED = ("did", "name", "label", "description", "encoding")
+_IDENT_REQUIRED = ("did", "name", "label", "description", "encoding", "group")
 _IDENT_RANGE = (0xF180, 0xF19F)
 _IDENT_PERSONAL = (0xF18C, 0xF190)
 STATUS_POLLED = "polled"
@@ -221,6 +222,8 @@ def _check_identification(
             errors.append(f"{label}: empty label")
         if not (isinstance(e["description"], str) and e["description"].strip()):
             errors.append(f"{label}: empty description")
+        if e["group"] not in categories.ids():
+            errors.append(f"{label}: group '{e['group']}' not in signal_categories.yaml")
         if e["encoding"] != "ascii":
             errors.append(f"{label}: encoding must be ascii")
         if "length" in e:
@@ -242,10 +245,7 @@ def check_catalog(cand: dict[str, Any], vehicle: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     if cand.get("schema_version") != 1:
         errors.append("candidates: schema_version must be 1")
-    groups = cand.get("groups")
-    if not (isinstance(groups, list) and groups and len(set(groups)) == len(groups)):
-        return errors + ["candidates: groups must be a non-empty list without duplicates"]
-    gset = set(groups)
+    gset = set(categories.ids())
     polled_names = [d["name"] for d in vehicle["dids"]]
     polled_dids = {d["did"] for d in vehicle["dids"]}
     meta = cand.get("polled") or {}
@@ -364,7 +364,7 @@ def catalog(cand: dict[str, Any], vehicle: dict[str, Any]) -> list[dict[str, Any
 
 def identification(cand: dict[str, Any]) -> list[dict[str, Any]]:
     """ISO 14229-1 identification DIDs by DID (ASCII, variable length, never polled)."""
-    keys = ("did", "name", "label", "description", "encoding")
+    keys = ("did", "name", "label", "group", "description", "encoding")
     return [{k: e[k] for k in keys} for e in sorted(cand["identification"], key=lambda e: e["did"])]
 
 
@@ -385,7 +385,14 @@ def generate_python(cand: dict[str, Any], vehicle: dict[str, Any], iso: dict[str
         "# `byte`, big-endian) >> `bit` & (2^`bits` - 1), then the same formula.",
         "",
     ]
-    lines.append("GROUPS = (" + ", ".join(f'"{g}"' for g in cand["groups"]) + ",)")
+    lines.append("GROUPS = (" + ", ".join(f'"{g}"' for g in categories.ids()) + ",)")
+    lines.append("CATEGORIES = (")
+    lines += [
+        f'    {{"id": "{c["id"]}", "label": {_py(c["label"])}, '
+        f'"description": {_py(c["description"])}}},'
+        for c in categories.load()
+    ]
+    lines.append(")")
     lines.append(f'STATUS_POLLED = "{STATUS_POLLED}"')
     lines.append(f'STATUS_CANDIDATE = "{STATUS_CANDIDATE}"')
     lines += ["", "SIGNALS = {"]
@@ -423,7 +430,8 @@ def generate_python(cand: dict[str, Any], vehicle: dict[str, Any], iso: dict[str
     for i in ident:
         lines.append(
             f'    "{i["name"]}": {{"did": 0x{i["did"]:04X}, "label": {_py(i["label"])}, '
-            f'"encoding": "{i["encoding"]}", "description": {_py(i["description"])}}},'
+            f'"group": "{i["group"]}", "encoding": "{i["encoding"]}", '
+            f'"description": {_py(i["description"])}}},'
         )
     lines += [
         "}",
@@ -760,7 +768,7 @@ def generate_dart(cand: dict[str, Any], vehicle: dict[str, Any]) -> str:
         "",
         "/// UI groups, in display order.",
         "const List<String> vehicleSignalGroups = <String>["
-        + ", ".join(_dart_str(g) for g in cand["groups"])
+        + ", ".join(_dart_str(g) for g in categories.ids())
         + "];",
         "",
         "/// Polled DIDs first (tester table order), then unpolled entries by DID.",
@@ -805,12 +813,14 @@ def generate_dart(cand: dict[str, Any], vehicle: dict[str, Any]) -> str:
         "    required this.did,",
         "    required this.name,",
         "    required this.label,",
+        "    required this.group,",
         "    required this.description,",
         "  });",
         "",
         "  final int did;",
         "  final String name;",
         "  final String label;",
+        "  final String group;",
         "  final String description;",
         "}",
         "",
@@ -823,6 +833,7 @@ def generate_dart(cand: dict[str, Any], vehicle: dict[str, Any]) -> str:
             f"    did: 0x{i['did']:04X},",
             f"    name: {_dart_str(i['name'])},",
             f"    label: {_dart_str(i['label'])},",
+            f"    group: {_dart_str(i['group'])},",
             f"    description: {_dart_str(i['description'])},",
             "  ),",
         ]

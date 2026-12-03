@@ -86,6 +86,7 @@ schema_version: 1
 sensors:
   imu_accel_x:
     description: Longitudinal acceleration from the IMU.
+    group: dynamics
     unit: m/s2
     sample_period_ms: 10
     stale_after_ms: 30
@@ -93,6 +94,7 @@ sensors:
     rt_core: null
   imu_accel_y:
     description: Lateral acceleration from the IMU.
+    group: dynamics
     unit: m/s2
     sample_period_ms: 10
     stale_after_ms: 30
@@ -100,6 +102,7 @@ sensors:
     rt_core: null
   imu_accel_z:
     description: Vertical acceleration from the IMU.
+    group: dynamics
     unit: m/s2
     sample_period_ms: 10
     stale_after_ms: 30
@@ -107,6 +110,7 @@ sensors:
     rt_core: null
   imu_gyro_x:
     description: Roll rate from the IMU.
+    group: dynamics
     unit: deg/s
     sample_period_ms: 10
     stale_after_ms: 30
@@ -114,6 +118,7 @@ sensors:
     rt_core: null
   imu_gyro_y:
     description: Pitch rate from the IMU.
+    group: dynamics
     unit: deg/s
     sample_period_ms: 10
     stale_after_ms: 30
@@ -121,6 +126,7 @@ sensors:
     rt_core: null
   imu_gyro_z:
     description: Yaw rate from the IMU.
+    group: dynamics
     unit: deg/s
     sample_period_ms: 10
     stale_after_ms: 30
@@ -128,6 +134,7 @@ sensors:
     rt_core: null
   gps_ground_speed:
     description: GNSS ground speed (NAV-PVT gSpeed), valid only with a fix.
+    group: gps
     unit: m/s
     sample_period_ms: 100
     stale_after_ms: 300
@@ -135,6 +142,7 @@ sensors:
     rt_core: null
   gps_speed_accuracy:
     description: GNSS speed accuracy estimate (NAV-PVT sAcc).
+    group: gps
     unit: m/s
     sample_period_ms: 100
     stale_after_ms: 300
@@ -142,6 +150,7 @@ sensors:
     rt_core: null
   gps_heading:
     description: GNSS heading of motion (NAV-PVT headMot), never a position.
+    group: gps
     unit: deg
     sample_period_ms: 100
     stale_after_ms: 300
@@ -149,6 +158,7 @@ sensors:
     rt_core: null
   gps_fix_type:
     description: GNSS fix type (ble gpsBlock.fixType values).
+    group: gps
     unit: enum
     sample_period_ms: 100
     stale_after_ms: 300
@@ -156,6 +166,7 @@ sensors:
     rt_core: null
   lean_angle:
     description: Lean angle from the EKF (D-065); positive = right.
+    group: dynamics
     unit: deg
     sample_period_ms: 100
     stale_after_ms: 300
@@ -163,6 +174,7 @@ sensors:
     rt_core: can.EkfLean.LEAN_ANGLE
   can_tx_error_count:
     description: Vehicle-bus CAN controller transmit error counter.
+    group: link_health
     unit: count
     sample_period_ms: 100
     stale_after_ms: 300
@@ -170,6 +182,7 @@ sensors:
     rt_core: null
   can_rx_error_count:
     description: Vehicle-bus CAN controller receive error counter.
+    group: link_health
     unit: count
     sample_period_ms: 100
     stale_after_ms: 300
@@ -177,6 +190,7 @@ sensors:
     rt_core: null
   can_bus_off_count:
     description: Vehicle-bus bus-off events since start.
+    group: link_health
     unit: count
     sample_period_ms: 100
     stale_after_ms: 300
@@ -184,6 +198,7 @@ sensors:
     rt_core: uds.RT_CORE_HEALTH.VEHICLE_BUS_OFFS
   unanswered_did_count:
     description: UDS DID requests that timed out without any response since boot (the BLE unansweredDidCount counter, saturating; D-068 item 2, D-103 item 3).
+    group: link_health
     unit: count
     sample_period_ms: 100
     stale_after_ms: 300
@@ -191,6 +206,7 @@ sensors:
     rt_core: null
   tester_rtt_max:
     description: Largest vehicle-bus request round trip since the last report (D-058).
+    group: link_health
     unit: ms
     sample_period_ms: 100
     stale_after_ms: 300
@@ -198,6 +214,7 @@ sensors:
     rt_core: null
   tester_nrc78_count:
     description: NRC 0x78 (response pending) answers since start (D-058).
+    group: link_health
     unit: count
     sample_period_ms: 100
     stale_after_ms: 300
@@ -205,6 +222,7 @@ sensors:
     rt_core: null
   tester_step_gap_max:
     description: Largest gap between two tester steps since the last report (D-053).
+    group: link_health
     unit: ms
     sample_period_ms: 100
     stale_after_ms: 300
@@ -212,6 +230,7 @@ sensors:
     rt_core: uds.RT_CORE_HEALTH.STEP_GAP_MAX_MS
   tester_rtt_did:
     description: DID of the packet's rotating round-trip record that the tester counters rttMinMs .. rttNrc78Count belong to (D-058 item 1); 0 = no record.
+    group: link_health
     unit: ""
     sample_period_ms: 100
     stale_after_ms: 300
@@ -322,6 +341,7 @@ signals:
   # ---- drivetrain basics (the gear estimate comes early: many signals use it) ----
   gearbox_ratio_measured:
     class: A
+    group: motion
     description: Measured gearbox ratio (engine revs per gearbox output rev) from RPM and ECU speed.
     catalog: Gear estimate
     unit: ratio
@@ -338,6 +358,7 @@ signals:
     output: [log]
   gear_estimate:
     class: A
+    group: motion
     description: "Engaged gear (1-6) matched to the measured ratio, 0 = no gear matches. Rule: the gear whose ratio is nearest to gearbox_ratio_measured (relative distance, the lower gear on a tie) if within derived_gear_match_tolerance, else 0."
     catalog: Gear estimate
     unit: enum
@@ -358,6 +379,7 @@ signals:
     output: [log]
   vehicle_accel:
     class: A
+    group: motion
     description: Longitudinal acceleration from the ECU speed derivative, filtered.
     catalog: Longitudinal acceleration, jerk
     unit: m/s2
@@ -370,6 +392,7 @@ signals:
     output: [log]
   vehicle_jerk:
     class: A
+    group: motion
     description: Longitudinal jerk, the derivative of the filtered acceleration.
     catalog: Longitudinal acceleration, jerk
     unit: m/s3
@@ -382,6 +405,7 @@ signals:
     output: [log]
   accel_imu_residual:
     class: A
+    group: dynamics
     description: IMU longitudinal acceleration minus the speed-derived acceleration (cross-check).
     catalog: Longitudinal acceleration, jerk
     unit: m/s2
@@ -394,6 +418,7 @@ signals:
     output: [log]
   trip_distance:
     class: A
+    group: motion
     description: Distance since key-on, integral of the ECU speed.
     catalog: Distance, trip time, idle time, stops
     unit: km
@@ -405,6 +430,7 @@ signals:
     output: [log]
   trip_time:
     class: A
+    group: motion
     description: Time since key-on with the engine running.
     catalog: Distance, trip time, idle time, stops
     unit: s
@@ -416,6 +442,7 @@ signals:
     output: [log]
   idle_time:
     class: A
+    group: motion
     description: Time with the engine running and the vehicle standing (speed 0, RPM above 0).
     catalog: Distance, trip time, idle time, stops
     unit: s
@@ -427,6 +454,7 @@ signals:
     output: [log]
   stop_event:
     class: A
+    group: motion
     description: Vehicle came to a stop with the engine running; the value is the stop duration.
     catalog: Distance, trip time, idle time, stops
     unit: s
@@ -437,6 +465,7 @@ signals:
     output: [log]
   clutch_state:
     class: A
+    group: motion
     description: "Clutch state while moving, 0 = engaged, 1 = disengaged, 2 = slipping. Rule (D-103, provisional): only while moving (VEHICLE_SPEED > derived_moving_speed_min_kmh); engaged = the measured ratio within derived_gear_ratio_tolerance of a gear ratio; slipping = above the nearest gear by more than the tolerance with THROTTLE_POS > derived_throttle_load_min_pct; disengaged = farther than the tolerance from every gear otherwise."
     catalog: Clutch disengaged / slipping, neutral / coasting
     unit: enum
@@ -463,6 +492,7 @@ signals:
     output: [log]
   clutch_slip_ratio:
     class: A
+    group: motion
     description: "Measured over nominal gearbox ratio of the nearest gear; above 1 under load = clutch slip. Rule (D-103): nominal = the gear ratio of gear_estimate; invalid while gear_estimate is invalid."
     catalog: Clutch disengaged / slipping, neutral / coasting
     unit: ratio
@@ -483,6 +513,7 @@ signals:
     output: [log]
   neutral_coasting_state:
     class: A
+    group: motion
     description: "Moving state, 0 = geared and driven, 1 = neutral, 2 = coasting (throttle closed). Rule (D-103, provisional): only while moving; neutral = no valid gear_estimate; coasting = a gear and THROTTLE_POS <= derived_throttle_closed_max_pct; else driven."
     catalog: Clutch disengaged / slipping, neutral / coasting
     unit: enum
@@ -501,6 +532,7 @@ signals:
     output: [log]
   shift_event:
     class: A
+    group: motion
     description: "Gear change detected from an RPM step with continuous speed. Rule (D-103, provisional): an ENGINE_SPEED change of at least shift_event_rpm_step_min_rpm within shift_event_window_ms while VEHICLE_SPEED changes by at most shift_event_speed_change_max_kmh; the value is the duration of the step."
     catalog: Shift events and shift time
     unit: ms
@@ -511,6 +543,7 @@ signals:
     output: [log]
   launch_event:
     class: A
+    group: motion
     description: "Moving off from rest; the value is the clutch slip time of the launch. Rule (D-103, provisional): starts when VEHICLE_SPEED rises above derived_moving_speed_min_kmh from rest, ends when the measured ratio is within derived_gear_ratio_tolerance of gear 1 or the speed passes launch_event_end_speed_kmh."
     catalog: Shift events and shift time; launch and clutch engagement
     unit: ms
@@ -527,6 +560,7 @@ signals:
     output: [log]
   braking_event:
     class: A
+    group: motion
     description: "Braking event detected from a deceleration threshold; the value is the deceleration peak. Rule (D-103, provisional): vehicle_accel below -braking_event_decel_min_mps2 for at least braking_event_min_duration_ms."
     catalog: Braking events, deceleration peak
     unit: m/s2
@@ -537,6 +571,7 @@ signals:
     output: [log]
   wheel_slip:
     class: A
+    group: motion
     description: "Relative difference of the ECU speed and the GNSS speed under acceleration or braking. Rule (D-103, provisional): only with a 3D fix, gps_speed_accuracy <= derived_gnss_speed_accuracy_max_mps, VEHICLE_SPEED > wheel_slip_speed_min_kmh and |vehicle_accel| > wheel_slip_accel_min_mps2; positive = ECU speed above GNSS speed."
     catalog: Wheel slip (approx.)
     unit: "%"
@@ -556,6 +591,7 @@ signals:
     output: [log]
   speedometer_error:
     class: B
+    group: ride_summary
     description: "Mean ECU speed error against the GNSS speed at steady speed with a good fix. Rule (D-103, provisional): steady speed = VEHICLE_SPEED spread within derived_steady_speed_spread_kmh for derived_steady_min_duration_ms above derived_calibration_speed_min_kmh (no gear condition); only samples with a 3D fix and gps_speed_accuracy <= derived_gnss_speed_accuracy_max_mps; error = mean of (ECU - GNSS) / GNSS x 100."
     catalog: Speedometer error / effective tyre radius
     unit: "%"
@@ -574,6 +610,7 @@ signals:
     output: [log, ride_summary]
   effective_tyre_radius:
     class: B
+    group: ride_summary
     description: "Effective rear tyre radius from the GNSS speed and the engine-side ratio at steady speed. Rule (D-103, provisional): the samples of speedometer_error that also have a valid gear_estimate n; per sample radius = GNSS speed / (2 pi x ENGINE_SPEED / 60 / (primary_reduction_ratio x gear_ratio_n x secondary_reduction_ratio)); the ride value is the median."
     catalog: Speedometer error / effective tyre radius
     unit: m
@@ -604,6 +641,7 @@ signals:
   # ---- chassis IMU ----
   yaw_rate:
     class: A
+    group: dynamics
     description: Yaw rate of the vehicle from the IMU z gyro.
     catalog: Yaw rate, lateral acceleration, turn radius
     unit: deg/s
@@ -616,6 +654,7 @@ signals:
     output: [log]
   lateral_accel:
     class: A
+    group: dynamics
     description: Lateral acceleration from the speed and the yaw rate (a_lat = v * omega).
     catalog: Yaw rate, lateral acceleration, turn radius
     unit: m/s2
@@ -627,6 +666,7 @@ signals:
     output: [log]
   turn_radius:
     class: A
+    group: dynamics
     description: Turn radius from the speed and the yaw rate (r = v / omega); invalid when going straight.
     catalog: Yaw rate, lateral acceleration, turn radius
     unit: m
@@ -638,6 +678,7 @@ signals:
     output: [log]
   lean_crosscheck_residual:
     class: A
+    group: dynamics
     description: EKF lean angle minus the lean implied by the lateral acceleration (information only).
     catalog: Yaw rate, lateral acceleration, turn radius
     unit: deg
@@ -649,6 +690,7 @@ signals:
     output: [log]
   pitch_event:
     class: A
+    group: dynamics
     description: "Wheelie or stoppie candidate from a pitch-rate peak; the value is the peak pitch rate. Rule (D-103, provisional): |imu_gyro_y| above pitch_event_rate_min_dps while moving; the value is the peak of the excursion."
     catalog: Pitch events, road roughness
     unit: deg/s
@@ -659,6 +701,7 @@ signals:
     output: [log]
   road_roughness:
     class: A
+    group: dynamics
     description: "RMS of the vertical acceleration in a band, a road-surface roughness index. Rule (D-103, provisional): band road_roughness_band_low_hz..road_roughness_band_high_hz, only while moving."
     catalog: Pitch events, road roughness
     unit: m/s2
@@ -671,6 +714,7 @@ signals:
     output: [log]
   engine_vibration_rms:
     class: A
+    group: dynamics
     description: RMS of the engine vibration in a window, per RPM.
     catalog: Engine vibration features
     pending_inputs:
@@ -685,6 +729,7 @@ signals:
     output: [log]
   engine_vibration_crest:
     class: A
+    group: dynamics
     description: Crest factor (peak over RMS) of the engine vibration in a window.
     catalog: Engine vibration features
     pending_inputs:
@@ -699,6 +744,7 @@ signals:
     output: [log]
   engine_vibration_order_amp:
     class: A
+    group: dynamics
     description: Amplitude of the dominant engine order per RPM band.
     catalog: Engine vibration features
     pending_inputs:
@@ -717,6 +763,7 @@ signals:
   # ---- torque, power, fuel ----
   engine_torque:
     class: A
+    group: engine
     description: Actual engine torque in Nm (actual torque percent times the reference torque).
     catalog: Engine torque estimate, torque structure
     unit: Nm
@@ -728,6 +775,7 @@ signals:
     output: [log]
   demand_torque:
     class: A
+    group: engine
     description: Demanded engine torque in Nm (demand torque percent times the reference torque).
     catalog: Engine torque estimate, torque structure
     unit: Nm
@@ -739,6 +787,7 @@ signals:
     output: [log]
   torque_gap:
     class: A
+    group: engine
     description: Demanded minus actual engine torque (drivability gap).
     catalog: Engine torque estimate, torque structure
     unit: Nm
@@ -750,6 +799,7 @@ signals:
     output: [log]
   friction_torque:
     class: A
+    group: engine
     description: Engine friction torque, with coolant and oil temperature as the context of the torque structure.
     catalog: Engine torque estimate, torque structure
     pending_inputs:
@@ -763,6 +813,7 @@ signals:
     output: [log]
   engine_power:
     class: A
+    group: engine
     description: Engine power from the torque estimate and the RPM (P = T * omega).
     catalog: Engine power estimate
     unit: kW
@@ -774,6 +825,7 @@ signals:
     output: [log]
   air_density:
     class: A
+    group: air_intake
     description: "Air density from the barometric pressure and the intake air temperature. Rule: rho = BAROMETRIC_PRESSURE / (dry_air_gas_constant_j_per_kg_k x INTAKE_AIR_TEMP in K) (ideal gas, dry air)."
     catalog: Air density, power correction
     unit: kg/m3
@@ -785,6 +837,7 @@ signals:
     output: [log]
   power_correction_factor:
     class: A
+    group: engine
     description: "SAE J1349-style power correction factor from the air density. Rule: rho_ref / air_density, with rho_ref the dry-air density at j1349_reference_pressure_kpa and j1349_reference_temperature_c (the same ideal-gas formula as air_density)."
     catalog: Air density, power correction
     unit: ratio
@@ -796,6 +849,7 @@ signals:
     output: [log]
   wheel_power_estimate:
     class: A
+    group: engine
     description: Virtual-dyno wheel power from the acceleration and speed (m*a*v plus drag and rolling).
     catalog: Engine power estimate
     pending_inputs:
@@ -813,6 +867,7 @@ signals:
     output: [log]
   air_fuel_ratio:
     class: A
+    group: emissions
     description: Commanded air-fuel ratio from the commanded lambda (AFR = lambda * stoichiometric AFR).
     catalog: Air–fuel ratio
     unit: ratio
@@ -824,6 +879,7 @@ signals:
     output: [log]
   fuel_rate_maf:
     class: A
+    group: fuel
     description: Fuel rate from the air mass flow and the commanded AFR (MAF / (AFR * fuel density)).
     catalog: Fuel consumption, L/100 km, range
     unit: L/h
@@ -839,6 +895,7 @@ signals:
     output: [log]
   fuel_consumption_instant:
     class: A
+    group: fuel
     description: Instantaneous fuel consumption per 100 km from the ECU fuel rate and the speed.
     catalog: Fuel consumption, L/100 km, range
     unit: L/100km
@@ -850,6 +907,7 @@ signals:
     output: [log]
   fuel_consumption_avg:
     class: A
+    group: fuel
     description: Fuel consumption per 100 km averaged over a long window.
     catalog: Fuel consumption, L/100 km, range
     unit: L/100km
@@ -862,6 +920,7 @@ signals:
     output: [log]
   fuel_range:
     class: A
+    group: fuel
     description: Remaining range from the fuel level, the tank capacity and the average consumption.
     catalog: Fuel consumption, L/100 km, range
     unit: km
@@ -873,6 +932,7 @@ signals:
     output: [log]
   bsfc:
     class: A
+    group: fuel
     description: Brake-specific fuel consumption from the fuel rate and the power estimate.
     catalog: Fuelling per stroke, BSFC
     unit: g/kWh
@@ -884,6 +944,7 @@ signals:
     output: [log]
   fuel_per_stroke:
     class: A
+    group: fuel
     description: Fuel mass per injection (one per engine_revolutions_per_cycle revolutions) from the fuel rate and the RPM.
     catalog: Fuelling per stroke, BSFC
     unit: mg
@@ -895,6 +956,7 @@ signals:
     output: [log]
   volumetric_efficiency:
     class: A
+    group: air_intake
     description: "Approximate volumetric efficiency by the speed-density method. Rule (D-103): VE = MAF_RATE / (rho x engine_displacement_cm3 x ENGINE_SPEED / (60 x engine_revolutions_per_cycle)) x 100, with rho = INTAKE_MAP / (dry_air_gas_constant_j_per_kg_k x INTAKE_AIR_TEMP) (ideal gas, dry air); unit conversions as needed."
     catalog: Volumetric efficiency
     unit: "%"
@@ -913,6 +975,7 @@ signals:
     output: [log]
   total_fuel_trim:
     class: A
+    group: fuel
     description: Short-term plus long-term fuel trim.
     catalog: Total fuel trim, trim per (RPM, load) cell
     unit: "%"
@@ -924,6 +987,7 @@ signals:
     output: [log]
   throttle_channel_residual:
     class: A
+    group: diagnostics
     description: Largest residual between the absolute, second and relative throttle position channels.
     catalog: Throttle and intake plausibility residuals
     unit: "%"
@@ -938,6 +1002,7 @@ signals:
     output: [log]
   throttle_command_residual:
     class: A
+    group: diagnostics
     description: Commanded throttle minus the actual throttle position.
     catalog: Throttle and intake plausibility residuals
     unit: "%"
@@ -949,6 +1014,7 @@ signals:
     output: [log]
   grip_channel_residual:
     class: A
+    group: diagnostics
     description: Residual between the two grip (accelerator pedal) position channels.
     catalog: Throttle and intake plausibility residuals
     unit: "%"
@@ -960,6 +1026,7 @@ signals:
     output: [log]
   intake_flow_residual:
     class: A
+    group: air_intake
     description: "Measured air mass flow against the speed-density estimate, relative. Rule (D-103, provisional): (MAF_RATE - expected) / expected x 100 with expected = intake_flow_residual_ve_reference_pct / 100 x rho x engine_displacement_cm3 x ENGINE_SPEED / (60 x engine_revolutions_per_cycle) (rho as in volumetric_efficiency)."
     catalog: Throttle and intake plausibility residuals
     unit: "%"
@@ -979,6 +1046,7 @@ signals:
     output: [log]
   idle_map_residual:
     class: A
+    group: air_intake
     description: "MAP at closed throttle against the expected value for the idle RPM (air leak hint). Rule (D-103, provisional): INTAKE_MAP minus idle_map_residual_expected_kpa while THROTTLE_POS <= derived_throttle_closed_max_pct and ENGINE_SPEED in the idle band."
     catalog: Throttle and intake plausibility residuals
     unit: kPa
@@ -990,6 +1058,7 @@ signals:
     output: [log]
   altitude_change:
     class: A
+    group: gps
     description: "Altitude change since key-on from the barometric formula. Rule: dry_air_gas_constant_j_per_kg_k x INTAKE_AIR_TEMP in K / g0 x ln(p_first / p) (hypsometric equation)."
     catalog: Altitude change, road grade
     unit: m
@@ -1001,6 +1070,7 @@ signals:
     output: [log]
   road_grade:
     class: A
+    group: gps
     description: Road grade from the altitude change over the distance, with the IMU pitch as context.
     catalog: Altitude change, road grade
     unit: "%"
@@ -1015,6 +1085,7 @@ signals:
   # ---- thermal, electrical ----
   coolant_rate:
     class: A
+    group: temperature
     description: Rate of change of the coolant temperature.
     catalog: Warm-up curve, thermal rate, heat soak
     unit: degC/min
@@ -1027,6 +1098,7 @@ signals:
     output: [log]
   oil_temp_rate:
     class: A
+    group: temperature
     description: Rate of change of the oil temperature.
     catalog: Warm-up curve, thermal rate, heat soak
     unit: degC/min
@@ -1039,6 +1111,7 @@ signals:
     output: [log]
   heat_soak_delta:
     class: A
+    group: temperature
     description: "Intake air minus ambient temperature at low speed (heat soak). Rule (D-103, provisional): only while VEHICLE_SPEED <= heat_soak_delta_speed_max_kmh."
     catalog: Warm-up curve, thermal rate, heat soak
     unit: degC
@@ -1050,6 +1123,7 @@ signals:
     output: [log]
   charging_plateau_voltage:
     class: A
+    group: electrical
     description: "Regulated battery voltage plateau while the engine runs above cranking RPM. Rule (D-103, provisional): the window mean of BATTERY_VOLTAGE while ENGINE_SPEED > charging_plateau_rpm_min."
     catalog: Charging health, cranking dip
     unit: V
@@ -1062,6 +1136,7 @@ signals:
     output: [log]
   charging_ripple:
     class: A
+    group: electrical
     description: Peak-to-peak ripple of the battery voltage while charging.
     catalog: Charging health, cranking dip
     # The stator ripple fundamental is ~0.8-5.4 kHz (6 pole pairs); the ~1.25 Hz DID poll
@@ -1078,6 +1153,7 @@ signals:
     output: [log]
   cranking_dip:
     class: A
+    group: electrical
     description: "Lowest battery voltage during the start (RPM from 0 to above 0). Rule (D-103, provisional): the start ends when ENGINE_SPEED first exceeds derived_idle_rpm_min."
     catalog: Charging health, cranking dip
     unit: V
@@ -1088,6 +1164,7 @@ signals:
     output: [log]
   battery_rest_voltage:
     class: A
+    group: electrical
     description: "Key-on battery voltage before the crank. Rule (D-103): the BATTERY_VOLTAGE sample fresh at the last ENGINE_SPEED = 0 sample before a start (ENGINE_SPEED from 0 to above 0); one event per start."
     catalog: Battery rest voltage
     unit: V
@@ -1100,6 +1177,7 @@ signals:
   # ---- engine stress, idle, decel, fuel level ----
   cold_engine_abuse:
     class: A
+    group: engine
     description: "Set while revs or load exceed a threshold with the coolant below operating temperature. Rule (D-103, provisional): COOLANT_TEMP below derived_operating_coolant_degc and (ENGINE_SPEED > cold_engine_abuse_rpm_max or ENGINE_LOAD > cold_engine_abuse_load_max_pct)."
     catalog: Cold-engine abuse, over-rev, lugging
     unit: flag
@@ -1111,6 +1189,7 @@ signals:
     output: [log]
   over_rev:
     class: A
+    group: engine
     description: "Set while the RPM is near the limiter. Rule (D-103, provisional): ENGINE_SPEED >= over_rev_rpm_min."
     catalog: Cold-engine abuse, over-rev, lugging
     unit: flag
@@ -1122,6 +1201,7 @@ signals:
     output: [log]
   lugging:
     class: A
+    group: engine
     description: "Set while the load is high at low RPM in the engaged gear. Rule (D-103, provisional): gear_estimate >= 2, ENGINE_SPEED < lugging_rpm_max and ENGINE_LOAD > lugging_load_min_pct."
     catalog: Cold-engine abuse, over-rev, lugging
     unit: flag
@@ -1133,6 +1213,7 @@ signals:
     output: [log]
   idle_rpm_std:
     class: A
+    group: engine
     description: "Standard deviation of the RPM at warm idle. Rule (D-103, provisional): warm idle = COOLANT_TEMP >= derived_operating_coolant_degc, at rest and ENGINE_SPEED in the idle band; samples outside it are left out."
     catalog: Idle quality
     unit: rpm
@@ -1145,6 +1226,7 @@ signals:
     output: [log]
   idle_rpm_drift:
     class: A
+    group: engine
     description: "Drift of the mean RPM at warm idle against its earlier level. Rule (D-103, provisional): warm idle as in idle_rpm_std; the earlier level is the mean of the first full window of warm idle in the ride."
     catalog: Idle quality
     unit: rpm
@@ -1157,6 +1239,7 @@ signals:
     output: [log]
   engine_braking_phase:
     class: A
+    group: engine
     description: "Set during fuel cut or engine braking (throttle closed, RPM above idle, fuel rate near 0). Rule (D-103, provisional): moving, THROTTLE_POS <= derived_throttle_closed_max_pct, ENGINE_SPEED > derived_idle_rpm_max and ENGINE_FUEL_RATE <= engine_braking_phase_fuel_rate_max_lph."
     catalog: Fuel-cut / engine-braking phases
     unit: flag
@@ -1168,6 +1251,7 @@ signals:
     output: [log]
   refuel_event:
     class: A
+    group: fuel
     description: "Fuel-level step up at rest; the value is the added fuel. Rule (D-103, provisional): at rest, a FUEL_LEVEL rise of at least refuel_event_step_min_pct between the last moving sample and the next moving sample; litres = step x fuel_tank_capacity_l / 100."
     catalog: Refuel detection, fuel-level slosh filter
     unit: L
@@ -1178,6 +1262,7 @@ signals:
     output: [log]
   fuel_level_filtered:
     class: A
+    group: fuel
     description: "Fuel level averaged over acceleration and slosh. Rule (D-103, provisional): samples with |vehicle_accel| > fuel_level_filtered_accel_max_mps2 are left out of the window mean."
     catalog: Refuel detection, fuel-level slosh filter
     unit: "%"
@@ -1190,6 +1275,7 @@ signals:
     output: [log]
   misfire_rate:
     class: A
+    group: emissions
     description: Misfires per 1000 revolutions, from the misfire monitor or the vibration order features.
     catalog: Misfire rate
     pending_inputs:
@@ -1204,6 +1290,7 @@ signals:
     output: [log]
   data_quality_mask:
     class: A
+    group: diagnostics
     description: >-
       Bit mask of the poll groups (110 ms ... 10 s) with a stale, never-received or NRC
       sample, plus tester health flags. The DID ages and states come from the tester's
@@ -1242,6 +1329,7 @@ signals:
   # ---- class B: per ride on rt-core ----
   ride_distance:
     class: B
+    group: ride_summary
     description: Distance of the ride (trip_distance when the ride closes).
     catalog: Distance, trip time, idle time, stops
     unit: km
@@ -1252,6 +1340,7 @@ signals:
     output: [log, ride_summary]
   ride_time:
     class: B
+    group: ride_summary
     description: Engine-running time of the ride.
     catalog: Distance, trip time, idle time, stops
     unit: s
@@ -1262,6 +1351,7 @@ signals:
     output: [log, ride_summary]
   ride_idle_time:
     class: B
+    group: ride_summary
     description: Idle time of the ride (engine running, vehicle standing).
     catalog: Distance, trip time, idle time, stops
     unit: s
@@ -1272,6 +1362,7 @@ signals:
     output: [log, ride_summary]
   ride_stop_count:
     class: B
+    group: ride_summary
     description: Number of stops of the ride.
     catalog: Distance, trip time, idle time, stops
     unit: count
@@ -1282,6 +1373,7 @@ signals:
     output: [log, ride_summary]
   ride_fuel_used:
     class: B
+    group: ride_summary
     description: Fuel used in the ride (integral of the ECU fuel rate).
     catalog: Fuel consumption, L/100 km, range
     unit: L
@@ -1292,6 +1384,7 @@ signals:
     output: [log, ride_summary]
   ride_fuel_consumption:
     class: B
+    group: ride_summary
     description: Fuel consumption of the ride per 100 km.
     catalog: Fuel consumption, L/100 km, range
     unit: L/100km
@@ -1302,6 +1395,7 @@ signals:
     output: [log, ride_summary]
   fuel_trim_map:
     class: B
+    group: ride_summary
     description: Mean total fuel trim per (RPM, load) cell of the ride.
     catalog: Total fuel trim, trim per (RPM, load) cell
     pending_inputs:
@@ -1317,6 +1411,7 @@ signals:
     output: [log, ride_summary]
   ride_ltft_mean:
     class: B
+    group: ride_summary
     description: Mean long-term fuel trim of the ride.
     catalog: Fuel-trim drift
     unit: "%"
@@ -1327,6 +1422,7 @@ signals:
     output: [log, ride_summary]
   ride_stft_std:
     class: B
+    group: ride_summary
     description: Standard deviation of the short-term fuel trim in the ride.
     catalog: Fuel-trim drift
     unit: "%"
@@ -1337,6 +1433,7 @@ signals:
     output: [log, ride_summary]
   operating_point_time:
     class: B
+    group: ride_summary
     description: Time per (RPM, load) cell during the ride.
     catalog: Operating-point histogram
     unit: s
@@ -1350,6 +1447,7 @@ signals:
     output: [log, ride_summary]
   ride_warmup_time:
     class: B
+    group: ride_summary
     description: "Time from start to operating coolant temperature. Rule (D-103, provisional): from the first ENGINE_SPEED above 0 to the first COOLANT_TEMP >= derived_operating_coolant_degc; invalid if the ride starts warm or never warms up."
     catalog: Warm-up curve, thermal rate, heat soak
     unit: s
@@ -1360,6 +1458,7 @@ signals:
     output: [log, ride_summary]
   ride_coolant_rate_max:
     class: B
+    group: ride_summary
     description: Largest coolant heating rate of the ride.
     catalog: Warm-up curve, thermal rate, heat soak
     unit: degC/min
@@ -1370,6 +1469,7 @@ signals:
     output: [log, ride_summary]
   ride_heat_soak_max:
     class: B
+    group: ride_summary
     description: Largest intake-minus-ambient temperature at low speed in the ride.
     catalog: Warm-up curve, thermal rate, heat soak
     unit: degC
@@ -1380,6 +1480,7 @@ signals:
     output: [log, ride_summary]
   ride_thermal_cycle_count:
     class: B
+    group: ride_summary
     description: "Cold-to-hot cycles of the coolant in the ride. Rule (D-103, provisional): one cycle = COOLANT_TEMP from below derived_cold_coolant_degc to at least derived_operating_coolant_degc (hysteresis between them)."
     catalog: Thermal cycles, time at temperature
     unit: count
@@ -1390,6 +1491,7 @@ signals:
     output: [log, ride_summary]
   ride_coolant_time_at_temp:
     class: B
+    group: ride_summary
     description: Time per coolant temperature band during the ride.
     catalog: Thermal cycles, time at temperature
     unit: s
@@ -1402,6 +1504,7 @@ signals:
     output: [log, ride_summary]
   ride_oil_time_at_temp:
     class: B
+    group: ride_summary
     description: Time per oil temperature band during the ride.
     catalog: Thermal cycles, time at temperature
     unit: s
@@ -1414,6 +1517,7 @@ signals:
     output: [log, ride_summary]
   ride_fan_on_temperature:
     class: B
+    group: ride_summary
     description: "Coolant temperature at the voltage step of the cooling fan switching on. Rule (D-103, provisional): the COOLANT_TEMP at the first BATTERY_VOLTAGE drop of at least ride_fan_on_temperature_voltage_step_v between two consecutive samples while at rest (VEHICLE_SPEED <= derived_moving_speed_min_kmh) with ENGINE_SPEED in the idle band and COOLANT_TEMP above ride_fan_on_temperature_coolant_min_degc."
     catalog: Cooling fan switch-on temperature
     unit: degC
@@ -1424,6 +1528,7 @@ signals:
     output: [log, ride_summary]
   ride_start_coolant_temp:
     class: B
+    group: ride_summary
     description: Coolant temperature at the start of the ride.
     catalog: Cool-down rate after stop
     unit: degC
@@ -1434,6 +1539,7 @@ signals:
     output: [log, ride_summary]
   ride_start_intake_temp:
     class: B
+    group: ride_summary
     description: Intake air temperature at the start of the ride (ambient at key-on).
     catalog: Cool-down rate after stop
     unit: degC
@@ -1444,6 +1550,7 @@ signals:
     output: [log, ride_summary]
   ride_end_coolant_temp:
     class: B
+    group: ride_summary
     description: Coolant temperature at the end of the ride.
     catalog: Cool-down rate after stop
     unit: degC
@@ -1454,6 +1561,7 @@ signals:
     output: [log, ride_summary]
   ride_cranking_dip:
     class: B
+    group: ride_summary
     description: Lowest cranking voltage of the ride's start.
     catalog: Charging health, cranking dip
     unit: V
@@ -1464,6 +1572,7 @@ signals:
     output: [log, ride_summary]
   ride_rest_voltage:
     class: B
+    group: ride_summary
     description: Battery rest voltage at key-on of the ride.
     catalog: Battery rest voltage
     unit: V
@@ -1474,6 +1583,7 @@ signals:
     output: [log, ride_summary]
   ride_cold_abuse_time:
     class: B
+    group: ride_summary
     description: Time of cold-engine abuse in the ride.
     catalog: Cold-engine abuse, over-rev, lugging
     unit: s
@@ -1484,6 +1594,7 @@ signals:
     output: [log, ride_summary]
   ride_over_rev_time:
     class: B
+    group: ride_summary
     description: Time near the rev limiter in the ride.
     catalog: Cold-engine abuse, over-rev, lugging
     unit: s
@@ -1494,6 +1605,7 @@ signals:
     output: [log, ride_summary]
   ride_lugging_time:
     class: B
+    group: ride_summary
     description: Time of lugging in the ride.
     catalog: Cold-engine abuse, over-rev, lugging
     unit: s
@@ -1504,6 +1616,7 @@ signals:
     output: [log, ride_summary]
   ride_idle_rpm_std:
     class: B
+    group: ride_summary
     description: Largest warm-idle RPM standard deviation of the ride.
     catalog: Idle quality
     unit: rpm
@@ -1514,6 +1627,7 @@ signals:
     output: [log, ride_summary]
   ride_idle_rpm_drift:
     class: B
+    group: ride_summary
     description: Warm-idle RPM drift over the ride.
     catalog: Idle quality
     unit: rpm
@@ -1524,6 +1638,7 @@ signals:
     output: [log, ride_summary]
   throttle_torque_lag:
     class: B
+    group: ride_summary
     description: "Lag between a throttle step and the actual torque response (cross-correlation). Rule (D-103, provisional): a step = THROTTLE_POS up by throttle_torque_lag_step_min_pct within throttle_torque_lag_step_window_ms; the lag maximises the cross-correlation over 0..throttle_torque_lag_search_max_ms; the ride value is the median over the steps. Resolvable only (D-106 item 3): NA with the reason \"poll too slow\" when the poll period of THROTTLE_POS or ACTUAL_TORQUE_PCT is longer than throttle_torque_lag_search_max_ms / throttle_torque_lag_min_samples, so fewer samples than that fall in the search range (the CL250 polls ACTUAL_TORQUE_PCT every 2000 ms: always NA until a faster poll is decided)."
     catalog: Throttle–torque response lag
     unit: ms
@@ -1534,6 +1649,7 @@ signals:
     output: [log, ride_summary]
   ride_shift_count:
     class: B
+    group: ride_summary
     description: Number of gear shifts in the ride.
     catalog: Shift events and shift time
     unit: count
@@ -1544,6 +1660,7 @@ signals:
     output: [log, ride_summary]
   ride_launch_count:
     class: B
+    group: ride_summary
     description: Number of launches from rest in the ride.
     catalog: Shift events and shift time; launch and clutch engagement
     unit: count
@@ -1554,6 +1671,7 @@ signals:
     output: [log, ride_summary]
   ride_final_drive_ratio:
     class: B
+    group: ride_summary
     description: "Final-drive ratio per gear at steady cruise in this ride. Rule (D-103, provisional): steady cruise = VEHICLE_SPEED spread within derived_steady_speed_spread_kmh for derived_steady_min_duration_ms in one valid gear_estimate above derived_calibration_speed_min_kmh; per gear n, the median over those samples of gearbox_ratio_measured x secondary_reduction_ratio / gear_ratio_n (the measured ratio already assumes secondary_reduction_ratio and the dynamic radius)."
     catalog: Final-drive ratio per gear (this ride)
     unit: ratio
@@ -1578,6 +1696,7 @@ signals:
     output: [log, ride_summary]
   coast_down_cda:
     class: B
+    group: ride_summary
     description: >-
       Drag area (CdA) from the deceleration of a coast-down with the clutch in or in neutral. Rule (D-105, provisional): a coast tick is a vehicle_accel grid tick where neutral_coasting_state = neutral or clutch_state = disengaged and VEHICLE_SPEED is within coast_down_speed_min_kmh .. coast_down_speed_max_kmh, after the coast has lasted coast_down_min_segment_ms without a break. The IMU offset of the ride is the median, over its moving ticks (VEHICLE_SPEED > derived_moving_speed_min_kmh), of imu_accel_x - vehicle_accel - g * sin(atan(road_grade / 100)), imu_accel_x being the mean of its samples in the tick period. Per coast tick y = -(vehicle_wet_mass_kg + rider_mass_default_kg) * (imu_accel_x - offset) and x = 0.5 * air_density * v^2 (v in m/s); an ordinary least-squares fit y = F_roll + CdA * x over the ride's coast ticks gives coast_down_rolling_resistance = F_roll and coast_down_cda = CdA. The IMU reading contains g * sin(grade), so the grade cancels. NA with fewer than coast_down_min_samples coast ticks, a VEHICLE_SPEED spread of the coast ticks below coast_down_min_speed_spread_kmh, no offset (no moving tick with fresh IMU and road_grade samples), or a result outside the range.
     catalog: Coast-down drag
@@ -1604,6 +1723,7 @@ signals:
     output: [log, ride_summary]
   coast_down_rolling_resistance:
     class: B
+    group: ride_summary
     description: >-
       Rolling resistance force from the deceleration of a coast-down (F = F_roll + CdA * 0.5 * rho * v^2 fit). Rule (D-105, provisional): a coast tick is a vehicle_accel grid tick where neutral_coasting_state = neutral or clutch_state = disengaged and VEHICLE_SPEED is within coast_down_speed_min_kmh .. coast_down_speed_max_kmh, after the coast has lasted coast_down_min_segment_ms without a break. The IMU offset of the ride is the median, over its moving ticks (VEHICLE_SPEED > derived_moving_speed_min_kmh), of imu_accel_x - vehicle_accel - g * sin(atan(road_grade / 100)), imu_accel_x being the mean of its samples in the tick period. Per coast tick y = -(vehicle_wet_mass_kg + rider_mass_default_kg) * (imu_accel_x - offset) and x = 0.5 * air_density * v^2 (v in m/s); an ordinary least-squares fit y = F_roll + CdA * x over the ride's coast ticks gives coast_down_rolling_resistance = F_roll and coast_down_cda = CdA. The IMU reading contains g * sin(grade), so the grade cancels. NA with fewer than coast_down_min_samples coast ticks, a VEHICLE_SPEED spread of the coast ticks below coast_down_min_speed_spread_kmh, no offset (no moving tick with fresh IMU and road_grade samples), or a result outside the range.
     catalog: Coast-down drag
@@ -1630,6 +1750,7 @@ signals:
     output: [log, ride_summary]
   ride_distance_gps:
     class: B
+    group: ride_summary
     description: Distance of the ride from the integral of the GNSS speed.
     catalog: Odometer cross-check
     unit: km
@@ -1640,6 +1761,7 @@ signals:
     output: [log, ride_summary]
   ride_odometer_mismatch:
     class: B
+    group: ride_summary
     description: Largest relative difference of the ECU odometer, the speed integral and the GNSS distance.
     catalog: Odometer cross-check
     pending_inputs:
@@ -1652,6 +1774,7 @@ signals:
     output: [log, ride_summary]
   ride_aggressiveness_score:
     class: B
+    group: ride_summary
     description: "Rider aggressiveness score from throttle rate, jerk, braking and shift features. Rule (D-103, provisional): 100 x the mean, over the features with data, of clamp(feature / ref, 0, 1) with equal weights: p95 throttle opening rate (positive THROTTLE_POS slope), p95 |vehicle_jerk|, the largest braking_event peak (absolute), and p95 ENGINE_SPEED at the start of the upshifts (shift_event rows whose ENGINE_SPEED falls; start = row time minus the event duration)."
     catalog: Rider aggressiveness score
     unit: ""
@@ -1671,6 +1794,7 @@ signals:
     output: [log, ride_summary]
   ride_cornering_aggressiveness:
     class: B
+    group: ride_summary
     description: "Rider aggressiveness score from the lateral acceleration and the lean angle. Rule (D-103, provisional): 100 x the mean of clamp(p95 |lateral accel| / lat ref, 0, 1) and clamp(p95 |lean| / lean ref, 0, 1)."
     catalog: Rider aggressiveness score
     unit: ""
@@ -1681,6 +1805,7 @@ signals:
     output: [log, ride_summary]
   ecu_software_change:
     class: B
+    group: link_health
     description: Set when the ECU calibration identification differs from the previous ride.
     catalog: ECU software change
     pending_inputs:
@@ -1693,6 +1818,7 @@ signals:
     output: [log, ride_summary]
   ride_can_error_count:
     class: B
+    group: link_health
     description: "Vehicle-bus transmit and receive errors in the ride. Rule (D-103): TEC and REC are levels, so the count is the sum of their positive increments between consecutive samples (a lower bound; a saturated 255 adds nothing)."
     catalog: ECU/bus health per ride
     unit: count
@@ -1703,6 +1829,7 @@ signals:
     output: [log, ride_summary]
   ride_bus_off_count:
     class: B
+    group: link_health
     description: Vehicle-bus bus-off events in the ride.
     catalog: ECU/bus health per ride
     unit: count
@@ -1713,6 +1840,7 @@ signals:
     output: [log, ride_summary]
   ride_unanswered_did_count:
     class: B
+    group: link_health
     description: "Polled DIDs that never answered in the ride. Rule (D-103): the BLE field counts timed-out requests since boot, so the ride value is its last minus first value in the ride (a decrease = reboot: restart from the new value), saturating at the range maximum."
     catalog: ECU/bus health per ride
     unit: count
@@ -1723,6 +1851,7 @@ signals:
     output: [log, ride_summary]
   ride_tester_rtt_max:
     class: B
+    group: link_health
     description: Largest tester request round trip of the ride.
     catalog: ECU/bus health per ride
     unit: ms
@@ -1733,6 +1862,7 @@ signals:
     output: [log, ride_summary]
   ride_tester_nrc78_count:
     class: B
+    group: link_health
     description: "NRC 0x78 (response pending) answers in the ride. Rule (D-103): tester_nrc78_count is a since-boot counter per rotating tester_rtt_did (the DID of the same packet), so the ride value sums over the DIDs the last minus first value of each (a decrease = reboot: restart that DID; a sample with tester_rtt_did 0 has no record and is skipped)."
     catalog: ECU/bus health per ride
     unit: count
@@ -1743,6 +1873,7 @@ signals:
     output: [log, ride_summary]
   ride_tester_step_gap_max:
     class: B
+    group: link_health
     description: Largest gap between two tester steps in the ride.
     catalog: ECU/bus health per ride
     unit: ms
@@ -1755,6 +1886,7 @@ signals:
   # ---- D-079 health-snapshot windows (class B, one record each; provisional) ----
   window_key_on_rest_voltage:
     class: B
+    group: health_windows
     description: Battery voltage at rest (key on, engine off) in the first complete key-on window.
     catalog: "Health window: key-on"
     unit: V
@@ -1766,6 +1898,7 @@ signals:
     output: [log, ride_summary]
   window_key_on_pump_peak_current:
     class: B
+    group: health_windows
     description: Peak fuel-pump current of the prime (about 2 s) in the first complete key-on window.
     catalog: "Health window: key-on"
     pending_inputs:
@@ -1779,6 +1912,7 @@ signals:
     output: [log, ride_summary]
   window_key_on_pump_prime_time:
     class: B
+    group: health_windows
     description: Duration of the fuel-pump prime current in the first complete key-on window.
     catalog: "Health window: key-on"
     pending_inputs:
@@ -1792,6 +1926,7 @@ signals:
     output: [log, ride_summary]
   window_key_on_sensor_spread:
     class: B
+    group: health_windows
     description: Largest difference between coolant, intake-air and ambient temperature at key-on.
     catalog: "Health window: key-on"
     unit: degC
@@ -1803,6 +1938,7 @@ signals:
     output: [log, ride_summary]
   window_key_on_map_baro_delta:
     class: B
+    group: health_windows
     description: Intake MAP minus barometric pressure at key-on, engine off.
     catalog: "Health window: key-on"
     unit: kPa
@@ -1814,6 +1950,7 @@ signals:
     output: [log, ride_summary]
   window_key_on_warm_restart:
     class: B
+    group: health_windows
     description: 1 = coolant not within const.window_cold_soak_max_delta_degc of ambient at key-on (a warm restart, recorded not dropped), 0 = cold soak.
     catalog: "Health window: key-on"
     unit: flag
@@ -1825,6 +1962,7 @@ signals:
     output: [log, ride_summary]
   window_key_on_count:
     class: B
+    group: health_windows
     description: Qualifying key-on windows in the ride.
     catalog: "Health window: key-on"
     unit: count
@@ -1836,6 +1974,7 @@ signals:
     output: [log, ride_summary]
   window_crank_min_voltage:
     class: B
+    group: health_windows
     description: Lowest battery voltage during the start, from the 1 kHz sample.
     catalog: "Health window: crank"
     pending_inputs:
@@ -1849,6 +1988,7 @@ signals:
     output: [log, ride_summary]
   window_crank_peak_current:
     class: B
+    group: health_windows
     description: Peak starter current during the start, from the 1 kHz sample.
     catalog: "Health window: crank"
     pending_inputs:
@@ -1862,6 +2002,7 @@ signals:
     output: [log, ride_summary]
   window_crank_internal_resistance:
     class: B
+    group: health_windows
     description: Battery internal resistance dV/dI at the start, from the 1 kHz sample.
     catalog: "Health window: crank"
     pending_inputs:
@@ -1875,6 +2016,7 @@ signals:
     output: [log, ride_summary]
   window_crank_duration:
     class: B
+    group: health_windows
     description: Time from the first crank to the engine speed running on its own.
     catalog: "Health window: crank"
     pending_inputs:
@@ -1888,6 +2030,7 @@ signals:
     output: [log, ride_summary]
   window_crank_count:
     class: B
+    group: health_windows
     description: Qualifying starts in the ride.
     catalog: "Health window: crank"
     unit: count
@@ -1899,6 +2042,7 @@ signals:
     output: [log, ride_summary]
   window_warm_idle_rpm_spread:
     class: B
+    group: health_windows
     description: Largest minus smallest engine speed in the first complete warm-idle window.
     catalog: "Health window: warm idle"
     unit: rpm
@@ -1910,6 +2054,7 @@ signals:
     output: [log, ride_summary]
   window_warm_idle_rpm_drift:
     class: B
+    group: health_windows
     description: Drift of the mean engine speed across the warm-idle window.
     catalog: "Health window: warm idle"
     unit: rpm
@@ -1921,6 +2066,7 @@ signals:
     output: [log, ride_summary]
   window_warm_idle_map_spread:
     class: B
+    group: health_windows
     description: Largest minus smallest intake MAP in the warm-idle window.
     catalog: "Health window: warm idle"
     unit: kPa
@@ -1932,6 +2078,7 @@ signals:
     output: [log, ride_summary]
   window_warm_idle_stft_mean:
     class: B
+    group: health_windows
     description: Mean short-term fuel trim in the warm-idle window (its normal 2 s tier).
     catalog: "Health window: warm idle"
     unit: "%"
@@ -1943,6 +2090,7 @@ signals:
     output: [log, ride_summary]
   window_warm_idle_stft_std:
     class: B
+    group: health_windows
     description: Standard deviation of the short-term fuel trim in the warm-idle window.
     catalog: "Health window: warm idle"
     unit: "%"
@@ -1954,6 +2102,7 @@ signals:
     output: [log, ride_summary]
   window_warm_idle_vibration_half_order:
     class: B
+    group: health_windows
     description: Engine-block vibration RMS at the 0.5x engine order in the warm-idle window.
     catalog: "Health window: warm idle"
     pending_inputs:
@@ -1967,6 +2116,7 @@ signals:
     output: [log, ride_summary]
   window_warm_idle_vibration_first_order:
     class: B
+    group: health_windows
     description: Engine-block vibration RMS at the 1x engine order in the warm-idle window.
     catalog: "Health window: warm idle"
     pending_inputs:
@@ -1980,6 +2130,7 @@ signals:
     output: [log, ride_summary]
   window_warm_idle_count:
     class: B
+    group: health_windows
     description: Qualifying warm-idle windows in the ride.
     catalog: "Health window: warm idle"
     unit: count
@@ -1991,6 +2142,7 @@ signals:
     output: [log, ride_summary]
   window_cruise_final_drive_residual:
     class: B
+    group: health_windows
     description: >-
       Final-drive ratio measured in the cruise window minus the defs constant. Rule (D-106,
       the ride_final_drive_ratio rule of D-103 inside the window): over the valid samples of
@@ -2016,6 +2168,7 @@ signals:
     output: [log, ride_summary]
   window_cruise_ve_residual:
     class: B
+    group: health_windows
     description: >-
       Volumetric efficiency in the cruise window minus its expected value. Rule (D-106,
       provisional): the mean of the valid volumetric_efficiency samples inside the first
@@ -2032,6 +2185,7 @@ signals:
     output: [log, ride_summary]
   window_cruise_engine_vibration:
     class: B
+    group: health_windows
     description: Engine-block vibration RMS in the cruise window.
     catalog: "Health window: cruise"
     pending_inputs:
@@ -2045,6 +2199,7 @@ signals:
     output: [log, ride_summary]
   window_cruise_swingarm_vibration:
     class: B
+    group: health_windows
     description: Swing-arm vibration RMS in the cruise window.
     catalog: "Health window: cruise"
     pending_inputs:
@@ -2058,6 +2213,7 @@ signals:
     output: [log, ride_summary]
   window_cruise_count:
     class: B
+    group: health_windows
     description: Qualifying cruise windows in the ride.
     catalog: "Health window: cruise"
     unit: count
@@ -2069,6 +2225,7 @@ signals:
     output: [log, ride_summary]
   window_post_stop_coolant_tau:
     class: B
+    group: health_windows
     description: Coolant decay time constant after the engine stops, key still on (cool-down across key-off is class C).
     catalog: "Health window: post-stop"
     unit: s
@@ -2080,6 +2237,7 @@ signals:
     output: [log, ride_summary]
   window_post_stop_coolant_start:
     class: B
+    group: health_windows
     description: Coolant temperature when the post-stop window opened.
     catalog: "Health window: post-stop"
     unit: degC
@@ -2091,6 +2249,7 @@ signals:
     output: [log, ride_summary]
   window_post_stop_coolant_end:
     class: B
+    group: health_windows
     description: Coolant temperature when the post-stop window closed.
     catalog: "Health window: post-stop"
     unit: degC
@@ -2102,6 +2261,7 @@ signals:
     output: [log, ride_summary]
   window_post_stop_count:
     class: B
+    group: health_windows
     description: Qualifying post-stop windows in the ride.
     catalog: "Health window: post-stop"
     unit: count
@@ -2115,6 +2275,7 @@ signals:
   # ---- class C: across rides, vehicle-server / vehicle-ml ----
   ride_distance_trend:
     class: C
+    group: trends
     description: Distance per ride over days and weeks (usage trend).
     catalog: Distance, trip time, idle time, stops
     unit: km
@@ -2124,6 +2285,7 @@ signals:
     output: [server]
   tyre_radius_trend:
     class: C
+    group: trends
     description: Effective tyre radius over weeks (tyre wear, calibration drift).
     catalog: Speedometer error / effective tyre radius
     unit: m
@@ -2133,6 +2295,7 @@ signals:
     output: [server]
   ltft_drift:
     class: C
+    group: trends
     description: Trend of the mean long-term fuel trim over rides (O2 sensor and injector ageing).
     catalog: Fuel-trim drift
     unit: "%"
@@ -2142,6 +2305,7 @@ signals:
     output: [server]
   stft_variance_trend:
     class: C
+    group: trends
     description: Trend of the short-term fuel trim spread over rides.
     catalog: Fuel-trim drift
     unit: "%"
@@ -2151,6 +2315,7 @@ signals:
     output: [server]
   cool_down_time_constant:
     class: C
+    group: trends
     description: Newton cooling time constant of the coolant after a stop, from the end and start temperatures.
     catalog: Cool-down rate after stop
     pending_inputs:
@@ -2165,6 +2330,7 @@ signals:
     output: [server]
   cranking_dip_trend:
     class: C
+    group: trends
     description: Trend of the cranking dip over rides (battery ageing).
     catalog: Charging health, cranking dip
     unit: V
@@ -2174,6 +2340,7 @@ signals:
     output: [server]
   battery_self_discharge:
     class: C
+    group: trends
     description: Battery rest voltage loss per day parked, from the rest voltages across rides.
     catalog: Battery self-discharge vs days parked
     pending_inputs:
@@ -2185,6 +2352,7 @@ signals:
     output: [server]
   final_drive_ratio_drift:
     class: C
+    group: trends
     description: Drift of the per-gear final-drive ratio over weeks (chain stretch, sprocket and tyre wear).
     catalog: Final-drive ratio drift (chain, sprocket, tyre wear)
     unit: "%"
@@ -2195,6 +2363,7 @@ signals:
     output: [server]
   can_error_rate_trend:
     class: C
+    group: trends
     description: Vehicle-bus errors per km over rides (data-quality flag for the models).
     catalog: ECU/bus health trends
     unit: 1/km
@@ -2204,6 +2373,7 @@ signals:
     output: [server]
   tester_rtt_trend:
     class: C
+    group: trends
     description: Trend of the largest tester round trip over rides.
     catalog: ECU/bus health trends
     unit: ms
@@ -2213,6 +2383,7 @@ signals:
     output: [server]
   nrc78_trend:
     class: C
+    group: trends
     description: Trend of the NRC 0x78 answers over rides.
     catalog: ECU/bus health trends
     unit: count
@@ -2222,6 +2393,7 @@ signals:
     output: [server]
   unanswered_did_trend:
     class: C
+    group: trends
     description: Trend of the never-answered polled DIDs over rides.
     catalog: ECU/bus health trends
     unit: count
@@ -2233,6 +2405,7 @@ signals:
   # ---- class D: server only, off-vehicle inputs ----
   coast_down_cda_loaded:
     class: D
+    group: trends
     description: Coast-down drag area corrected for the rider weight, the load and the tyre pressure.
     catalog: Anything conditioned on rider weight, load, weather, tyre pressure
     pending_inputs:
@@ -2248,6 +2421,7 @@ signals:
     output: [server]
   weather_normalised_power:
     class: D
+    group: trends
     description: Engine power normalised for the weather and the rider weight, comparable across rides.
     catalog: Anything conditioned on rider weight, load, weather, tyre pressure
     pending_inputs:

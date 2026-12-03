@@ -1,0 +1,32 @@
+# Signal category taxonomy (one list for every signal the platform names): the ECU DIDs of
+# uds/obd_catalog.yaml (polled, candidate and identification), the `sensors` and the
+# `signals` of derived/cl250_derived.yaml. Each of those entries carries exactly one
+# `group` naming an id below; codegen refuses an unknown id and emits this ordered list to
+# Dart (vehicle_derived.dart) and Python (vehicle_catalog.py GROUPS). Display order = list order.
+#
+# Rule: a signal's category is where a rider or mechanic would look for it.
+#   1. Window signals (derived `window:` set) are always `health_windows`.
+#   2. Class C and D derived signals (trends across rides, off-vehicle inputs) are `trends`.
+#   3. Class B derived signals that report in RIDE_ECU_HEALTH are `link_health`; every other
+#      class B signal (the per-ride records) is `ride_summary`.
+#   4. Everything else (DIDs, sensors, class A) goes by topic: engine, air_intake, emissions,
+#      fuel, temperature, electrical, motion, dynamics, gps, diagnostics or link_health.
+# codegen enforces rules 1-3; rule 4 is a judgement recorded in the entries.
+
+schema_version: 1
+
+categories:
+  - {id: engine, label: Engine and torque, description: "Engine speed, load, throttle and grip channels, ignition, torque and power, stress flags."}
+  - {id: air_intake, label: Air and intake, description: "Intake pressure, air flow, barometric pressure, air density and volumetric efficiency."}
+  - {id: emissions, label: Mixture and emissions, description: "Commanded lambda, air-fuel ratio, O2 sensors, EGR, secondary air, EVAP purge and misfire."}
+  - {id: fuel, label: Fuel and efficiency, description: "Fuel trims, fuel rate, pressure and level, consumption, range and brake-specific consumption."}
+  - {id: temperature, label: Temperatures, description: "Coolant, oil, intake air, ambient and catalyst temperatures and their rates."}
+  - {id: electrical, label: Battery and charging, description: "Battery voltage, charging plateau and ripple, cranking dip and rest voltage."}
+  - {id: motion, label: Speed and drivetrain, description: "Speed, odometer, trip, gear, clutch, shifts, launches, braking and wheel slip."}
+  - {id: dynamics, label: Riding dynamics, description: "IMU, lean angle, yaw, lateral acceleration, pitch, road roughness and vibration."}
+  - {id: gps, label: GPS, description: "GNSS speed, heading and fix, and the altitude and grade derived from the barometer and the distance."}
+  - {id: diagnostics, label: Diagnostics, description: "Monitor status, MIL and trouble-code counters, ECU identification, sensor-plausibility residuals and data quality."}
+  - {id: link_health, label: Bus and link health, description: "Vehicle-bus error counters, tester round trips and unanswered requests, per live reading and per ride."}
+  - {id: ride_summary, label: Ride summary, description: "Per-ride records written when a ride closes: usage, fuelling, thermal, drivetrain, calibration and rider style."}
+  - {id: health_windows, label: Health windows, description: "The five health-snapshot windows (key-on, crank, warm idle, cruise, post-stop) and their per-ride results."}
+  - {id: trends, label: Trends, description: "Changes across rides (class C) and off-vehicle corrected values (class D), computed on the server."}
