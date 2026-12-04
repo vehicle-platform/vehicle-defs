@@ -1247,6 +1247,12 @@ Both modes share the scenario format and the evaluation/report. Before hardware 
 - Trademark: before any commercial use, run the trademark search for the name and the logo (Q-045 note: TURKPATENT, classes 9, 12, 42).
 - Not chosen: a splash image on the native layer (the intro screen does it, and the native splash stays black to avoid a flash); showing the intro while riding.
 
+**Amendment (2026-12-04, PROVISIONAL, Claude; T93) to D-129 and D-151: voice policy of live alerts, riding mode shows telemetry only** (user 2026-12-04: alerts must appear at once on every screen and be spoken; "while riding only telemetry, other signals by voice")
+1. **Alert voice policy (D-129 item 5).** P1 (critical, red): banner plus the spoken sentence at once, interrupting any assistant speech, repeated per the existing rules. P2 (medium, yellow): banner plus one short spoken sentence once per alert instance, queued after the current speech (no repeat, no interruption). Anomaly (anomaly model output that a defs rule confirmed, D-131): banner plus one short sentence once per instance ("Unusual <signal> pattern, check when stopped"). The per-type mutes still apply; a muted P2 type shows nothing live. Texts come from the server and defs rules and the ARB; the phone computes no thresholds. The app logs, in debug builds only, the latency event received, banner visible, speech start.
+2. **Listening indicator everywhere.** While voice capture is active (intercom push-to-talk, on-screen hold-to-talk, VOICE_COMMAND) the glowing Listening indicator overlays any screen; a distinct Speaking state shows while an answer is read out.
+3. **Riding mode (D-151 item on RideMotion).** When RideMotion says moving, the app shows only the Ride telemetry view: bottom navigation, rail, sub navigation and every non-telemetry screen are hidden and not reachable by touch; open routes are closed. When stopped, navigation returns. Any other catalog signal is reached by voice (closed vocabulary, D-145: "show coolant", "battery voltage"): a large overlay readout (name, value, unit) shows on the Ride view for about 8 s and is also spoken. Signal names come from the generated catalog, never hand-written. Alerts and the Listening indicator still overlay the Ride view.
+- Open: the alert-colour tint of the voice readout needs the alert event to carry the signal name (today it carries only the rule id); the anomaly event feed (`/ws/live` `anomaly`) is not consumed by the app yet.
+
 ## Open questions (awaiting decision)
 
 | ID | Question | When to resolve | Note |
