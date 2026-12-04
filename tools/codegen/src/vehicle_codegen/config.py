@@ -19,6 +19,7 @@ DIDS_YAML = REPO_ROOT / "uds" / "dids.yaml"
 ISO14229_YAML = REPO_ROOT / "uds" / "iso14229.yaml"
 LIMITS_YAML = REPO_ROOT / "limits" / "platform_limits.yaml"
 VEHICLE_CONSTANTS_YAML = REPO_ROOT / "vehicle" / "cl250_constants.yaml"  # D-070 item 3
+CATEGORIES_YAML = REPO_ROOT / "derived" / "signal_categories.yaml"  # signal taxonomy
 DERIVED_YAML = REPO_ROOT / "derived" / "cl250_derived.yaml"  # D-070 item 3
 FAULT_CATALOG_YAML = REPO_ROOT / "faults" / "catalog.yaml"  # D-084
 POSITION_RULE_YAML = REPO_ROOT / "privacy" / "position_rule.yaml"  # D-076, T22

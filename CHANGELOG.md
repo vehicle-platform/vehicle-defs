@@ -4,6 +4,16 @@ All notable changes to vehicle-defs. Semver (see CLAUDE.md): new message/signal 
 
 ## [Unreleased]
 
+## [0.36.0] — 2026-12-04
+
+**MINOR (additive metadata; the phone Signals screen shows every signal).** One category taxonomy for all signals and the sensors and derived catalog in Dart. No CAN frame, DID, BLE layout, `tester_policy` or C output change. Do not tag without the user (release-tags-by-user).
+
+- **Taxonomy:** `derived/signal_categories.yaml`, 14 ordered categories (engine, air_intake, emissions, fuel, temperature, electrical, motion, dynamics, gps, diagnostics, link_health, ride_summary, health_windows, trends) with the assignment rule; every DID, sensor and derived signal carries a `group` in its source file (`uds/obd_catalog.yaml`, `derived/cl250_derived.yaml`), checked by codegen.
+- **Changed DID groups (metadata):** the 8 coarse groups are replaced by the taxonomy (`air` split into `air_intake` and `emissions`, `torque` merged into `engine`, `diagnostic` renamed `diagnostics`, EVAP purge to `emissions`). The 10 identification DIDs gain `group: diagnostics`. `vehicle_signals.dart` `VehicleSignal.group` / `vehicleSignalGroups` and Python `GROUPS` carry the new ids; `VehicleIdentification.group` and `IDENTIFICATION[..]["group"]` are new.
+- **Dart:** new `vehicle_derived.dart` (exported by `vehicle_defs.dart`): `vehicleSignalCategories`, `vehicleCatalogEntries` (271 entries: DIDs, sensors, derived; metadata only), `vehicleRideRecords`, `vehicleHealthWindows`.
+- **Python:** `vehicle_catalog.CATEGORIES`; `SENSORS` / `SIGNALS` in `vehicle_derived.py` carry `group`.
+- Consumers pin the new tag deliberately (vehicle-mobile reads the new Dart files; server/rt-core need no change).
+
 ## [0.35.0] — 2026-11-28
 
 **MINOR (additive; D-138 item 5, PROVISIONAL).** Platform-bus key-off power-down handshake between rt-core and the Raspberry Pi 5. No existing frame, signal, DID, BLE layout or `tester_policy` change.

@@ -3,4 +3,5 @@
 
 export 'alert_rules.dart';
 export 'ble_schema.dart';
+export 'vehicle_derived.dart';
 export 'vehicle_signals.dart';

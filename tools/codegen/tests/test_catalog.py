@@ -13,11 +13,12 @@ from vehicle_codegen.yaml_checks import load_yaml
 # Two scalar entries for the schema checks, in place of the committed list (test data,
 # never generated).
 SAMPLE = [
-    {"obd_pid": 0x2C, "did": 0xF42C, "name": "COMMANDED_EGR", "label": "EGR", "group": "air",
+    {"obd_pid": 0x2C, "did": 0xF42C, "name": "COMMANDED_EGR", "label": "EGR", "group": "emissions",
      "length": 1, "factor_num": 100, "factor_den": 255, "offset": 0, "unit": "%", "min": 0,
      "max": 100, "description": "Commanded EGR."},
-    {"obd_pid": 0x2D, "did": 0xF42D, "name": "EGR_ERROR", "label": "EGR error", "group": "air",
-     "length": 1, "factor_num": 100, "factor_den": 128, "offset": -100, "unit": "%",
+    {"obd_pid": 0x2D, "did": 0xF42D, "name": "EGR_ERROR", "label": "EGR error",
+     "group": "emissions", "length": 1, "factor_num": 100, "factor_den": 128,
+     "offset": -100, "unit": "%",
      "min": -100, "max": 99.21875, "description": "EGR error."},
 ]  # fmt: skip
 
@@ -414,3 +415,29 @@ def test_generated_dart_has_the_identification_table(committed):
         assert f"did: 0x{did:04X}," in text
         assert f"name: '{name}'," in text
     assert "String decodeIdentificationAscii(List<int> data)" in text
+
+
+def test_category_taxonomy_covers_every_signal():
+    """Every DID, sensor and derived signal names a category of the ordered taxonomy."""
+    from vehicle_codegen import categories, gen_catalog_all
+
+    cand = load_yaml(config.OBD_CATALOG_YAML)
+    vehicle = load_yaml(config.VEHICLE_YAML)
+    derived = load_yaml(config.DERIVED_YAML)
+    assert categories.check_categories(load_yaml(config.CATEGORIES_YAML)) == []
+    rows = gen_catalog_all.entries(cand, vehicle, derived)
+    names = [r["name"] for r in rows]
+    assert len(names) == len(set(names))
+    assert len(rows) == (
+        len(vehicle["dids"])
+        + len(cand["candidates"])
+        + len(cand["identification"])
+        + len(derived["sensors"])
+        + len(derived["signals"])
+    )
+    ids = categories.ids()
+    assert {r["category"] for r in rows} <= set(ids)
+    assert set(ids) == {r["category"] for r in rows}  # no empty category
+    assert {r["kind"] for r in rows} == set(gen_catalog_all.KINDS)
+    text = gen_catalog_all.generate_dart(cand, vehicle, derived)
+    assert text.count("  VehicleCatalogEntry(\n") == len(rows)

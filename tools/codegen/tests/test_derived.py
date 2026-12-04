@@ -49,7 +49,17 @@ def _add(doc, name, **fields):
         "stale_after_ms": 330,
         "output": ["log"],
     }
-    doc["signals"][name] = {k: v for k, v in {**base, **fields}.items() if v is not None}
+    sig = {**base, **fields}
+    if "group" not in sig:  # the category rule (derived/signal_categories.yaml)
+        if sig.get("window"):
+            sig["group"] = "health_windows"
+        elif sig["class"] in ("C", "D"):
+            sig["group"] = "trends"
+        elif sig["class"] == "B":
+            sig["group"] = "ride_summary"
+        else:
+            sig["group"] = "motion"
+    doc["signals"][name] = {k: v for k, v in sig.items() if v is not None}
 
 
 def test_committed_definitions_are_consistent(doc, refs):
@@ -455,3 +465,17 @@ def test_timing_macros_equal_the_table_data(doc, refs):
     vh = gen_c.generate_vehicle_c(refs["vehicle"], doc)["vehicle_cl250.h"]
     for d in refs["vehicle"]["dids"]:
         assert f"#define VEHICLE_CL250_POLL_MS_{d['name']} ({d['poll_period_ms']}u)" in vh
+
+
+def test_group_rules(doc, refs):
+    cls_b = next(n for n, s in doc["signals"].items() if s["class"] == "B" and "window" not in s)
+    doc["signals"][cls_b]["group"] = "trends"
+    assert _has(_check(doc, refs), cls_b, "category rule")
+    doc["signals"][cls_b]["group"] = "no_such_group"
+    assert _has(_check(doc, refs), cls_b, "signal_categories")
+
+
+def test_sensor_needs_known_group(doc, refs):
+    name = next(iter(doc["sensors"]))
+    doc["sensors"][name]["group"] = "no_such_group"
+    assert _has(_check(doc, refs), name, "signal_categories")

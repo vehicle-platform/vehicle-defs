@@ -310,6 +310,24 @@ Classes of D-070 item 1: **A** live on rt-core, **B** per-ride summary on rt-cor
 | Data quality per sample | A | — |
 | Anything conditioned on rider weight, load, weather, tyre pressure | D | vehicle-mobile `meta.json` |
 
+### 5.2 Signal categories
+
+Every signal the platform names has exactly one category, so the apps group the same way: the ECU DIDs (`uds/obd_catalog.yaml`, `group`), the `sensors` and the `signals` of `derived/cl250_derived.yaml` (`group`). The ordered list (id, label, description) is `derived/signal_categories.yaml`; codegen emits it as `vehicleSignalCategories` (Dart, `vehicle_derived.dart`) and `CATEGORIES` / `GROUPS` (Python `vehicle_catalog.py`), together with the metadata of every entry as `vehicleCatalogEntries` (name, label, kind did|sensor|derived, category, unit, class, inputs, sample and stale period, description; no formula, the phone computes nothing).
+
+Rule: a signal sits where a rider or mechanic would look for it. (1) Window signals are `health_windows`. (2) Class C and D are `trends`. (3) Class B signals of the RIDE_ECU_HEALTH record are `link_health`, every other class B signal is `ride_summary`. (4) The rest go by topic. Codegen enforces 1 to 3 and refuses an unknown id.
+
+| Category | Entries | Category | Entries |
+|---|---|---|---|
+| engine | 32 | link_health | 15 |
+| air_intake | 7 | ride_summary | 39 |
+| emissions | 33 | health_windows | 29 |
+| fuel | 24 | trends | 14 |
+| temperature | 11 | motion | 17 |
+| electrical | 6 | dynamics | 17 |
+| gps | 6 | diagnostics | 21 |
+
+Total 271 = 87 DIDs + 10 identification DIDs + 19 sensors + 155 derived signals.
+
 ## 6. What to do next to grow the data set
 
 1. Ride with conn on defs v0.12.0: the vehicle-signal block shows which D-068 DIDs the CL250 serves (LIVE vs NRC 0x31 vs skipped) at key-on and after the engine start.
