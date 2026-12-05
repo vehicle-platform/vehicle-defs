@@ -1,0 +1,2221 @@
+[
+  {
+    "locale": "en",
+    "split": "tune",
+    "queries": 76,
+    "recall_at_1": 0.8421052631578947,
+    "recall_at_3": 0.9868421052631579,
+    "recall_at_5": 0.9868421052631579,
+    "mrr": 0.9013157894736842,
+    "weak_queries": 10,
+    "weak_avg_hits": 1.9,
+    "weak_empty_rate": 0.2,
+    "misses": [
+      {
+        "id": "en-05",
+        "query": "ABS warning lamp stays on and ABS not working",
+        "expected": [
+          "BRK-006"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "LIT-004",
+          "BRK-006",
+          "LIT-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-08",
+        "query": "clutch lever has too much free play",
+        "expected": [
+          "CLU-003"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-002",
+          "CLU-003",
+          "CLU-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-09",
+        "query": "stiff clutch lever grinding when changing gears",
+        "expected": [
+          "CLU-005"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "CLU-002",
+          "CLU-001",
+          "CLU-005"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-22",
+        "query": "oil warning light flickering low engine oil level",
+        "expected": [
+          "LUB-001"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ENG-001",
+          "LUB-002",
+          "LUB-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-42",
+        "query": "node health heartbeat VSS branch proposal Option A",
+        "expected": [
+          "ideas/node-health-vss.md#Option A (recommended): per-node signal names + one VSS branch"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/node-health-vss.md#Node health on VSS (Q-016, D-004): proposal for the user's approval > Decision needed from the user",
+          "ideas/node-health-vss.md#Node health on VSS (Q-016, D-004): proposal for the user's approval > Option A (recommended): per-node signal names + one VSS branch",
+          "ideas/node-health-vss.md#Node health on VSS (Q-016, D-004): proposal for the user's approval > Option C: linux-node reads the heartbeats itself"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-01",
+        "query": "my front brake discs sound like scraping iron when stopping",
+        "expected": [
+          "BRK-001"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "SUS-001",
+          "BRK-001",
+          "ENG-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-12",
+        "query": "drive chain whips against the swingarm when rolling off and on gas",
+        "expected": [
+          "FDR-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "FDR-003",
+          "FDR-002",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.10. Task V-10: Tank-Slapper (Speed Wobble) 6-9 Hz Harmonic Resonance Detector & Mitigator"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-21",
+        "query": "corroded ignition harness plug causes random power loss during cranking",
+        "expected": [
+          "IGN-005"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "IGN-004",
+          "IGN-003",
+          "IGN-005"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-29",
+        "query": "handlebars catch in a centre detent when turning slowly",
+        "expected": [
+          "SUS-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.10. Task V-10: Tank-Slapper (Speed Wobble) 6-9 Hz Harmonic Resonance Detector & Mitigator",
+          "SUS-002",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.14. Task V-14: Automated Post-Crash Fuel/Ignition Isolation & Cellular eCall SOS Dispatch"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-36",
+        "query": "how does llama.cpp server prompt caching compare with cloud provider caching",
+        "expected": [
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > B. Efficiency > B1. llama.cpp server",
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > B. Efficiency > B2. Cloud caching (as per vendor docs fetched today)"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ideas/llm-edge-engineering.md#LLM edge engineering research brief (2026-12-02) > 1. Architecture patterns for domain-specific / embedded LLM apps > 1.6 Semantic, prefix and KV caching",
+          "ideas/ride-llm.md#Ride LLM research brief (2026-11-26) > 7. Edge serving (Pi 5 8 GB)",
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > B. Efficiency > B1. llama.cpp server"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-42",
+        "query": "why was Tauri 2.0 chosen for the desktop CAN analyzer shell",
+        "expected": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 4. Cross-Platform Strategy: Web Host → Mac / Linux / Windows Desktop > Why Tauri 2.0 for Desktop?"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 5. Granular Task Decomposition & Incremental Roadmap (Micro-Tasks) > Phase 9: Native Cross-Platform Desktop Packaging (Tauri 2.0)",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 4. Cross-Platform Strategy: Web Host → Mac / Linux / Windows Desktop",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 4. Cross-Platform Strategy: Web Host → Mac / Linux / Windows Desktop > Why Tauri 2.0 for Desktop?"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-59",
+        "query": "what fields are proposed in the D-084 fault catalog schema draft",
+        "expected": [
+          "ideas/physics-informed-anomaly.md#Physics-informed anomaly model and fault catalog (idea note) > 2. Fault catalog schema draft (D-084)"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ideas/physics-informed-anomaly.md#Physics-informed anomaly model and fault catalog (idea note)",
+          "ideas/validation-plan.md#Validation Plan Draft — Evidence Levels and Verification Protocol > 2. Claim-by-Claim Evidence Matrix",
+          "ideas/physics-informed-anomaly.md#Physics-informed anomaly model and fault catalog (idea note) > 2. Fault catalog schema draft (D-084)"
+        ],
+        "hit_count": 5
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "split": "test",
+    "queries": 36,
+    "recall_at_1": 0.6111111111111112,
+    "recall_at_3": 0.9166666666666666,
+    "recall_at_5": 0.9166666666666666,
+    "mrr": 0.75,
+    "weak_queries": 4,
+    "weak_avg_hits": 2.25,
+    "weak_empty_rate": 0.25,
+    "misses": [
+      {
+        "id": "en-g4-07",
+        "query": "motorcycle wants to roll ahead in first gear even with clutch lever pulled",
+        "expected": [
+          "CLU-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-001",
+          "CLU-002",
+          "SUS-004"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-08",
+        "query": "slack clutch cable prevents complete plate disengagement",
+        "expected": [
+          "CLU-003"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "CLU-005",
+          "CLU-002",
+          "CLU-003"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-09",
+        "query": "clutch engagement point sits right at the end of lever travel with stiff pull",
+        "expected": [
+          "CLU-005"
+        ],
+        "rank": null,
+        "top_ids": [
+          "CLU-003",
+          "CLU-002",
+          "ideas/vehicle-signal-taxonomy.md#Vehicle Signal Taxonomy Beyond the CL250 (Groups G and I, Scale Tiers) > 1. Group G — external \"master mechanic\" sensors (any motorcycle)"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-16",
+        "query": "bike starves for fuel under sustained highway throttle then recovers after resting",
+        "expected": [
+          "FUE-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "TYR-001",
+          "ideas/parked-current.md#Parked (Key-Off) Current Budget and Power-Down Options (T73) > 4. Measurement Procedure When Boards Arrive (Proposed, T73) > 4.3 Stage 2 — Integrated Bench Harness Check (`12.6 V`)",
+          "IGN-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-23",
+        "query": "rear stop lamp fails to brighten when squeezing either brake",
+        "expected": [
+          "LIT-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.1. Task V-01: Rear-End Collision Warning (RCW) & Tail Strobe Actuation",
+          "LIT-002",
+          "SUS-003"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-25",
+        "query": "red oil level indicator blinks while cornering or braking hard",
+        "expected": [
+          "LUB-001"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "BRK-006",
+          "LUB-001",
+          "IGN-005"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-32",
+        "query": "underinflated tyres make cornering feel sluggish and vague",
+        "expected": [
+          "TYR-001"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > Values in force",
+          "TYR-002",
+          "TYR-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-35",
+        "query": "vibration over rough asphalt makes instrument power flicker off and on",
+        "expected": [
+          "WIR-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.10. Task V-10: Tank-Slapper (Speed Wobble) 6-9 Hz Harmonic Resonance Detector & Mitigator",
+          "ideas/cl250-technical-baseline.md#Honda CL250 (8BK-MC57) — Technical Baseline & Service Specifications > 2. Electrical, Charging & Starting System Baseline > 2.5 Base Vehicle Quiescent & Key-On Loads",
+          "WIR-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-44",
+        "query": "how does the CAN analyzer compare against Vector CANalyzer SavvyCAN and Foxglove",
+        "expected": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 2. Market Benchmark: Comprehensive Analysis of CAN Platforms"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 3. Comprehensive Functional Inventory: What We Need for CAN Analysis > Layer 9: Time Machine, Replay & Session Comparison",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 2. Market Benchmark: Comprehensive Analysis of CAN Platforms",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 3. Comprehensive Functional Inventory: What We Need for CAN Analysis > Layer 3: Reverse Engineering & Sniffer Engine"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-45",
+        "query": "what does the UDS diagnostics layer of the CAN analyzer cover",
+        "expected": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 3. Comprehensive Functional Inventory: What We Need for CAN Analysis > Layer 5: UDS Diagnostics & Vehicle Health (ISO 14229 / ISO 15765-2)"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 3. Comprehensive Functional Inventory: What We Need for CAN Analysis",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 3. Comprehensive Functional Inventory: What We Need for CAN Analysis > Layer 5: UDS Diagnostics & Vehicle Health (ISO 14229 / ISO 15765-2)",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 5. Phased Task Decomposition & Implementation Roadmap"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-46",
+        "query": "how does the proposed 8-DID polling configuration balance CAN bus capacity",
+        "expected": [
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 2. Polling Budget and Bus Capacity Engineering (D-029 Recalibration) > Proposed Balanced Configuration (8 DIDs — Expanded Feature Set)"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 2. Polling Budget and Bus Capacity Engineering (D-029 Recalibration) > Current Verified Configuration (5 DIDs)",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 2. Polling Budget and Bus Capacity Engineering (D-029 Recalibration) > Proposed Balanced Configuration (8 DIDs — Expanded Feature Set)",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 3. Comprehensive Functional Inventory: What We Need for CAN Analysis > Layer 7: Bus Performance & Safety Reliability"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-54",
+        "query": "how can a provisional D-103 derived signal threshold value be replaced",
+        "expected": [
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > How to replace a value"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103)",
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > How to replace a value",
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > Values in force"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-65",
+        "query": "what byte sizes result from the proposed ride-summary DID layout 0xFD40",
+        "expected": [
+          "ideas/ride-summary-did-layout.md#Ride-summary DID layout (C3 part 2b) — proposal, awaiting the user > Resulting sizes (scalar fields + 4 B header, computed from the current YAML)"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/ride-summary-did-layout.md#Ride-summary DID layout (C3 part 2b) — proposal, awaiting the user > Problem",
+          "ideas/ride-summary-did-layout.md#Ride-summary DID layout (C3 part 2b) — proposal, awaiting the user > Resulting sizes (scalar fields + 4 B header, computed from the current YAML)",
+          "ideas/ride-summary-did-layout.md#Ride-summary DID layout (C3 part 2b) — proposal, awaiting the user > Compatibility review (DeepSeek, 2026-11-02)"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "en-g4-67",
+        "query": "how does the hybrid relationship graph localise untagged anomalies",
+        "expected": [
+          "ideas/vehicle-agnostic-anomaly-reasoning.md#Vehicle-agnostic anomaly reasoning and generalisation (idea note) > 2. Relationship graph (hybrid)"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ideas/vehicle-agnostic-anomaly-reasoning.md#Vehicle-agnostic anomaly reasoning and generalisation (idea note) > 7. Proposed decision text (move into `DECISIONS.md` after the user's approval)",
+          "ideas/vehicle-agnostic-anomaly-reasoning.md#Vehicle-agnostic anomaly reasoning and generalisation (idea note)",
+          "ideas/vehicle-agnostic-anomaly-reasoning.md#Vehicle-agnostic anomaly reasoning and generalisation (idea note) > 2. Relationship graph (hybrid)"
+        ],
+        "hit_count": 5
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "split": "holdout",
+    "queries": 62,
+    "recall_at_1": 0.5645161290322581,
+    "recall_at_3": 0.7741935483870968,
+    "recall_at_5": 0.8387096774193549,
+    "mrr": 0.6712365591397849,
+    "weak_queries": 0,
+    "weak_avg_hits": 0.0,
+    "weak_empty_rate": 0.0,
+    "misses": [
+      {
+        "id": "ho-en-BRK-001-2",
+        "query": "metal grinding when braking",
+        "expected": [
+          "BRK-001"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "CLU-005",
+          "CLU-002",
+          "BRK-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-BRK-002-1",
+        "query": "brake lever feels soft",
+        "expected": [
+          "BRK-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "SUS-003",
+          "BRK-002",
+          "BRK-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-CLU-001-2",
+        "query": "burning smell from the clutch",
+        "expected": [
+          "CLU-001"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "LUB-004",
+          "CLU-001",
+          "SUS-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-CLU-002-2",
+        "query": "lurches when engaging a gear",
+        "expected": [
+          "CLU-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-005",
+          "CLU-002",
+          "CLU-003"
+        ],
+        "hit_count": 4
+      },
+      {
+        "id": "ho-en-CLU-003-1",
+        "query": "clutch lever has too much play",
+        "expected": [
+          "CLU-003"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-002",
+          "CLU-003",
+          "CLU-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-CLU-005-1",
+        "query": "clutch lever feels tight",
+        "expected": [
+          "CLU-005"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-002",
+          "CLU-005",
+          "CLU-003"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-FDR-001-1",
+        "query": "chain is loose",
+        "expected": [
+          "FDR-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "FDR-004",
+          "FDR-002",
+          "SUS-004"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-FDR-001-2",
+        "query": "chain slapping noise",
+        "expected": [
+          "FDR-001"
+        ],
+        "rank": 4,
+        "top_ids": [
+          "FDR-004",
+          "FDR-002",
+          "FDR-003"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-FDR-002-2",
+        "query": "chain looks stretched",
+        "expected": [
+          "FDR-002"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "FDR-004",
+          "FDR-003",
+          "FDR-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-FDR-003-1",
+        "query": "chain is noisy",
+        "expected": [
+          "FDR-003"
+        ],
+        "rank": 4,
+        "top_ids": [
+          "FDR-004",
+          "ENG-001",
+          "FDR-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-FDR-004-2",
+        "query": "jerking at constant speed",
+        "expected": [
+          "FDR-004"
+        ],
+        "rank": null,
+        "top_ids": [
+          "FDR-003",
+          "ENG-001",
+          "FDR-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-FUE-002-1",
+        "query": "loses power at high speed",
+        "expected": [
+          "FUE-002"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ENG-001",
+          "ideas/parked-current.md#Parked (Key-Off) Current Budget and Power-Down Options (T73) > 3. Power-Down and Wake Architecture Options (All **Proposed**) > 3.1 Candidate Options (**Proposed**)",
+          "FUE-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-FUE-002-2",
+        "query": "stalls and restarts after a wait",
+        "expected": [
+          "FUE-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "FDR-001",
+          "ideas/traceability-matrix.md#Requirements-to-Tests Traceability Matrix (Proposed) > Full traceability matrix (proposed)",
+          "IGN-003"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-IGN-003-1",
+        "query": "engine misfires",
+        "expected": [
+          "IGN-003"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ENG-001",
+          "IGN-004",
+          "IGN-003"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-IGN-003-2",
+        "query": "loss of power with rough running",
+        "expected": [
+          "IGN-003"
+        ],
+        "rank": null,
+        "top_ids": [
+          "FUE-002",
+          "IGN-005",
+          "ideas/traceability-matrix.md#Requirements-to-Tests Traceability Matrix (Proposed) > Top 15 untested or partial requirements — proposed test ideas"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-IGN-004-1",
+        "query": "hard to start",
+        "expected": [
+          "IGN-004"
+        ],
+        "rank": null,
+        "top_ids": [
+          "IGN-005",
+          "CLU-002",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      },
+      {
+        "id": "ho-en-LUB-001-1",
+        "query": "oil light on",
+        "expected": [
+          "LUB-001"
+        ],
+        "rank": 5,
+        "top_ids": [
+          "LUB-002",
+          "ENG-001",
+          "LIT-004"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-LUB-001-2",
+        "query": "oil warning light flickers",
+        "expected": [
+          "LUB-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LIT-004",
+          "ENG-001",
+          "WIR-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-LUB-002-2",
+        "query": "engine noise together with the oil light",
+        "expected": [
+          "LUB-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ENG-001",
+          "LUB-002",
+          "LUB-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-LUB-004-1",
+        "query": "oil level above the mark",
+        "expected": [
+          "LUB-004"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "LUB-001",
+          "LUB-002",
+          "LUB-004"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-SUS-001-2",
+        "query": "front end feels soft",
+        "expected": [
+          "SUS-001"
+        ],
+        "rank": 4,
+        "top_ids": [
+          "SUS-003",
+          "SUS-002",
+          "SUS-004"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-SUS-002-2",
+        "query": "handlebar wobble",
+        "expected": [
+          "SUS-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.10. Task V-10: Tank-Slapper (Speed Wobble) 6-9 Hz Harmonic Resonance Detector & Mitigator",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 2
+      },
+      {
+        "id": "ho-en-SUS-004-2",
+        "query": "clunking over bumps",
+        "expected": [
+          "SUS-004"
+        ],
+        "rank": null,
+        "top_ids": [
+          "WIR-002",
+          "SUS-001",
+          "SUS-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-TYR-001-1",
+        "query": "tyre looks flat",
+        "expected": [
+          "TYR-001"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "TYR-002",
+          "TYR-001",
+          "BRK-006"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-TYR-002-1",
+        "query": "tyre losing air",
+        "expected": [
+          "TYR-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "TYR-001",
+          "TYR-002",
+          "SUS-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-en-WIR-001-1",
+        "query": "electrics act strangely",
+        "expected": [
+          "WIR-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 1
+      },
+      {
+        "id": "ho-en-WIR-002-2",
+        "query": "dash goes off randomly",
+        "expected": [
+          "WIR-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LIT-004",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 2
+      }
+    ]
+  },
+  {
+    "locale": "tr",
+    "split": "tune",
+    "queries": 76,
+    "recall_at_1": 0.6052631578947368,
+    "recall_at_3": 0.8552631578947368,
+    "recall_at_5": 0.881578947368421,
+    "mrr": 0.7236842105263159,
+    "weak_queries": 10,
+    "weak_avg_hits": 1.0,
+    "weak_empty_rate": 0.8,
+    "misses": [
+      {
+        "id": "tr-02",
+        "query": "motor dikiş makinesi gibi tıkırdıyor",
+        "expected": [
+          "ENG-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "SUS-004",
+          "CLU-005",
+          "CLU-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-03",
+        "query": "frenlerken balatalardan metal sürtme sesi geliyor",
+        "expected": [
+          "BRK-001"
+        ],
+        "rank": 4,
+        "top_ids": [
+          "SUS-002",
+          "ENG-001",
+          "FDR-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-05",
+        "query": "ABS lambası yanıyor ve devreye girmiyor",
+        "expected": [
+          "BRK-006"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LIT-004",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 2
+      },
+      {
+        "id": "tr-07",
+        "query": "debriyaj çekiliyken motor ilerliyor boşa almak zor",
+        "expected": [
+          "CLU-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-001",
+          "CLU-002",
+          "FDR-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-08",
+        "query": "debriyaj kolunun boşluğu çok fazla",
+        "expected": [
+          "CLU-003"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-002",
+          "CLU-003",
+          "CLU-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-18",
+        "query": "marşta elektrik kesiliyor bazen çalışıp bazen çalışmıyor",
+        "expected": [
+          "IGN-005"
+        ],
+        "rank": null,
+        "top_ids": [
+          "WIR-002",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 2
+      },
+      {
+        "id": "tr-19",
+        "query": "ön far tamamen söndü yanmıyor",
+        "expected": [
+          "LIT-001"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "LIT-004",
+          "LIT-001",
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > Not verified / suggested follow-ups"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-20",
+        "query": "arka stop lambası yanmıyor",
+        "expected": [
+          "LIT-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "LIT-004",
+          "LIT-002",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.1. Task V-01: Rear-End Collision Warning (RCW) & Tail Strobe Actuation"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-23",
+        "query": "yağ basıncı lambası yandı motordan ses geliyor",
+        "expected": [
+          "LUB-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "LIT-004",
+          "LUB-002",
+          "SUS-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-28",
+        "query": "çukurlardan geçerken süspansiyondan tak tak tıkırtı geliyor",
+        "expected": [
+          "SUS-004"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "FDR-001",
+          "SUS-002",
+          "SUS-004"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-35",
+        "query": "telifli kullanım kılavuzları açık repoda neden saklanmaz",
+        "expected": [
+          "ideas/ride-llm.md#4. RAG for technical manuals > Copyrighted manuals in a public repo (legal framing, NOT legal advice) [P]"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/visibility-inventory.md#Repository Visibility Inventory (T76, D-135) > 2. Per-Repository Inventory",
+          "ideas/visibility-inventory.md#Repository Visibility Inventory (T76, D-135) > 2. Per-Repository Inventory > 2.2 Consumer Submodule Pins (`external/vehicle-defs`)",
+          "ideas/visibility-inventory.md#Repository Visibility Inventory (T76, D-135) > 4. Open Questions for the User"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-37",
+        "query": "Raspberry Pi 5 8 GB üzerinde küçük dil modeli çalıştırma",
+        "expected": [
+          "ideas/ride-llm.md#7. Edge serving (Pi 5 8 GB)"
+        ],
+        "rank": 4,
+        "top_ids": [
+          "ideas/parked-current.md#Parked (Key-Off) Current Budget and Power-Down Options (T73) > 1. Per-Node Low-Power Current (Datasheet Chip Figures) > 1.1 Silicon and Subsystem Low-Power Modes",
+          "ideas/llm-edge-engineering.md#LLM edge engineering research brief (2026-12-02) > 2. Inference optimisation on a Pi 5 class device > 2.1 Published numbers",
+          "ideas/llm-edge-engineering.md#LLM edge engineering research brief (2026-12-02) > 2. Inference optimisation on a Pi 5 class device > 2.4 Accelerators: Hailo AI HAT+ 2 (Hailo-10H), NPUs"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-38",
+        "query": "sohbet hafıza katmanları ve token bütçesi",
+        "expected": [
+          "ideas/assistant-memory-and-alerts.md#E. Recommendation (layered design) > E2. Memory tiers and token budgets",
+          "ideas/assistant-memory-and-alerts.md#A. Conversation memory > A4. What fits a 4k-context 1.5B model on a Pi"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > A. Conversation memory > A2. What the big apps do and what controls they give",
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > A. Conversation memory > A3. Privacy / GDPR-ish deletion",
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > A. Conversation memory > A1. Designs in production and in frameworks"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-42",
+        "query": "VSS üzerinde düğüm sağlığı heartbeat dalı önerisi",
+        "expected": [
+          "ideas/node-health-vss.md#Option A (recommended): per-node signal names + one VSS branch"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ideas/node-health-vss.md#Node health on VSS (Q-016, D-004): proposal for the user's approval > Option C: linux-node reads the heartbeats itself",
+          "ideas/node-health-vss.md#Node health on VSS (Q-016, D-004): proposal for the user's approval > Why it is blocked today",
+          "ideas/node-health-vss.md#Node health on VSS (Q-016, D-004): proposal for the user's approval > Option A (recommended): per-node signal names + one VSS branch"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-01",
+        "query": "dururken ön fren disklerinden demir kazınma sesi geliyor",
+        "expected": [
+          "BRK-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "SUS-001",
+          "SUS-002",
+          "ENG-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-04",
+        "query": "yürüme hızını geçince ABS ikaz ışığı sönmüyor yanık kalıyor",
+        "expected": [
+          "BRK-006"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "LIT-004",
+          "BRK-006",
+          "CLU-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-18",
+        "query": "marş motoru güçlü dönüyor ama devir sinyali yok motor hiç almıyor",
+        "expected": [
+          "IGN-001"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-001",
+          "IGN-001",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      },
+      {
+        "id": "tr-g4-21",
+        "query": "oksitlenmiş ateşleme soketi marşta rastgele elektrik kesintisi yapıyor",
+        "expected": [
+          "IGN-005"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "WIR-002",
+          "IGN-005",
+          "IGN-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-26",
+        "query": "yağ basıncı uyarı lambası sönmüyor ve motordan vuruntu sesi geliyor",
+        "expected": [
+          "LUB-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LIT-004",
+          "CLU-001",
+          "SUS-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-30",
+        "query": "arka tek amortisör yağ kaçırdığı için kuyruk dalgalanıyor",
+        "expected": [
+          "SUS-003"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "SUS-001",
+          "SUS-003",
+          "SUS-004"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-34",
+        "query": "şase topraklama bağlantısı paslandığı için far ve korna birlikte gidiyor",
+        "expected": [
+          "WIR-001"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ENG-001",
+          "WIR-001",
+          "LIT-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-36",
+        "query": "llama.cpp sunucu önbelleklemesi bulut sağlayıcı prompt önbelleklemesi ile nasıl karşılaştırılır",
+        "expected": [
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > B. Efficiency > B1. llama.cpp server",
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > B. Efficiency > B2. Cloud caching (as per vendor docs fetched today)"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ideas/llm-edge-engineering.md#LLM edge engineering research brief (2026-12-02) > 1. Architecture patterns for domain-specific / embedded LLM apps > 1.6 Semantic, prefix and KV caching",
+          "ideas/ride-llm.md#Ride LLM research brief (2026-11-26) > 7. Edge serving (Pi 5 8 GB)",
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > B. Efficiency > B1. llama.cpp server"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-37",
+        "query": "sürüş içi canlı uyarılar için hangi HMI dikkat dağınıklığı ilkeleri geçerli",
+        "expected": [
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > D. Real-time in-ride alerts > D1. HMI / distraction guidance"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "IGN-001",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.2. Task V-02: Cockpit HMI & Display Telemetry (Nextion vs. Visor HUD vs. Mobile)",
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > D. Real-time in-ride alerts > D1. HMI / distraction guidance"
+        ],
+        "hit_count": 4
+      },
+      {
+        "id": "tr-g4-38",
+        "query": "sürücü uyarılarında öncelik düzeyleri ve uyarı yorgunluğu nasıl yönetilir",
+        "expected": [
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > D. Real-time in-ride alerts > D2. Priority, interruption, fatigue [P unless cited]"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LIT-004",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.1. Task V-01: Rear-End Collision Warning (RCW) & Tail Strobe Actuation",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.8. Task V-08: SMIDSY Conspicuity Light Modulator (Intersection Collision Warning - ICW)"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-39",
+        "query": "hiçbir araç tam eşleşmediğinde çıkmaz sokağa düşmeme merdiveni nasıldır",
+        "expected": [
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > C. \"Never a dead end\" patterns"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/visibility-inventory.md#Repository Visibility Inventory (T76, D-135) > 2. Per-Repository Inventory > 2.1 `vehicle-defs`",
+          "ideas/visibility-inventory.md#Repository Visibility Inventory (T76, D-135) > 2. Per-Repository Inventory > 2.2 Consumer Submodule Pins (`external/vehicle-defs`)",
+          "ideas/visibility-inventory.md#Repository Visibility Inventory (T76, D-135) > 2. Per-Repository Inventory > 2.2 Consumer Submodule Pins (`external/vehicle-defs`)"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-42",
+        "query": "masaüstü CAN analizör kabuğu için neden Tauri 2.0 seçildi",
+        "expected": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 4. Cross-Platform Strategy: Web Host → Mac / Linux / Windows Desktop > Why Tauri 2.0 for Desktop?"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 5. Granular Task Decomposition & Incremental Roadmap (Micro-Tasks) > Phase 9: Native Cross-Platform Desktop Packaging (Tauri 2.0)",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 4. Cross-Platform Strategy: Web Host → Mac / Linux / Windows Desktop > Why Tauri 2.0 for Desktop?",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 4. Cross-Platform Strategy: Web Host → Mac / Linux / Windows Desktop"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-55",
+        "query": "MCP senaryoları belgesindeki dört ihlal edilemez güvenlik ve izolasyon kuralı nedir",
+        "expected": [
+          "ideas/mcp-scenarios.md#Model Context Protocol (MCP) Server: Architecture, Scenarios & AI Agent Capabilities > 1. Executive Summary & Architectural Philosophy > Safety & Isolation Boundary (The 4 Inviolable Rules)"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ideas/mcp-scenarios.md#Model Context Protocol (MCP) Server: Architecture, Scenarios & AI Agent Capabilities",
+          "ideas/mcp-scenarios.md#Model Context Protocol (MCP) Server: Architecture, Scenarios & AI Agent Capabilities > 1. Executive Summary & Architectural Philosophy > The Dual-Brain Paradigm: System 1 vs. System 2",
+          "ideas/mcp-scenarios.md#Model Context Protocol (MCP) Server: Architecture, Scenarios & AI Agent Capabilities > 1. Executive Summary & Architectural Philosophy > Safety & Isolation Boundary (The 4 Inviolable Rules)"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-59",
+        "query": "D-084 arıza kataloğu şema taslağında hangi alanlar önerilmektedir",
+        "expected": [
+          "ideas/physics-informed-anomaly.md#Physics-informed anomaly model and fault catalog (idea note) > 2. Fault catalog schema draft (D-084)"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ideas/physics-informed-anomaly.md#Physics-informed anomaly model and fault catalog (idea note)",
+          "ideas/ride-summary-did-layout.md#Ride-summary DID layout (C3 part 2b) — proposal, awaiting the user > Resulting sizes (scalar fields + 4 B header, computed from the current YAML)",
+          "ideas/physics-informed-anomaly.md#Physics-informed anomaly model and fault catalog (idea note) > 2. Fault catalog schema draft (D-084)"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-61",
+        "query": "Raspberry Pi üzerinde RAG çalıştırmak için hangi vektör veritabanları karşılaştırılıyor",
+        "expected": [
+          "ideas/ride-llm.md#Ride LLM research brief (2026-11-26) > 4. RAG for technical manuals > Vector stores on a Pi"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/ride-llm.md#Ride LLM research brief (2026-11-26) > 4. RAG for technical manuals > GraphRAG / LightRAG",
+          "ideas/ride-llm.md#Ride LLM research brief (2026-11-26) > 4. RAG for technical manuals > Vector stores on a Pi",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 3. Comprehensive Functional Inventory: What We Need for CAN Analysis > Layer 9: Time Machine, Replay & Session Comparison"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-66",
+        "query": "DeepSeek uyumluluk incelemesi sürüş özeti DID düzeni hakkında ne sonuca vardı",
+        "expected": [
+          "ideas/ride-summary-did-layout.md#Ride-summary DID layout (C3 part 2b) — proposal, awaiting the user > Compatibility review (DeepSeek, 2026-11-02)"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "IGN-001",
+          "ideas/ride-summary-did-layout.md#Ride-summary DID layout (C3 part 2b) — proposal, awaiting the user > Compatibility review (DeepSeek, 2026-11-02)",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      }
+    ]
+  },
+  {
+    "locale": "tr",
+    "split": "test",
+    "queries": 36,
+    "recall_at_1": 0.25,
+    "recall_at_3": 0.5277777777777778,
+    "recall_at_5": 0.5833333333333334,
+    "mrr": 0.3935185185185185,
+    "weak_queries": 4,
+    "weak_avg_hits": 2.5,
+    "weak_empty_rate": 0.5,
+    "misses": [
+      {
+        "id": "tr-g4-02",
+        "query": "balata et kalınlığı bittiği için fren hidrolik haznesi azalmış",
+        "expected": [
+          "BRK-001"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "BRK-002",
+          "BRK-001",
+          "ideas/mcp-scenarios.md#Model Context Protocol (MCP) Server: Architecture, Scenarios & AI Agent Capabilities > 3. Deep-Dive Operational Scenarios > Domain 4: Predictive Component Health & Micro-Wear Modeling > Scenario 4.2: Brake Rotor & Pad Thermal Cumulative Wear"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-06",
+        "query": "vites büyütünce motor sesi artıyor ama motosiklet ivmelenmiyor",
+        "expected": [
+          "CLU-001"
+        ],
+        "rank": 4,
+        "top_ids": [
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > Values in force",
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > Research questions (grouped)",
+          "ideas/mcp-scenarios.md#Model Context Protocol (MCP) Server: Architecture, Scenarios & AI Agent Capabilities > 3. Deep-Dive Operational Scenarios > Domain 1: Conversational Pocket Mechanic & Live Diagnostics > Scenario 1.2: Acoustic Sound Analysis & Cold Knocking Diagnostic"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-07",
+        "query": "birinci viteste debriyaj sonuna kadar basılıyken motor öne gitmek istiyor",
+        "expected": [
+          "CLU-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-005",
+          "CLU-002",
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > Values in force"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-08",
+        "query": "debriyaj teli fazla bol olduğu için plakalar tam ayrılmıyor",
+        "expected": [
+          "CLU-003"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-001",
+          "CLU-003",
+          "CLU-005"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-09",
+        "query": "debriyaj çok yukarıda kavrıyor ve kolu çekmek çok ağır",
+        "expected": [
+          "CLU-005"
+        ],
+        "rank": null,
+        "top_ids": [
+          "CLU-001",
+          "CLU-002",
+          "CLU-003"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-13",
+        "query": "arka aks gergi göstergesi kırmızı değişim bölgesine ulaştı",
+        "expected": [
+          "FDR-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/cl250-technical-baseline.md#Honda CL250 (8BK-MC57) — Technical Baseline & Service Specifications > 2. Electrical, Charging & Starting System Baseline > 2.5 Base Vehicle Quiescent & Key-On Loads",
+          "SUS-003",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      },
+      {
+        "id": "tr-g4-15",
+        "query": "arka tekerleği çevirince zincir bir gergin bir gevşek oluyor",
+        "expected": [
+          "FDR-004"
+        ],
+        "rank": 4,
+        "top_ids": [
+          "SUS-004",
+          "SUS-002",
+          "SUS-003"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-16",
+        "query": "otoyolda sürekli gazda yakıt yetişmiyor bekleyince düzeliyor",
+        "expected": [
+          "FUE-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "FDR-002",
+          "CLU-001",
+          "CLU-005"
+        ],
+        "hit_count": 4
+      },
+      {
+        "id": "tr-g4-17",
+        "query": "tıkalı yakıt pompası filtresi yüksek yükte enjektöre yakıt yetiştiremiyor",
+        "expected": [
+          "FUE-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "CLU-001",
+          "CLU-005",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      },
+      {
+        "id": "tr-g4-20",
+        "query": "kurum bağlamış buji elektrodu yüzünden soğukta zor çalışıyor",
+        "expected": [
+          "IGN-004"
+        ],
+        "rank": null,
+        "top_ids": [
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 1
+      },
+      {
+        "id": "tr-g4-23",
+        "query": "frene basınca arka stop ışığı yanmıyor arkadaki araçlar göremiyor",
+        "expected": [
+          "LIT-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "LIT-004",
+          "LIT-002",
+          "LUB-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-25",
+        "query": "virajda veya sert frende kırmızı yağ seviye uyarı ışığı göz kırpıyor",
+        "expected": [
+          "LUB-001"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "SUS-001",
+          "LUB-001",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.1. Task V-01: Rear-End Collision Warning (RCW) & Tail Strobe Actuation"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-31",
+        "query": "sert çukurlara girince ön aks bölgesinden metalik tak sesi geliyor",
+        "expected": [
+          "SUS-004"
+        ],
+        "rank": null,
+        "top_ids": [
+          "SUS-002",
+          "FDR-001",
+          "ENG-001"
+        ],
+        "hit_count": 4
+      },
+      {
+        "id": "tr-g4-35",
+        "query": "bozuk asfaltta titreşimle gösterge elektriği gidip geliyor",
+        "expected": [
+          "WIR-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/cl250-technical-baseline.md#Honda CL250 (8BK-MC57) — Technical Baseline & Service Specifications > 2. Electrical, Charging & Starting System Baseline > 2.5 Base Vehicle Quiescent & Key-On Loads",
+          "CLU-005",
+          "SUS-001"
+        ],
+        "hit_count": 4
+      },
+      {
+        "id": "tr-g4-40",
+        "query": "katmanlı asistan hafıza ve uyarı tasarımındaki beş en büyük risk nedir",
+        "expected": [
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > E. Recommendation (layered design) > E5. Five biggest risks"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > D. Real-time in-ride alerts > D2. Priority, interruption, fatigue [P unless cited]",
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > Not verified / suggested follow-ups",
+          "ideas/assistant-memory-and-alerts.md#Research brief: assistant memory, efficiency, no-dead-end answers, in-ride alerts > E. Recommendation (layered design) > E3. Routing order"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-43",
+        "query": "CAN analizörü MCP ve makine öğrenmesinden ayıran mimari sınırlar nelerdir",
+        "expected": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 1.2 System Boundaries & Architectural Decoupling: CAN Analyzer vs. MCP vs. ML"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.5. Task V-05: AR Cornering Apex Guide & Anti-Target-Fixation Visual Anchor",
+          "ideas/mcp-scenarios.md#Model Context Protocol (MCP) Server: Architecture, Scenarios & AI Agent Capabilities > 1. Executive Summary & Architectural Philosophy > Safety & Isolation Boundary (The 4 Inviolable Rules)",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 1.2 System Boundaries & Architectural Decoupling: CAN Analyzer vs. MCP vs. ML"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-44",
+        "query": "CAN analizör Vector CANalyzer SavvyCAN ve Foxglove ile nasıl karşılaştırılır",
+        "expected": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 2. Market Benchmark: Comprehensive Analysis of CAN Platforms"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 3. Comprehensive Functional Inventory: What We Need for CAN Analysis > Layer 9: Time Machine, Replay & Session Comparison",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 2. Market Benchmark: Comprehensive Analysis of CAN Platforms",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 5. Granular Task Decomposition & Incremental Roadmap (Micro-Tasks) > Phase 3: Real-Time Bus Monitor & Trace Panel"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-45",
+        "query": "CAN analizörün UDS teşhis katmanı hangi yetenekleri kapsar",
+        "expected": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 3. Comprehensive Functional Inventory: What We Need for CAN Analysis > Layer 5: UDS Diagnostics & Vehicle Health (ISO 14229 / ISO 15765-2)"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 3. Comprehensive Functional Inventory: What We Need for CAN Analysis",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 6. Platform Invariants & Safety Compliance",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 1. Executive Summary"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-46",
+        "query": "önerilen 8 DID sorgulama yapılandırması CAN veri yolu kapasitesini nasıl dengeler",
+        "expected": [
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 2. Polling Budget and Bus Capacity Engineering (D-029 Recalibration) > Proposed Balanced Configuration (8 DIDs — Expanded Feature Set)"
+        ],
+        "rank": null,
+        "top_ids": [
+          "TYR-001",
+          "ideas/voice-intercom-nav.md#Voice entry through the intercom, audio pipeline, navigation and position source > C. Navigation > C.4 Cost / risk table and recommendation",
+          "ideas/mcp-scenarios.md#Model Context Protocol (MCP) Server: Architecture, Scenarios & AI Agent Capabilities > 3. Deep-Dive Operational Scenarios > Domain 2: Pre-Ride Autonomous Flight Briefing > Scenario 2.1: Pre-Departure Health, Tire Pressure & Cold-Road Grip Audit"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-52",
+        "query": "CL250 marş motoru kalkış ve sürekli marş akım değerleri nelerdir",
+        "expected": [
+          "ideas/cl250-technical-baseline.md#Honda CL250 (8BK-MC57) — Technical Baseline & Service Specifications > 2. Electrical, Charging & Starting System Baseline > 2.4 Starter Motor & Cranking Profile"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "FDR-002",
+          "ideas/cl250-technical-baseline.md#Honda CL250 (8BK-MC57) — Technical Baseline & Service Specifications > 2. Electrical, Charging & Starting System Baseline > 2.4 Starter Motor & Cranking Profile",
+          "ideas/cl250-technical-baseline.md#Honda CL250 (8BK-MC57) — Technical Baseline & Service Specifications > 3. Sensor Selection Cross-Reference for Anomaly Models"
+        ],
+        "hit_count": 4
+      },
+      {
+        "id": "tr-g4-54",
+        "query": "geçici D-103 türetilmiş sinyal eşik değeri nasıl değiştirilebilir",
+        "expected": [
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > How to replace a value"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103)",
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > How to replace a value",
+          "ideas/traceability-matrix.md#Requirements-to-Tests Traceability Matrix (Proposed) > Full traceability matrix (proposed)"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-58",
+        "query": "Seçenek C düğüm heartbeat mesajlarını linux-node içinde doğrudan nasıl okur",
+        "expected": [
+          "ideas/node-health-vss.md#Node health on VSS (Q-016, D-004): proposal for the user's approval > Option C: linux-node reads the heartbeats itself"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/multi-node-sil.md#Multi-Node Software-in-the-Loop (SIL) Design Note (Proposed, T69) > 3. Platform-Bus Message Matrix (`dbc/platform.dbc`)",
+          "ideas/node-health-vss.md#Node health on VSS (Q-016, D-004): proposal for the user's approval > Option A (recommended): per-node signal names + one VSS branch",
+          "ideas/sil-inventory.md#Software-in-the-Loop (SIL) Host Inventory (G4-6, T69 Input) > 3. Concrete Gaps for One Virtual Bus (`rt-core` + `safety-node` + `server`) > 3.2 Missing Frame, E2E, and Heartbeat Wiring on Host"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-60",
+        "query": "yapay dil modeli çıktılarıyla eğitim yapmayı hangi sağlayıcı koşulları sınırlar",
+        "expected": [
+          "ideas/ride-llm.md#Ride LLM research brief (2026-11-26) > 3. Distillation and synthetic data > Terms on training with provider outputs (exact quotes fetched 2026-11-26)"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/mcp-scenarios.md#Model Context Protocol (MCP) Server: Architecture, Scenarios & AI Agent Capabilities > 5. Summary: Academic Impact",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.5. Task V-05: AR Cornering Apex Guide & Anti-Target-Fixation Visual Anchor",
+          "ideas/ride-llm.md#Ride LLM research brief (2026-11-26) > 3. Distillation and synthetic data > Pipeline [P]"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-62",
+        "query": "teknik kılavuzlar ve tablolar RAG erişimi için nasıl parçalara bölünmelidir",
+        "expected": [
+          "ideas/ride-llm.md#Ride LLM research brief (2026-11-26) > 4. RAG for technical manuals > Chunking for manuals/tables [P]"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/ride-llm.md#Ride LLM research brief (2026-11-26) > 4. RAG for technical manuals > GraphRAG / LightRAG",
+          "ideas/ride-llm.md#Ride LLM research brief (2026-11-26) > 4. RAG for technical manuals > Rerankers",
+          "ideas/ride-llm.md#Ride LLM research brief (2026-11-26) > 4. RAG for technical manuals > Citation/attribution [P]"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-65",
+        "query": "önerilen sürüş özeti DID düzeni 0xFD40 kaç bayt boyut ortaya çıkarır",
+        "expected": [
+          "ideas/ride-summary-did-layout.md#Ride-summary DID layout (C3 part 2b) — proposal, awaiting the user > Resulting sizes (scalar fields + 4 B header, computed from the current YAML)"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "IGN-001",
+          "ideas/ride-summary-did-layout.md#Ride-summary DID layout (C3 part 2b) — proposal, awaiting the user > Problem",
+          "ideas/ride-summary-did-layout.md#Ride-summary DID layout (C3 part 2b) — proposal, awaiting the user > Resulting sizes (scalar fields + 4 B header, computed from the current YAML)"
+        ],
+        "hit_count": 4
+      },
+      {
+        "id": "tr-g4-67",
+        "query": "hibrit ilişki grafı etiketsiz anomalileri nasıl yerelleştirir",
+        "expected": [
+          "ideas/vehicle-agnostic-anomaly-reasoning.md#Vehicle-agnostic anomaly reasoning and generalisation (idea note) > 2. Relationship graph (hybrid)"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/physics-informed-anomaly.md#Physics-informed anomaly model and fault catalog (idea note) > 1. Stage 0: subsystem physics models (D-083 level 1)",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 1. Technical Necessity Analysis for ML Anomaly Detection",
+          "ideas/vehicle-agnostic-anomaly-reasoning.md#Vehicle-agnostic anomaly reasoning and generalisation (idea note)"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "tr-g4-68",
+        "query": "arıza ihtimali olan tek bir motosiklette sağlıklı referans nasıl tanımlanır",
+        "expected": [
+          "ideas/vehicle-agnostic-anomaly-reasoning.md#Vehicle-agnostic anomaly reasoning and generalisation (idea note) > 5. Reference problem on a single, possibly faulty vehicle"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LIT-004",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 2
+      }
+    ]
+  },
+  {
+    "locale": "tr",
+    "split": "holdout",
+    "queries": 62,
+    "recall_at_1": 0.3064516129032258,
+    "recall_at_3": 0.5645161290322581,
+    "recall_at_5": 0.5967741935483871,
+    "mrr": 0.42123655913978486,
+    "weak_queries": 0,
+    "weak_avg_hits": 0.0,
+    "weak_empty_rate": 0.0,
+    "misses": [
+      {
+        "id": "ho-tr-BRK-001-1",
+        "query": "frenler ses yapıyor",
+        "expected": [
+          "BRK-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ENG-001",
+          "FDR-001",
+          "ideas/mcp-scenarios.md#Model Context Protocol (MCP) Server: Architecture, Scenarios & AI Agent Capabilities > 3. Deep-Dive Operational Scenarios > Domain 1: Conversational Pocket Mechanic & Live Diagnostics > Scenario 1.2: Acoustic Sound Analysis & Cold Knocking Diagnostic"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-BRK-001-2",
+        "query": "frenlerken metal sesi geliyor",
+        "expected": [
+          "BRK-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "SUS-002",
+          "ENG-001",
+          "FDR-001"
+        ],
+        "hit_count": 4
+      },
+      {
+        "id": "ho-tr-BRK-006-1",
+        "query": "ABS lambası yanıyor",
+        "expected": [
+          "BRK-006"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LIT-004",
+          "SUS-001",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      },
+      {
+        "id": "ho-tr-CLU-001-1",
+        "query": "debriyaj kayıyor",
+        "expected": [
+          "CLU-001"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "CLU-005",
+          "CLU-003",
+          "CLU-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-CLU-001-2",
+        "query": "debriyajdan yanık kokusu geliyor",
+        "expected": [
+          "CLU-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LUB-004",
+          "SUS-002",
+          "FDR-001"
+        ],
+        "hit_count": 4
+      },
+      {
+        "id": "ho-tr-CLU-002-1",
+        "query": "debriyaj çekiliyken motor ilerliyor",
+        "expected": [
+          "CLU-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-001",
+          "CLU-002",
+          "CLU-003"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-CLU-002-2",
+        "query": "vites takarken sarsıyor",
+        "expected": [
+          "CLU-002"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > Values in force",
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > Values in force",
+          "CLU-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-CLU-003-1",
+        "query": "debriyaj kolunun boşluğu fazla",
+        "expected": [
+          "CLU-003"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "CLU-002",
+          "CLU-003",
+          "CLU-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-CLU-005-1",
+        "query": "debriyaj kolu sert",
+        "expected": [
+          "CLU-005"
+        ],
+        "rank": null,
+        "top_ids": [
+          "CLU-002",
+          "CLU-003",
+          "CLU-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-CLU-005-2",
+        "query": "debriyaj geç tutuyor",
+        "expected": [
+          "CLU-005"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "CLU-001",
+          "CLU-003",
+          "CLU-005"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-FDR-001-1",
+        "query": "zincir gevşek",
+        "expected": [
+          "FDR-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "SUS-002",
+          "SUS-004",
+          "FDR-003"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-FDR-001-2",
+        "query": "zincir vurma sesi yapıyor",
+        "expected": [
+          "FDR-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ENG-001",
+          "FDR-003",
+          "FDR-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-FDR-002-1",
+        "query": "zincir bitmiş",
+        "expected": [
+          "FDR-002"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "FDR-003",
+          "BRK-001",
+          "FDR-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-FDR-002-2",
+        "query": "zincir uzamış görünüyor",
+        "expected": [
+          "FDR-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "FDR-003",
+          "FDR-002",
+          "FDR-004"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-FDR-003-1",
+        "query": "zincir ses yapıyor",
+        "expected": [
+          "FDR-003"
+        ],
+        "rank": 5,
+        "top_ids": [
+          "ENG-001",
+          "FDR-002",
+          "ideas/mcp-scenarios.md#Model Context Protocol (MCP) Server: Architecture, Scenarios & AI Agent Capabilities > 3. Deep-Dive Operational Scenarios > Domain 1: Conversational Pocket Mechanic & Live Diagnostics > Scenario 1.2: Acoustic Sound Analysis & Cold Knocking Diagnostic"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-FDR-004-2",
+        "query": "sabit hızda sarsıyor",
+        "expected": [
+          "FDR-004"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/derived-thresholds-research.md#Derived-signal thresholds: research brief (D-103) > Values in force",
+          "SUS-004",
+          "SUS-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-FUE-002-1",
+        "query": "yüksek hızda güç kaybediyor",
+        "expected": [
+          "FUE-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "CLU-001",
+          "BRK-002",
+          "CLU-005"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-FUE-002-2",
+        "query": "stop edip bekleyince tekrar çalışıyor",
+        "expected": [
+          "FUE-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LIT-002",
+          "IGN-001",
+          "CLU-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-IGN-001-1",
+        "query": "motor birden çalışmıyor",
+        "expected": [
+          "IGN-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "CLU-001",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 2
+      },
+      {
+        "id": "ho-tr-IGN-003-2",
+        "query": "güç kaybı var ve düzensiz çalışıyor",
+        "expected": [
+          "IGN-003"
+        ],
+        "rank": null,
+        "top_ids": [
+          "CLU-001",
+          "TYR-001",
+          "BRK-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-IGN-004-1",
+        "query": "zor çalışıyor",
+        "expected": [
+          "IGN-004"
+        ],
+        "rank": null,
+        "top_ids": [
+          "IGN-005",
+          "CLU-002",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      },
+      {
+        "id": "ho-tr-IGN-004-2",
+        "query": "motor düzensiz çalışıyor",
+        "expected": [
+          "IGN-004"
+        ],
+        "rank": null,
+        "top_ids": [
+          "TYR-001",
+          "CLU-001",
+          "IGN-001"
+        ],
+        "hit_count": 4
+      },
+      {
+        "id": "ho-tr-IGN-005-2",
+        "query": "marşta elektrik kesiliyor",
+        "expected": [
+          "IGN-005"
+        ],
+        "rank": null,
+        "top_ids": [
+          "IGN-001",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.16. Task V-16: Remote Cloud Immobilizer & Starter Inhibit (Anti-Theft Protection)",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      },
+      {
+        "id": "ho-tr-LIT-002-1",
+        "query": "stop lambası çalışmıyor",
+        "expected": [
+          "LIT-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "LIT-004",
+          "LIT-002",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.1. Task V-01: Rear-End Collision Warning (RCW) & Tail Strobe Actuation"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-LIT-002-2",
+        "query": "arka lamba yanmıyor",
+        "expected": [
+          "LIT-002"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "LIT-004",
+          "LIT-001",
+          "LIT-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-LIT-004-2",
+        "query": "gösterge karanlık",
+        "expected": [
+          "LIT-004"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/cl250-technical-baseline.md#Honda CL250 (8BK-MC57) — Technical Baseline & Service Specifications > 2. Electrical, Charging & Starting System Baseline > 2.5 Base Vehicle Quiescent & Key-On Loads",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.3. Task V-03: Crowdsourced Pothole & Road Hazard Intelligence",
+          "ideas/can-analyzer-master-plan.md#vehicle-platform CAN Analyzer & Telemetry Cockpit — Master Plan & Market Benchmark > 5. Granular Task Decomposition & Incremental Roadmap (Micro-Tasks) > Phase 7: 3D Motorcycle Telemetry & D-079 Health Windows"
+        ],
+        "hit_count": 4
+      },
+      {
+        "id": "ho-tr-LUB-001-1",
+        "query": "yağ lambası yanıyor",
+        "expected": [
+          "LUB-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LIT-004",
+          "SUS-001",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      },
+      {
+        "id": "ho-tr-LUB-001-2",
+        "query": "yağ lambası titriyor",
+        "expected": [
+          "LUB-001"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "SUS-001",
+          "WIR-001",
+          "LUB-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-LUB-002-1",
+        "query": "yağ basıncı lambası yanıyor",
+        "expected": [
+          "LUB-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LIT-004",
+          "SUS-001",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      },
+      {
+        "id": "ho-tr-LUB-002-2",
+        "query": "yağ lambasıyla birlikte motor sesi var",
+        "expected": [
+          "LUB-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ENG-001",
+          "SUS-001",
+          "LUB-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-LUB-004-1",
+        "query": "yağ seviyesi çizginin üstünde",
+        "expected": [
+          "LUB-004"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "LUB-001",
+          "SUS-001",
+          "LUB-004"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-LUB-004-2",
+        "query": "yağ fazla doldurulmuş",
+        "expected": [
+          "LUB-004"
+        ],
+        "rank": 4,
+        "top_ids": [
+          "LUB-001",
+          "SUS-001",
+          "LUB-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-SUS-001-2",
+        "query": "ön takım yumuşak",
+        "expected": [
+          "SUS-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "SUS-003",
+          "SUS-002",
+          "SUS-004"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-SUS-002-2",
+        "query": "gidon sallanıyor",
+        "expected": [
+          "SUS-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.10. Task V-10: Tank-Slapper (Speed Wobble) 6-9 Hz Harmonic Resonance Detector & Mitigator",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      },
+      {
+        "id": "ho-tr-SUS-003-2",
+        "query": "arka amortisör yağ sızdırıyor",
+        "expected": [
+          "SUS-003"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "SUS-001",
+          "SUS-003",
+          "SUS-004"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-SUS-004-1",
+        "query": "süspansiyondan tıkırtı geliyor",
+        "expected": [
+          "SUS-004"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ENG-001",
+          "SUS-004",
+          "SUS-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-SUS-004-2",
+        "query": "çukurlarda tak tak ses geliyor",
+        "expected": [
+          "SUS-004"
+        ],
+        "rank": null,
+        "top_ids": [
+          "FDR-001",
+          "SUS-002",
+          "ENG-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-TYR-001-1",
+        "query": "lastik inik görünüyor",
+        "expected": [
+          "TYR-001"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "TYR-002",
+          "TYR-001",
+          "ideas/can-data-expansion.md#Field Data Expansion Plan and Technical Necessity Analysis > 4. Active Safety, Vision & Cockpit Telemetry Engineering Tasks > 4.11. Task V-11: Rapid Tire Depressurization Early Warning (UN ECE R141 BLE TPMS)"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-TYR-001-2",
+        "query": "lastik havası düşük",
+        "expected": [
+          "TYR-001"
+        ],
+        "rank": 3,
+        "top_ids": [
+          "LUB-001",
+          "TYR-002",
+          "TYR-001"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-WIR-001-1",
+        "query": "elektrikler garip davranıyor",
+        "expected": [
+          "WIR-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "ideas/parked-current.md#Parked (Key-Off) Current Budget and Power-Down Options (T73) > 1. Per-Node Low-Power Current (Datasheet Chip Figures) > 1.1 Silicon and Subsystem Low-Power Modes",
+          "ideas/parked-current.md#Parked (Key-Off) Current Budget and Power-Down Options (T73) > 1. Per-Node Low-Power Current (Datasheet Chip Figures) > 1.1 Silicon and Subsystem Low-Power Modes",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      },
+      {
+        "id": "ho-tr-WIR-001-2",
+        "query": "birden fazla şey aynı anda arızalanıyor",
+        "expected": [
+          "WIR-001"
+        ],
+        "rank": null,
+        "top_ids": [
+          "LIT-004",
+          "LIT-001",
+          "LIT-002"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-WIR-002-1",
+        "query": "elektrik arızası ara sıra oluyor",
+        "expected": [
+          "WIR-002"
+        ],
+        "rank": null,
+        "top_ids": [
+          "IGN-005",
+          "IGN-003",
+          "ideas/parked-current.md#Parked (Key-Off) Current Budget and Power-Down Options (T73) > 1. Per-Node Low-Power Current (Datasheet Chip Figures) > 1.1 Silicon and Subsystem Low-Power Modes"
+        ],
+        "hit_count": 5
+      },
+      {
+        "id": "ho-tr-WIR-002-2",
+        "query": "gösterge rastgele kapanıyor",
+        "expected": [
+          "WIR-002"
+        ],
+        "rank": 2,
+        "top_ids": [
+          "ideas/cl250-technical-baseline.md#Honda CL250 (8BK-MC57) — Technical Baseline & Service Specifications > 2. Electrical, Charging & Starting System Baseline > 2.5 Base Vehicle Quiescent & Key-On Loads",
+          "WIR-002",
+          "faults/unconfirmed#data only"
+        ],
+        "hit_count": 3
+      }
+    ]
+  }
+]
