@@ -71,6 +71,8 @@ Follow the VSS taxonomy (e.g. `Vehicle.Powertrain.CombustionEngine.Speed`). Do n
 
 ## Context — project architecture
 
+Adding a decision or question: after editing `docs/DECISIONS.md`, regenerate the index with `python3 scripts/decisions_index.py` (`docs/DECISIONS-INDEX.md`; CI fails when it is stale).
+
 For the full hardware/repo architecture: `docs/ARCHITECTURE.md` (summary) and `docs/DECISIONS.md` · detail: `docs/hardware-architecture.md` §8-9 (section index in `docs/README.md`). You don't need to read this file every time — only check it when a signal/repo dependency is unclear.
 
 ## Vehicle: CL250 (first application)
