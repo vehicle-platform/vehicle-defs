@@ -1,10 +1,10 @@
 # Hardware Procurement Addendum — service ports, mounting, EMC and bench tools
 
-> Sits next to `hardware-procurement-list.md` (v3.1) and does not replace it. Where it conflicts with `ARCHITECTURE.md` or `DECISIONS.md`, those win. Created 2026-12-01 after D-142 (sealed service ports) and the engine-mount questions (Q-043). Prices are not collected yet ("n/v"); check stores before ordering. **CONFIRM** = not verified against a datasheet or the bike.
+> Sits next to `hardware-procurement-list.md` (v3.2) and does not replace it. Where it conflicts with `ARCHITECTURE.md` or `DECISIONS.md`, those win. Created 2026-12-01 after D-142 (sealed service ports) and the engine-mount questions (Q-043). Prices are not collected yet ("n/v"); check stores before ordering. **CONFIRM** = not verified against a datasheet or the bike.
 
-## Status of the connector purchase (user, 2026-12-01)
+## Status of the connector purchase (user, 2026-12-01; rechecked 2026-12-06)
 
-Cable glands (PG7 class) are bought. **No Deutsch DT connectors are bought yet.** The counts of `hardware-procurement-list.md` v3.0 stay valid: 13 pairs for Wave 1 (6× 2-pin, 2× 3-pin, 4× 4-pin, 1× 8-pin) and 12 more for Wave 2 (7× 2-pin, 3× 3-pin, 2× 6-pin), 25 in all.
+Cable glands (PG7 class) are bought. **No Deutsch DT connectors are bought yet** (deliberately deferred for budget, 2026-12-06). The counts of `hardware-procurement-list.md` v3.0 stay valid: 13 pairs for Wave 1 (6× 2-pin, 2× 3-pin, 4× 4-pin, 1× 8-pin) and 12 more for Wave 2 (7× 2-pin, 3× 3-pin, 2× 6-pin), 25 in all.
 
 ## A. Sealed service ports (D-142)
 
