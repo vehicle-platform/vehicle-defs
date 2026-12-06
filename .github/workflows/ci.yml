@@ -33,6 +33,9 @@ jobs:
       - name: Requirements and HARA files are consistent
         run: uv run --locked --project tools/codegen python scripts/check_requirements.py
 
+      - name: Decision index is up to date
+        run: python3 scripts/decisions_index.py --check
+
       - name: Tests
         run: make test
 

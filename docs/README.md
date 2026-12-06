@@ -1,5 +1,7 @@
 # Documentation Index — where to look for what
 
+**Decisions first stop:** `DECISIONS-INDEX.md` (generated, one line per decision with its line number in `DECISIONS.md`, plus the provisional decisions awaiting the user and the open questions). Read it instead of `DECISIONS.md`, then `Read` only the entry you need with `offset`.
+
 **Rule (for Claude):** start with `ARCHITECTURE.md` + `DECISIONS.md`. The raw docs below are large (~2,800 lines in total), so read only the needed section with `Read offset/limit`, or ask the `docs-researcher` agent. Line numbers are as of 2026-11-19. If a doc changes, refresh them with `grep -n '^#' <file>`.
 
 Authority order: `DECISIONS.md` > `ARCHITECTURE.md` > other English docs. For vehicle facts, `uds/vehicle_cl250.yaml` beats `legacy-telemetry-notes.md`. `archive/` is not read by Claude (D-038).
@@ -7,6 +9,7 @@ Authority order: `DECISIONS.md` > `ARCHITECTURE.md` > other English docs. For ve
 | File | Status | Use for |
 |---|---|---|
 | `ARCHITECTURE.md` | **Authoritative (summary)** | Units, buses, CAN ID plan, E2E, codegen pipeline, layers, data flows, CI pyramid |
+| `DECISIONS-INDEX.md` | Generated index | Scannable list of D-xxx / open Q-xxx with line numbers (`python3 scripts/decisions_index.py`) |
 | `DECISIONS.md` | **Authoritative** | Decisions (ADR D-xxx) + open questions (Q-xxx) |
 | `hardware-architecture.md` | Detail (rationale); **bus topology superseded** by ARCHITECTURE §3 | Subsystem rationale, references, Phase 2 list |
 | `vehicle-work-plan.md` | On-vehicle plan (bus access per D-037) | CL250 data, mounting, field test protocols T0-T4, virtual dyno |

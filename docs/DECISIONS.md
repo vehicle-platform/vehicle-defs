@@ -2,6 +2,8 @@
 
 Format: brief. Each decision states **what**, **why**, and, where relevant, **consequence**. New decisions go at the bottom, with the next number. If a decision changes, the old one is not deleted — it is `~~struck through~~` and linked to the new one.
 
+`DECISIONS-INDEX.md` is generated from this file: after adding or changing a decision or question, regenerate it with `python3 scripts/decisions_index.py` (CI runs `--check`).
+
 ---
 
 ## Decisions
