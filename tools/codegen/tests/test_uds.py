@@ -165,12 +165,12 @@ def test_health_record_layout(dids):
         assert fields[f"{port}_STATE"] == (base, 1, None)
         for i, name in enumerate(("BUS_OFFS", "RECOVERIES", "RECOVER_DEFERRED", "NAS_ABORTS")):
             assert fields[f"{port}_{name}"] == (base + 1 + 2 * i, 2, None)
-    assert _rt(dids)["dids"][-2] is item  # appended: existing indices unchanged
+    assert _rt(dids)["dids"][-3] is item  # appended: existing indices unchanged
 
 
 def test_lean_health_record_layout(dids):
     """D-067: 0xFD03 after 0xFD02, flag byte then two u16 counters (5 bytes)."""
-    item = _rt(dids)["dids"][-1]  # appended: existing indices unchanged
+    item = _rt(dids)["dids"][-2]  # appended: existing indices unchanged
     assert (item["did"], item["name"], item["length"]) == (0xFD03, "LEAN_HEALTH", 5)
     assert (item["encoding"], item["access"], item["max_age_ms"]) == ("record", "read", 500)
     fields = {f["name"]: (f["byte"], f.get("length"), f.get("mask")) for f in item["fields"]}
@@ -187,6 +187,25 @@ def test_lean_health_record_layout(dids):
         "UNLEARNED_S": (3, 2, None),
     }
     assert item["values"] == {"UNLEARNED_S": {"UNKNOWN": 0xFFFF}}  # fail-safe, never "learnt"
+
+
+def test_reset_status_record_layout(dids):
+    """D-155 item 4: 0xFD04 after 0xFD03, read-only, zeros mean "no record"."""
+    item = _rt(dids)["dids"][-1]
+    assert (item["did"], item["name"], item["length"]) == (0xFD04, "RESET_STATUS", 5)
+    assert (item["encoding"], item["access"]) == ("record", "read")
+    fields = {f["name"]: (f["byte"], f.get("length"), f.get("mask")) for f in item["fields"]}
+    assert fields == {
+        "CAUSE": (0, 1, None),
+        "FAULT": (1, 1, None),
+        "RECORD_VALID": (2, None, 0x01),
+        "TESTER_HELD_OFF": (2, None, 0x02),
+        "QM_TASKS_OFF": (2, None, 0x04),
+        "RESERVED": (2, None, 0xF8),
+        "UNPLANNED_RESETS": (3, 2, None),
+    }
+    assert item["values"]["CAUSE"]["UNKNOWN"] == 0 and item["values"]["FAULT"]["NONE"] == 0
+    assert sorted(item["values"]["CAUSE"].values()) == list(range(10))
 
 
 def test_vehicle_sample_needs_vehicle_node(dids, iso, vehicle):

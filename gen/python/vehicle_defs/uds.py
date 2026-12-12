@@ -84,6 +84,7 @@ SERVERS = {
             "VEHICLE_BATTERY_VOLTAGE": (0xFD14, 5, "vehicle_sample"),
             "RT_CORE_HEALTH": (0xFD02, 23, "record"),
             "LEAN_HEALTH": (0xFD03, 5, "record"),
+            "RESET_STATUS": (0xFD04, 5, "record"),
             "RIDE_USAGE": (0xFD40, 18, "record"),
             "RIDE_FUELING": (0xFD41, 12, "record"),
             "RIDE_THERMAL": (0xFD43, 14, "record"),
@@ -167,6 +168,23 @@ RECORD_FIELDS = {
             },
             "values": {
                 "UNLEARNED_S": {"UNKNOWN": 0xFFFF},
+            },
+        },
+        "RESET_STATUS": {
+            "did": 0xFD04,
+            "length": 5,
+            "fields": {
+                "CAUSE": {"byte": 0, "length": 1},
+                "FAULT": {"byte": 1, "length": 1},
+                "RECORD_VALID": {"byte": 2, "mask": 0x01},
+                "TESTER_HELD_OFF": {"byte": 2, "mask": 0x02},
+                "QM_TASKS_OFF": {"byte": 2, "mask": 0x04},
+                "RESERVED": {"byte": 2, "mask": 0xF8},
+                "UNPLANNED_RESETS": {"byte": 3, "length": 2},
+            },
+            "values": {
+                "CAUSE": {"UNKNOWN": 0x00, "IWDG": 0x01, "WWDG": 0x02, "LOW_POWER": 0x03, "SOFTWARE": 0x04, "POWER_ON": 0x05, "BROWN_OUT": 0x06, "PIN": 0x07, "DOMAIN_STANDBY": 0x08, "CPU_RESET": 0x09},
+                "FAULT": {"NONE": 0x00, "HARD": 0x01, "MEMMANAGE": 0x02, "BUS": 0x03, "USAGE": 0x04},
             },
         },
     },
