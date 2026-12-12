@@ -198,9 +198,9 @@ nodes:
         description: Reset cause of the current rt-core boot, the fault recorded before it and the unplanned resets in a row (D-155). With RECORD_VALID clear the image never handed the record over; the other fields then read 0 and mean nothing.
         fields:
           - {byte: 0, length: 1, name: CAUSE, description: "Cause of the last reset, see values."}
-          - {byte: 1, length: 1, name: FAULT, description: "Fault handler that caused a SOFTWARE reset, see values; NONE for Error_Handler, any other cause, or untrusted RAM."}
+          - {byte: 1, length: 1, name: FAULT, description: "Fault handler that ran before the reset (normally with cause SOFTWARE), see values; NONE when no fault was recorded, as after Error_Handler, or when the RAM is not trusted."}
           - {byte: 2, mask: 0x01, name: RECORD_VALID, description: The boot code handed the reset record to the server.}
-          - {byte: 2, mask: 0x02, name: TESTER_HELD_OFF, description: "The reset-loop latch holds, so the vehicle-bus tester stays off for this boot (D-155 item 2)."}
+          - {byte: 2, mask: 0x02, name: TESTER_HELD_OFF, description: "The reset-loop latch holds, so the vehicle-bus tester stays off for this boot (D-155 item 2). Clear does not mean the tester runs, see VEHICLE_TESTER_STATUS."}
           - {byte: 2, mask: 0x04, name: QM_TASKS_OFF, description: "This boot follows an unplanned reset, so the derived-signal task was not started (D-155 item 3)."}
           - {byte: 2, mask: 0xF8, name: RESERVED, description: Always 0.}
           - {byte: 3, length: 2, name: UNPLANNED_RESETS, description: "Unplanned resets in a row, this boot's included; 0 after a power-on, brown-out, NRST or domain standby reset. Saturates at 0xFFFF."}

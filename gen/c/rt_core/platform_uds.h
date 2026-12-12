@@ -238,12 +238,12 @@ extern const platform_uds_did_t platform_uds_dids[PLATFORM_UDS_DID_COUNT];
 #define PLATFORM_UDS_RESET_STATUS_CAUSE_LENGTH (1u) /* Cause of the last reset, see values */
 #define PLATFORM_UDS_RESET_STATUS_CAUSE_MAX (0xFFu)
 #define PLATFORM_UDS_RESET_STATUS_FAULT_BYTE (1u)
-#define PLATFORM_UDS_RESET_STATUS_FAULT_LENGTH (1u) /* Fault handler that caused a SOFTWARE reset, see values; NONE for Error_Handler, any other cause, or untrusted RAM */
+#define PLATFORM_UDS_RESET_STATUS_FAULT_LENGTH (1u) /* Fault handler that ran before the reset (normally with cause SOFTWARE), see values; NONE when no fault was recorded, as after Error_Handler, or when the RAM is not trusted */
 #define PLATFORM_UDS_RESET_STATUS_FAULT_MAX (0xFFu)
 #define PLATFORM_UDS_RESET_STATUS_RECORD_VALID_BYTE (2u)
 #define PLATFORM_UDS_RESET_STATUS_RECORD_VALID_MASK (0x01u) /* The boot code handed the reset record to the server */
 #define PLATFORM_UDS_RESET_STATUS_TESTER_HELD_OFF_BYTE (2u)
-#define PLATFORM_UDS_RESET_STATUS_TESTER_HELD_OFF_MASK (0x02u) /* The reset-loop latch holds, so the vehicle-bus tester stays off for this boot (D-155 item 2) */
+#define PLATFORM_UDS_RESET_STATUS_TESTER_HELD_OFF_MASK (0x02u) /* The reset-loop latch holds, so the vehicle-bus tester stays off for this boot (D-155 item 2). Clear does not mean the tester runs, see VEHICLE_TESTER_STATUS */
 #define PLATFORM_UDS_RESET_STATUS_QM_TASKS_OFF_BYTE (2u)
 #define PLATFORM_UDS_RESET_STATUS_QM_TASKS_OFF_MASK (0x04u) /* This boot follows an unplanned reset, so the derived-signal task was not started (D-155 item 3) */
 #define PLATFORM_UDS_RESET_STATUS_RESERVED_BYTE (2u)
