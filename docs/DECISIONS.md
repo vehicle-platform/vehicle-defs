@@ -1282,7 +1282,7 @@ Both modes share the scenario format and the evaluation/report. Before hardware 
 1. **What counts.** Every reset that is not known to be external: watchdog, fault handler, `Error_Handler`, illegal low-power entry and an undecodable cause. Power-on, brown-out, the NRST pin and a domain standby exit start the count at 0. 60 s of supervised run time clears the record for the next boot. A planned software reset (bootloader, OTA) needs its own marker before it is introduced.
 2. **Three in a row (latch):** the vehicle-bus tester stays off for the whole boot, so a node in a reset loop never talks to the ECU.
 3. **One is enough for QM:** a boot that follows an unplanned reset does not start the derived-signal task (later also the log task), so a recurring fault in QM code costs the safety-frame path one reset and not a loop. The price is that one unplanned reset of any cause ends these functions until the next external reset.
-4. **Open:** a brown-out or an NRST glitch inside a loop restarts the count; a filter on NRST is a Board A item. The count and the reset cause are not reported on CAN or UDS yet: a `/signal-change` before the tester slice.
+4. **Open:** a brown-out or an NRST glitch inside a loop restarts the count; a filter on NRST is a Board A item. The count, the cause and what the boot left out are readable over UDS (rt-core DID 0xFD04 `RESET_STATUS`); nothing on CAN reports them.
 - The values (3 resets, 60 s) are revisited with the first reset-loop measurements on the H743.
 
 ## Open questions (awaiting decision)

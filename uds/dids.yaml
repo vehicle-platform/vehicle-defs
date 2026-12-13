@@ -186,6 +186,27 @@ nodes:
           - {byte: 3, length: 2, name: UNLEARNED_S, description: "Seconds the current run without a learnt z offset has lasted (since the EKF's first step if never learnt), 0 while one is learnt; UNKNOWN without a fresh record, and saturating at the same value (both read as not learnt)."}
         values:
           UNLEARNED_S: {UNKNOWN: 0xFFFF}
+      # Why rt-core last reset and what that switched off (D-155 item 4). The image decodes
+      # the reset cause once at boot and hands it to the server before the first request;
+      # nothing changes during the boot, so there is no max_age_ms. Diagnostic only (QM).
+      # Appended last: only the generated ride-record indices behind it move (by one).
+      - did: 0xFD04
+        name: RESET_STATUS
+        length: 5
+        encoding: record
+        access: read
+        description: Reset cause of the current rt-core boot, the fault recorded before it and the unplanned resets in a row (D-155). With RECORD_VALID clear the image never handed the record over; the other fields then read 0 and mean nothing.
+        fields:
+          - {byte: 0, length: 1, name: CAUSE, description: "Cause of the last reset, see values."}
+          - {byte: 1, length: 1, name: FAULT, description: "Fault handler that ran before the reset (normally with cause SOFTWARE), see values; NONE when no fault was recorded, as after Error_Handler, or when the RAM is not trusted."}
+          - {byte: 2, mask: 0x01, name: RECORD_VALID, description: The boot code handed the reset record to the server.}
+          - {byte: 2, mask: 0x02, name: TESTER_HELD_OFF, description: "The reset-loop latch holds, so the vehicle-bus tester stays off for this boot (D-155 item 2). Clear does not mean the tester runs, see VEHICLE_TESTER_STATUS."}
+          - {byte: 2, mask: 0x04, name: QM_TASKS_OFF, description: "This boot follows an unplanned reset, so the derived-signal task was not started (D-155 item 3)."}
+          - {byte: 2, mask: 0xF8, name: RESERVED, description: Always 0.}
+          - {byte: 3, length: 2, name: UNPLANNED_RESETS, description: "Unplanned resets in a row, this boot's included; 0 after a power-on, brown-out, NRST or domain standby reset. Saturates at 0xFFFF."}
+        values:
+          CAUSE: {UNKNOWN: 0, IWDG: 1, WWDG: 2, LOW_POWER: 3, SOFTWARE: 4, POWER_ON: 5, BROWN_OUT: 6, PIN: 7, DOMAIN_STANDBY: 8, CPU_RESET: 9}
+          FAULT: {NONE: 0, HARD: 1, MEMMANAGE: 2, BUS: 3, USAGE: 4}
     dtcs:
       - dtc: 0xC10000
         name: VEHICLE_ECU_COMM_LOST

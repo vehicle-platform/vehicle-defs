@@ -4,6 +4,11 @@ All notable changes to vehicle-defs. Semver (see CLAUDE.md): new message/signal 
 
 ## [Unreleased]
 
+**MINOR (additive; D-155 item 4, PROVISIONAL).** rt-core can report why it last reset. No existing DID, frame, signal, BLE layout or `tester_policy` change. Do not tag without the user (release-tags-by-user).
+
+- **UDS `uds/dids.yaml`:** RT_CORE DID 0xFD04 `RESET_STATUS` (5 bytes, read-only, platform bus only): reset cause, recorded fault, unplanned resets in a row, and whether the boot holds the vehicle tester off or leaves out the QM tasks. `platform_uds_did_index_t`: appended after `LEAN_HEALTH`; the ride-record indices behind it move by one (generated names, no wire change).
+- Consumer: rt-core implements the read when it pins the new tag.
+
 ## [0.36.0] — 2026-12-04
 
 **MINOR (additive metadata; the phone Signals screen shows every signal).** One category taxonomy for all signals and the sensors and derived catalog in Dart. No CAN frame, DID, BLE layout, `tester_policy` or C output change. Do not tag without the user (release-tags-by-user).
