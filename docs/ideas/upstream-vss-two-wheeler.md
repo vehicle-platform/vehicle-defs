@@ -28,7 +28,7 @@ Checked directly against the latest official COVESA release **`v6.1`** (publishe
 
 | Concept (`vss/overlay.vspec` / T74) | Equivalent in COVESA VSS `v6.1` | Gap / Notes vs. Two-Wheeler Need |
 |---|---|---|
-| Two-wheeler / motorcycle branch (`Vehicle.Motorcycle`) | **not found in `v6.1`** | Zero occurrences of `Motorcycle`, `TwoWheeler`, `Lean`, `SideStand`, or `Kickstand` in `v6.1` `vss.yaml`. |
+| Two-wheeler / motorcycle branch (`Vehicle.Motorcycle`) | **not in the `v6.1` main specification**, but see §2.1: the repository has a motorbike **profile** overlay | Zero occurrences of `Motorcycle`, `TwoWheeler`, `Lean`, `SideStand`, or `Kickstand` in `v6.1` `vss.yaml`, which is built from `spec/` only. |
 | Lean / roll angle (`Vehicle.Motorcycle.LeanAngle`, `float`, `degrees`, `[-90, 90]`) | **`Vehicle.Orientation.Roll`** (`sensor`, `float`, `unit: degrees`, `min: -180`, `max: 180`, `"Vehicle rotation (tilt) around X (longitudinal). Positive values = right side down."`, ISO 8855) — **added in `v6.1`** (not in `v6.0`). | Exact sign convention matches (`positive = leaning right`). Gap is estimator confidence/state metadata (below), and whether two-wheelers need a dedicated alias/branch or should reuse `Vehicle.Orientation.Roll` directly. |
 | Lean angle estimator quality (`LeanAngleQuality`, `uint8`, `percent`, `[0, 100]`) | **not found in `v6.1`** | Zero estimator quality/confidence signals exist anywhere in `v6.1`. |
 | Lean angle estimator state (`LeanAngleState`, `string`, `[ESTIMATED, CLAMPED, INVALID]`) | **not found in `v6.1`** | No standard enum distinguishing live estimated values from clamped or invalid outputs. |
@@ -40,6 +40,26 @@ Checked directly against the latest official COVESA release **`v6.1`** (publishe
 | Throttle valve position (`Vehicle.Motorcycle.ThrottlePosition`, `float`, `percent`, `[0, 100]`) | **`Vehicle.Powertrain.CombustionEngine.TPS`** (`sensor`, `uint8`, `unit: percent`, `max: 100`, `"Current throttle position."`; present in `v6.0` and `v6.1`). Also `Vehicle.Chassis.Accelerator.PedalPosition` (`uint8`, `percent`, `0..100`). | Already covered by `Vehicle.Powertrain.CombustionEngine.TPS` (at `uint8` 1% granularity; only fractional `float` precision or twist-grip demand vs. pedal naming differs). **Proposed:** do **not** propose a duplicate `ThrottlePosition` upstream; optionally mention twist-grip naming under `Chassis.Accelerator` only if relevant. |
 
 ---
+
+
+### 2.1 Correction (2026-12-13): the motorbike profile overlay
+
+The check above read only `vss.yaml`, which the release builds from `spec/`. The VSS repository also ships `overlays/profiles/motorbike.vspec` (since 2022, PR #487; last content change 2022-09-27; it calls itself "a very early draft ... not considered a part of the official specification"). At tag `v6.1` it defines:
+
+| Path | Type | Note |
+|---|---|---|
+| `Vehicle.Chassis.Axle.Wheel` | instances `["Center"]` | one wheel per axle |
+| `Vehicle.Cabin.Handlebar.GripHeating` | sensor, string | heating levels |
+| `Vehicle.LeanAngle` | sensor, float, degrees | "0 = upright, positive = leaning right from rider perspective": the same meaning and sign as our `Vehicle.Motorcycle.LeanAngle` and as `Vehicle.Orientation.Roll` |
+| `Vehicle.IMU.IsOK` | sensor, boolean | IMU health, not estimate quality |
+| `Vehicle.ADAS.ABS` | instances `["Front","Rear"]` | |
+| `Vehicle.Powertrain.Transmission.IsClutchSwitchOperated` | sensor, boolean | |
+| `Vehicle.Powertrain.CombustionEngine.FuelInjectionQuantity` | sensor, float, ml | |
+
+Consequences for the draft below:
+- A new `Vehicle.TwoWheeler` / `Vehicle.Motorcycle` branch (Option A) would duplicate an existing COVESA artefact. The first issue should instead **extend the motorbike profile**: align its `Vehicle.LeanAngle` with `Vehicle.Orientation.Roll` (two paths for one quantity since `v6.1`), add a side stand there (for example `Vehicle.Chassis.SideStand.IsExtended`), and ask about a quality/state pattern for estimated values.
+- The profile has no side stand, no estimator quality or state, and no friction or mass signals, so those gaps stand.
+- Our overlay (§1) uses `Vehicle.Motorcycle.*`; the alignment question (§5 item 3) gains a third candidate path, `Vehicle.LeanAngle` from the profile. `Vehicle.Orientation.Roll` is preferable because it is in the main specification.
 
 ## 3. Upstream Contribution Rules Checked
 
@@ -150,7 +170,7 @@ following the community's preferred placement.
 
 ## 5. Open Questions for the User (Before Any Submission)
 
-1. **Branch naming preference:** Should the upstream proposal ask for `Vehicle.TwoWheeler` (broader COVESA appeal: motorcycles, scooters, e-mopeds) or `Vehicle.Motorcycle` (matching our current `vss/overlay.vspec` / D-028)?
+1. **Branch naming preference** (mostly moot after §2.1: extending the existing motorbike profile is the recommended first step): Should the upstream proposal ask for `Vehicle.TwoWheeler` (broader COVESA appeal: motorcycles, scooters, e-mopeds) or `Vehicle.Motorcycle` (matching our current `vss/overlay.vspec` / D-028)?
 2. **Scope of the first upstream issue:** Since `Vehicle.Orientation.Roll` (added in VSS `v6.1`), `Vehicle.CurrentOverallWeight`, `Vehicle.ADAS.ESC.RoadFriction.*`, and `Vehicle.Powertrain.CombustionEngine.TPS` already exist in `v6.1`, should we:
    - keep the full Option A vs. Option B comparison in one issue (as drafted above), or
    - narrow the first issue to the clearest gaps (`IsSideStandDeployed` + estimator `Quality`/`State` pattern)?
