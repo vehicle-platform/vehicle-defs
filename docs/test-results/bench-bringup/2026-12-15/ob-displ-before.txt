@@ -1,0 +1,77 @@
+      -------------------------------------------------------------------
+                        STM32CubeProgrammer v2.24.0                  
+      -------------------------------------------------------------------
+ST-LINK SN  : <redacted>
+ST-LINK FW  : V3J16M9
+Board       : NUCLEO-G474RE
+Voltage     : 3.28V
+SWD freq    : 8000 KHz
+Connect mode: Normal
+Reset mode  : Software reset
+Device ID   : 0x469
+Revision ID : Rev X
+Device name : STM32G47x/G48x/G414
+NVM size    : 512 KBytes
+Device type : MCU
+Device CPU  : Cortex-M4
+BL Version  : 0xD5
+Debug in Low Power mode enabled
+UPLOADING OPTION BYTES DATA ...
+  Bank          : 0x00
+  Address       : 0x40022020 
+  Size          : 20 Bytes
+[==================================================] 100% 
+  Bank          : 0x01
+  Address       : 0x40022044 
+  Size          : 16 Bytes
+[==================================================] 100% 
+  Bank          : 0x02
+  Address       : 0x40022070 
+  Size          : 8 Bytes
+[==================================================] 100% 
+OPTION BYTES BANK: 0
+   Read Out Protection:
+     RDP          : 0xAA (Level 0, no protection) 
+   BOR Level:
+     BOR_LEV      : 0x0 (BOR Level 0, reset level threshold is around 1.7 V) 
+   User Configuration:
+     nRST_STOP    : 0x1 (No reset generated when entering Stop mode) 
+     nRST_STDBY   : 0x1 (No reset generated when entering Standby mode) 
+     nRST_SHDW    : 0x1 (No reset generated when entering the Shutdown mode) 
+     IWDG_SW      : 0x1 (Software independent watchdog) 
+     IWDG_STOP    : 0x1 (IWDG counter active in stop mode) 
+     IWDG_STDBY   : 0x1 (IWDG counter active in standby mode) 
+     WWDG_SW      : 0x1 (Software window watchdog) 
+     BFB2         : 0x0 (Dual-bank boot disable) 
+     DBANK        : 0x1 (Dual bank mode with 64 bits data) 
+     nBOOT1       : 0x1 (Boot from Flash if BOOT0 = 0, otherwise system memory) 
+     SRAM_PE      : 0x1 (SRAM1 and CCM SRAM parity check disable) 
+     CCMSRAM_RST  : 0x1 (CCM SRAM is not erased when a system reset occurs) 
+     nSWBOOT0     : 0x0 (BOOT0 taken from the option bit nBOOT0) 
+     nBOOT0       : 0x1 (nBOOT0 = 1) 
+     NRST_MODE    : 0x3 (Bidirectional reset: NRST pin configured in reset input/output mode (legacy mode)) 
+     IRHEN        : 0x1 (Internal resets drives NRST pin low until it is seen as low level) 
+   PCROP Protection (Bank 1):
+     PCROP1_STRT  : 0x7FFF  (0x803FFF8) 
+     PCROP1_END   : 0x0  (0x8000008) 
+     PCROP_RDP    : 0x0 (PCROP area is not erased when the RDP level is decreased from Level 1 to  Level 0) 
+   Write Protection (Bank 1):
+     WRP1A_STRT   : 0x7F  (0x803F800) 
+     WRP1A_END    : 0x0  (0x8000000) 
+     WRP1B_STRT   : 0x7F  (0x803F800) 
+     WRP1B_END    : 0x0  (0x8000000) 
+OPTION BYTES BANK: 1
+   PCROP Protection (Bank 2):
+     PCROP2_STRT  : 0x7FFF  (0x807FFF8) 
+     PCROP2_END   : 0x0  (0x8040008) 
+   Write Protection (Bank 2):
+     WRP2A_STRT   : 0x7F  (0x807F800) 
+     WRP2A_END    : 0x0  (0x8040000) 
+     WRP2B_STRT   : 0x7F  (0x807F800) 
+     WRP2B_END    : 0x0  (0x8040000) 
+OPTION BYTES BANK: 2
+   Secure Protection (Bank 1):
+     SEC_SIZE1    : 0x0  (0x0) 
+     BOOT_LOCK    : 0x0 (Boot based on the pad/option bit configuration) 
+   Secure Protection (Bank 2):
+     SEC_SIZE2    : 0x0  (0x0) 
