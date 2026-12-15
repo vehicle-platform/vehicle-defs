@@ -1,6 +1,6 @@
 # Hardware Bring-up Test Plan — breadboard first, then perfboard
 
-> Created 2026-12-01 (user: test every sensor and every system on a breadboard first). Sits next to `hardware-integration.md` (bring-up gates, first measurements). Where it conflicts with `ARCHITECTURE.md` or `DECISIONS.md`, those win. Pass criteria marked **proposal** are Claude's starting values; register values come from the datasheets and must be checked there. Record each result as a dated file under `docs/test-results/` (wiring photo, values, pass/fail).
+> Created 2026-12-01 (user: test every sensor and every system on a breadboard first). Sits next to `hardware-integration.md` (bring-up gates, first measurements). Where it conflicts with `ARCHITECTURE.md` or `DECISIONS.md`, those win. Pass criteria marked **proposal** are Claude's starting values; register values come from the datasheets and must be checked there. Record each result as a dated file under `docs/test-results/` (wiring photo, values, pass/fail). Wiring tables (MCU and connector pin per sensor) and the battery connection: `breadboard-plan.md`.
 
 ## Rules
 
