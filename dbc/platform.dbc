@@ -108,6 +108,46 @@ BO_ 290 ShutdownAck: 8 LINUX
  SG_ SHUTDOWN_ACK_ID : 8|4@1+ (1,0) [0|15] "" RT_CORE
 
 
+BO_ 1024 VibrationEngine: 8 RT_CORE
+ SG_ VIB_ENG_STATE : 0|2@1+ (1,0) [0|3] "" LINUX
+ SG_ VIB_ENG_RMS_X : 2|11@1+ (0.01,0) [0|20.47] "g" LINUX
+ SG_ VIB_ENG_RMS_Y : 13|11@1+ (0.01,0) [0|20.47] "g" LINUX
+ SG_ VIB_ENG_RMS_Z : 24|11@1+ (0.01,0) [0|20.47] "g" LINUX
+ SG_ VIB_ENG_PEAK_FREQ : 35|10@1+ (1,0) [0|1023] "Hz" LINUX
+ SG_ VIB_ENG_PEAK_AMP : 45|10@1+ (0.01,0) [0|10.23] "g" LINUX
+ SG_ VIB_ENG_CREST : 56|8@1+ (0.1,0) [0|25.5] "" LINUX
+
+BO_ 1025 VibrationSwingarm: 8 RT_CORE
+ SG_ VIB_ARM_STATE : 0|2@1+ (1,0) [0|3] "" LINUX
+ SG_ VIB_ARM_RMS_X : 2|11@1+ (0.01,0) [0|20.47] "g" LINUX
+ SG_ VIB_ARM_RMS_Y : 13|11@1+ (0.01,0) [0|20.47] "g" LINUX
+ SG_ VIB_ARM_RMS_Z : 24|11@1+ (0.01,0) [0|20.47] "g" LINUX
+ SG_ VIB_ARM_PEAK_FREQ : 35|10@1+ (1,0) [0|1023] "Hz" LINUX
+ SG_ VIB_ARM_PEAK_AMP : 45|10@1+ (0.01,0) [0|10.23] "g" LINUX
+ SG_ VIB_ARM_CREST : 56|8@1+ (0.1,0) [0|25.5] "" LINUX
+
+BO_ 1026 VibrationEngineOrders: 8 RT_CORE
+ SG_ VIB_ORD_STATE : 0|2@1+ (1,0) [0|3] "" LINUX
+ SG_ VIB_ORD_HALF : 2|10@1+ (0.01,0) [0|10.23] "g" LINUX
+ SG_ VIB_ORD_FIRST : 12|10@1+ (0.01,0) [0|10.23] "g" LINUX
+ SG_ VIB_ORD_SECOND : 22|10@1+ (0.01,0) [0|10.23] "g" LINUX
+ SG_ VIB_BAND_LOW : 32|10@1+ (0.01,0) [0|10.23] "g" LINUX
+ SG_ VIB_BAND_MID : 42|10@1+ (0.01,0) [0|10.23] "g" LINUX
+ SG_ VIB_BAND_HIGH : 52|10@1+ (0.01,0) [0|10.23] "g" LINUX
+
+BO_ 1027 SparkIgnition: 8 RT_CORE
+ SG_ SPARK_STATE : 0|2@1+ (1,0) [0|3] "" LINUX
+ SG_ SPARK_MISSED_LAST_SECOND : 8|8@1+ (1,0) [0|255] "" LINUX
+ SG_ SPARK_RPM : 16|16@1+ (0.25,0) [0|16383.75] "rpm" LINUX
+ SG_ SPARK_MISSED_TOTAL : 32|16@1+ (1,0) [0|65535] "" LINUX
+ SG_ SPARK_INTERVAL_CV : 48|8@1+ (0.1,0) [0|25.5] "%" LINUX
+
+BO_ 1028 ChargingRipple: 8 RT_CORE
+ SG_ RIPPLE_STATE : 0|2@1+ (1,0) [0|3] "" LINUX
+ SG_ RIPPLE_PEAK_TO_PEAK : 2|12@1+ (0.002,0) [0|8.19] "V" LINUX
+ SG_ RIPPLE_FREQ : 16|14@1+ (1,0) [0|16383] "Hz" LINUX
+ SG_ RIPPLE_MEAN_VOLTAGE : 32|16@1+ (0.001,0) [0|65.535] "V" LINUX
+
 CM_ "vehicle-platform platform CAN bus (classic CAN 500 kbps, 11-bit IDs, D-009). ID plan and E2E scheme: docs/ARCHITECTURE.md section 4 and docs/e2e-profile.md. Only our own nodes are on this bus.";
 CM_ BU_ RT_CORE "STM32H743ZI Cortex-M7 domain controller (D-072, D-118); sole vehicle-bus tester, republishes vehicle signals (D-021). It sends 0x020, 0x022, 0x081 and 0x120 on this bus as ordinary E2E-protected frames and monitors the SAFETY heartbeat 0x082 (diagnostic only, never an input of a safety decision).";
 CM_ BU_ SAFETY "Separate STM32G474RE Cortex-M4F safety MCU on this bus (D-118): cornering decision with its own IMU, blind spot, immobilizer, LED ring and mirror LEDs. It sends 0x023 and 0x082 itself and receives 0x020, 0x022, 0x081 and 0x120; it works without rt-core (D-042). A frozen counter or a timeout on 0x023/0x082 means the safety MCU (or the bus path) stopped.";
@@ -164,6 +204,41 @@ CM_ SG_ 289 SHUTDOWN_DEADLINE "Seconds the receiver has before rt-core releases 
 CM_ BO_ 290 "Raspberry Pi 5 answer to ShutdownRequest (D-138 item 2), a QM frame without E2E sent every 100 ms by the LINUX shutdown listener. A missing acknowledgement is not an error: rt-core waits at most the deadline and then cuts the supply anyway, so a hung Pi never holds the supply.";
 CM_ SG_ 290 SHUTDOWN_ACK_STATE "NONE = nothing to report (raw 0); HALTING = the request was accepted and the Pi is shutting down; READY_TO_CUT = filesystems are synced and the supply may be cut now (sent last). 3 is reserved and is read as NONE.";
 CM_ SG_ 290 SHUTDOWN_ACK_ID "The SHUTDOWN_REQUEST_ID this state answers; rt-core ignores a state whose id differs from the current sequence.";
+CM_ BO_ 1024 "Engine-block accelerometer features (D-044, D-156). QM telemetry from rt-core (D-044, D-156 PROVISIONAL): computed on the H743 at a priority below the EKF; never an input of a safety decision and never read by the safety MCU. No E2E (telemetry range 0x400-0x5FF). Raw vibration never goes on this bus; it stays in the rt-core ride log. One frame per 100 ms; each spectrum is a 512-point FFT over the last 0.32 s (ODR and window in D-156, PROVISIONAL). Raw 0 of VIB_ENG_STATE is UNAVAILABLE, so a never-written frame reads as no information.";
+CM_ SG_ 1024 VIB_ENG_STATE "UNAVAILABLE = no sensor, sensor not configured or window not yet full (raw 0); VALID = all fields hold the last window; SATURATED = at least one sample hit the +-16 g full scale in the window (values are lower bounds); FAULT = sensor read errors or a stuck output. Only VALID values feed models; any other state means ignore the numeric fields.";
+CM_ SG_ 1024 VIB_ENG_RMS_X "Root mean square of the X-axis acceleration over the window, gravity and DC removed (mean subtracted). Axes as mounted on the engine hanger; the mounting is documented with the M-sheet. Saturates at 20.47 g.";
+CM_ SG_ 1024 VIB_ENG_RMS_Y "Y-axis RMS, as VIB_ENG_RMS_X.";
+CM_ SG_ 1024 VIB_ENG_RMS_Z "Z-axis RMS, as VIB_ENG_RMS_X.";
+CM_ SG_ 1024 VIB_ENG_PEAK_FREQ "Frequency of the largest bin of the summed three-axis power spectrum, 3.125 Hz bins up to the 800 Hz Nyquist limit, bins below 10 Hz excluded; rounded to 1 Hz.";
+CM_ SG_ 1024 VIB_ENG_PEAK_AMP "RMS amplitude of that spectral peak (the peak bin and its two neighbours, all three axes).";
+CM_ SG_ 1024 VIB_ENG_CREST "Crest factor of the acceleration magnitude (peak / RMS, DC removed) over the window; large values mean knocks or impacts. Saturates at 25.5.";
+CM_ BO_ 1025 "Swingarm accelerometer features (chain, rear wheel, D-156). Same layout, rate and rules as VibrationEngine 0x400; mounted on the rear swingarm.";
+CM_ SG_ 1025 VIB_ARM_STATE "As VIB_ENG_STATE.";
+CM_ SG_ 1025 VIB_ARM_RMS_X "As VIB_ENG_RMS_X for the swingarm sensor.";
+CM_ SG_ 1025 VIB_ARM_RMS_Y "As VIB_ENG_RMS_Y for the swingarm sensor.";
+CM_ SG_ 1025 VIB_ARM_RMS_Z "As VIB_ENG_RMS_Z for the swingarm sensor.";
+CM_ SG_ 1025 VIB_ARM_PEAK_FREQ "As VIB_ENG_PEAK_FREQ for the swingarm sensor.";
+CM_ SG_ 1025 VIB_ARM_PEAK_AMP "As VIB_ENG_PEAK_AMP for the swingarm sensor.";
+CM_ SG_ 1025 VIB_ARM_CREST "As VIB_ENG_CREST for the swingarm sensor.";
+CM_ BO_ 1026 "Engine-order and band features of the engine-block accelerometer (D-156): the same window as VibrationEngine 0x400, order frequencies from SPARK_RPM (0x403). QM telemetry from rt-core (D-044, D-156 PROVISIONAL): computed on the H743 at a priority below the EKF; never an input of a safety decision and never read by the safety MCU. No E2E (telemetry range 0x400-0x5FF).";
+CM_ SG_ 1026 VIB_ORD_STATE "UNAVAILABLE = no sensor or window not full (raw 0); VALID = orders and bands valid; NO_RPM = bands valid, orders 0 because SPARK_STATE is not VALID; FAULT = as VIB_ENG_STATE FAULT.";
+CM_ SG_ 1026 VIB_ORD_HALF "RMS amplitude at 0.5 x engine speed (the firing frequency of a single-cylinder four-stroke), summed over three axes, bins within +-1 bin of the order frequency.";
+CM_ SG_ 1026 VIB_ORD_FIRST "RMS amplitude at 1 x engine speed (crank imbalance), as VIB_ORD_HALF.";
+CM_ SG_ 1026 VIB_ORD_SECOND "RMS amplitude at 2 x engine speed, as VIB_ORD_HALF.";
+CM_ SG_ 1026 VIB_BAND_LOW "RMS in the 10-100 Hz band (frame, mounts, low engine orders), three axes.";
+CM_ SG_ 1026 VIB_BAND_MID "RMS in the 100-300 Hz band, three axes.";
+CM_ SG_ 1026 VIB_BAND_HIGH "RMS in the 300-800 Hz band (valve train, bearings), three axes.";
+CM_ BO_ 1027 "Engine speed and missed ignition pulses measured from the inductive spark-lead clip (TIM4 input capture, D-156). QM telemetry from rt-core (D-044, D-156 PROVISIONAL): computed on the H743 at a priority below the EKF; never an input of a safety decision and never read by the safety MCU. No E2E (telemetry range 0x400-0x5FF). Independent of the ECU: ENGINE_SPEED in 0x110 is the ECU value read over UDS; this one is per-pulse and needs no tester. A missed pulse means no ignition pulse was seen; it says nothing about combustion, which only the vibration features can hint at.";
+CM_ SG_ 1027 SPARK_STATE "UNAVAILABLE = input not configured (raw 0); VALID = pulses within the plausible engine-speed range; STOPPED = no pulse for longer than the stop timeout (engine off, SPARK_RPM 0); FAULT = pulse rate implausible (noise or a broken conditioner).";
+CM_ SG_ 1027 SPARK_MISSED_LAST_SECOND "Pulses missing in the last second: an interval longer than 1.5 x the median of the last 16 intervals, at a steady engine speed, counts round(interval / median) - 1 missed pulses. Saturates at 255.";
+CM_ SG_ 1027 SPARK_RPM "Engine speed from the median pulse interval and the pulses per revolution (D-156: CONFIRM on the CL250 whether it fires once per revolution (wasted spark) or once per cycle).";
+CM_ SG_ 1027 SPARK_MISSED_TOTAL "Missed pulses since rt-core boot; saturates at 65535.";
+CM_ SG_ 1027 SPARK_INTERVAL_CV "Coefficient of variation of the pulse interval over the last second (standard deviation / mean), a rough-running indicator. Saturates at 25.5 %.";
+CM_ BO_ 1028 "Charging-system ripple from a high-rate battery ADC burst (Q-036, D-156). QM telemetry from rt-core (D-044, D-156 PROVISIONAL): computed on the H743 at a priority below the EKF; never an input of a safety decision and never read by the safety MCU. No E2E (telemetry range 0x400-0x5FF). Sent every 1 s with the result of the last burst; the burst rate, length and period stay open in Q-036 until rt-core's ADC/DMA load is measured, so the first images send RIPPLE_STATE = UNAVAILABLE.";
+CM_ SG_ 1028 RIPPLE_STATE "UNAVAILABLE = burst not implemented or not yet run (raw 0); VALID = the last burst is younger than 10 s; NOT_CHARGING = engine stopped (SPARK_STATE not VALID), values 0; FAULT = ADC or DMA error.";
+CM_ SG_ 1028 RIPPLE_PEAK_TO_PEAK "Battery voltage peak-to-peak over the burst, after removing the mean. A failing regulator/rectifier diode raises it.";
+CM_ SG_ 1028 RIPPLE_FREQ "Dominant ripple frequency of the burst spectrum; proportional to engine speed for a healthy alternator.";
+CM_ SG_ 1028 RIPPLE_MEAN_VOLTAGE "Mean battery voltage over the burst (the same divider as the 1 kHz battery input).";
 BA_DEF_  "Baudrate" INT 0 1000000;
 BA_DEF_ BU_ "NodeId" INT 0 15;
 BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
@@ -206,6 +281,11 @@ BA_ "GenMsgCycleTime" BO_ 133 100;
 BA_ "E2E_Protected" BO_ 133 1;
 BA_ "E2E_DataID" BO_ 133 4229;
 BA_ "GenMsgCycleTime" BO_ 272 50;
+BA_ "GenMsgCycleTime" BO_ 1024 100;
+BA_ "GenMsgCycleTime" BO_ 1025 100;
+BA_ "GenMsgCycleTime" BO_ 1026 100;
+BA_ "GenMsgCycleTime" BO_ 1027 100;
+BA_ "GenMsgCycleTime" BO_ 1028 1000;
 BA_ "GenMsgCycleTime" BO_ 288 100;
 BA_ "GenMsgCycleTime" BO_ 289 100;
 BA_ "GenMsgCycleTime" BO_ 290 100;
@@ -235,3 +315,8 @@ VAL_ 288 IMMOBILIZER_LOCK_REQUEST 0 "NONE" 1 "RESERVED" 2 "RESERVED" 3 "LOCK" ;
 VAL_ 289 SHUTDOWN_REQUEST 0 "NONE" 1 "SHUTDOWN" 2 "RESERVED" 3 "RESERVED" ;
 VAL_ 289 SHUTDOWN_REASON 0 "NONE" 1 "KEY_OFF" 2 "LOW_VOLTAGE" 3 "SERVICE" ;
 VAL_ 290 SHUTDOWN_ACK_STATE 0 "NONE" 1 "HALTING" 2 "READY_TO_CUT" 3 "RESERVED" ;
+VAL_ 1024 VIB_ENG_STATE 0 "UNAVAILABLE" 1 "VALID" 2 "SATURATED" 3 "FAULT" ;
+VAL_ 1025 VIB_ARM_STATE 0 "UNAVAILABLE" 1 "VALID" 2 "SATURATED" 3 "FAULT" ;
+VAL_ 1026 VIB_ORD_STATE 0 "UNAVAILABLE" 1 "VALID" 2 "NO_RPM" 3 "FAULT" ;
+VAL_ 1027 SPARK_STATE 0 "UNAVAILABLE" 1 "VALID" 2 "STOPPED" 3 "FAULT" ;
+VAL_ 1028 RIPPLE_STATE 0 "UNAVAILABLE" 1 "VALID" 2 "NOT_CHARGING" 3 "FAULT" ;

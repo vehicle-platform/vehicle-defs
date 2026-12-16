@@ -60,6 +60,11 @@ extern "C" {
 #define PLATFORM_SAFETY_REQUEST_FRAME_ID (0x120u)
 #define PLATFORM_SHUTDOWN_REQUEST_FRAME_ID (0x121u)
 #define PLATFORM_SHUTDOWN_ACK_FRAME_ID (0x122u)
+#define PLATFORM_VIBRATION_ENGINE_FRAME_ID (0x400u)
+#define PLATFORM_VIBRATION_SWINGARM_FRAME_ID (0x401u)
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_FRAME_ID (0x402u)
+#define PLATFORM_SPARK_IGNITION_FRAME_ID (0x403u)
+#define PLATFORM_CHARGING_RIPPLE_FRAME_ID (0x404u)
 
 /* Frame lengths in bytes. */
 #define PLATFORM_EKF_LEAN_LENGTH (8u)
@@ -74,6 +79,11 @@ extern "C" {
 #define PLATFORM_SAFETY_REQUEST_LENGTH (8u)
 #define PLATFORM_SHUTDOWN_REQUEST_LENGTH (8u)
 #define PLATFORM_SHUTDOWN_ACK_LENGTH (8u)
+#define PLATFORM_VIBRATION_ENGINE_LENGTH (8u)
+#define PLATFORM_VIBRATION_SWINGARM_LENGTH (8u)
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_LENGTH (8u)
+#define PLATFORM_SPARK_IGNITION_LENGTH (8u)
+#define PLATFORM_CHARGING_RIPPLE_LENGTH (8u)
 
 /* Extended or standard frame types. */
 #define PLATFORM_EKF_LEAN_IS_EXTENDED (0)
@@ -88,6 +98,11 @@ extern "C" {
 #define PLATFORM_SAFETY_REQUEST_IS_EXTENDED (0)
 #define PLATFORM_SHUTDOWN_REQUEST_IS_EXTENDED (0)
 #define PLATFORM_SHUTDOWN_ACK_IS_EXTENDED (0)
+#define PLATFORM_VIBRATION_ENGINE_IS_EXTENDED (0)
+#define PLATFORM_VIBRATION_SWINGARM_IS_EXTENDED (0)
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_IS_EXTENDED (0)
+#define PLATFORM_SPARK_IGNITION_IS_EXTENDED (0)
+#define PLATFORM_CHARGING_RIPPLE_IS_EXTENDED (0)
 
 /* Frame cycle times in milliseconds. */
 #define PLATFORM_EKF_LEAN_CYCLE_TIME_MS (20u)
@@ -102,6 +117,11 @@ extern "C" {
 #define PLATFORM_SAFETY_REQUEST_CYCLE_TIME_MS (100u)
 #define PLATFORM_SHUTDOWN_REQUEST_CYCLE_TIME_MS (100u)
 #define PLATFORM_SHUTDOWN_ACK_CYCLE_TIME_MS (100u)
+#define PLATFORM_VIBRATION_ENGINE_CYCLE_TIME_MS (100u)
+#define PLATFORM_VIBRATION_SWINGARM_CYCLE_TIME_MS (100u)
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_CYCLE_TIME_MS (100u)
+#define PLATFORM_SPARK_IGNITION_CYCLE_TIME_MS (100u)
+#define PLATFORM_CHARGING_RIPPLE_CYCLE_TIME_MS (1000u)
 
 /* Signal choices. */
 #define PLATFORM_EKF_LEAN_LEAN_ANGLE_STATE_ESTIMATED_CHOICE (0u)
@@ -221,6 +241,31 @@ extern "C" {
 #define PLATFORM_SHUTDOWN_ACK_SHUTDOWN_ACK_STATE_READY_TO_CUT_CHOICE (2u)
 #define PLATFORM_SHUTDOWN_ACK_SHUTDOWN_ACK_STATE_RESERVED_CHOICE (3u)
 
+#define PLATFORM_VIBRATION_ENGINE_VIB_ENG_STATE_UNAVAILABLE_CHOICE (0u)
+#define PLATFORM_VIBRATION_ENGINE_VIB_ENG_STATE_VALID_CHOICE (1u)
+#define PLATFORM_VIBRATION_ENGINE_VIB_ENG_STATE_SATURATED_CHOICE (2u)
+#define PLATFORM_VIBRATION_ENGINE_VIB_ENG_STATE_FAULT_CHOICE (3u)
+
+#define PLATFORM_VIBRATION_SWINGARM_VIB_ARM_STATE_UNAVAILABLE_CHOICE (0u)
+#define PLATFORM_VIBRATION_SWINGARM_VIB_ARM_STATE_VALID_CHOICE (1u)
+#define PLATFORM_VIBRATION_SWINGARM_VIB_ARM_STATE_SATURATED_CHOICE (2u)
+#define PLATFORM_VIBRATION_SWINGARM_VIB_ARM_STATE_FAULT_CHOICE (3u)
+
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_VIB_ORD_STATE_UNAVAILABLE_CHOICE (0u)
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_VIB_ORD_STATE_VALID_CHOICE (1u)
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_VIB_ORD_STATE_NO_RPM_CHOICE (2u)
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_VIB_ORD_STATE_FAULT_CHOICE (3u)
+
+#define PLATFORM_SPARK_IGNITION_SPARK_STATE_UNAVAILABLE_CHOICE (0u)
+#define PLATFORM_SPARK_IGNITION_SPARK_STATE_VALID_CHOICE (1u)
+#define PLATFORM_SPARK_IGNITION_SPARK_STATE_STOPPED_CHOICE (2u)
+#define PLATFORM_SPARK_IGNITION_SPARK_STATE_FAULT_CHOICE (3u)
+
+#define PLATFORM_CHARGING_RIPPLE_RIPPLE_STATE_UNAVAILABLE_CHOICE (0u)
+#define PLATFORM_CHARGING_RIPPLE_RIPPLE_STATE_VALID_CHOICE (1u)
+#define PLATFORM_CHARGING_RIPPLE_RIPPLE_STATE_NOT_CHARGING_CHOICE (2u)
+#define PLATFORM_CHARGING_RIPPLE_RIPPLE_STATE_FAULT_CHOICE (3u)
+
 /* Frame Names. */
 #define PLATFORM_EKF_LEAN_NAME "EkfLean"
 #define PLATFORM_VEHICLE_SPEED_NAME "VehicleSpeed"
@@ -234,6 +279,11 @@ extern "C" {
 #define PLATFORM_SAFETY_REQUEST_NAME "SafetyRequest"
 #define PLATFORM_SHUTDOWN_REQUEST_NAME "ShutdownRequest"
 #define PLATFORM_SHUTDOWN_ACK_NAME "ShutdownAck"
+#define PLATFORM_VIBRATION_ENGINE_NAME "VibrationEngine"
+#define PLATFORM_VIBRATION_SWINGARM_NAME "VibrationSwingarm"
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_NAME "VibrationEngineOrders"
+#define PLATFORM_SPARK_IGNITION_NAME "SparkIgnition"
+#define PLATFORM_CHARGING_RIPPLE_NAME "ChargingRipple"
 
 /* Signal Names. */
 #define PLATFORM_EKF_LEAN_E2_E_CRC_NAME "E2E_CRC"
@@ -301,6 +351,36 @@ extern "C" {
 #define PLATFORM_SHUTDOWN_REQUEST_SHUTDOWN_DEADLINE_NAME "SHUTDOWN_DEADLINE"
 #define PLATFORM_SHUTDOWN_ACK_SHUTDOWN_ACK_STATE_NAME "SHUTDOWN_ACK_STATE"
 #define PLATFORM_SHUTDOWN_ACK_SHUTDOWN_ACK_ID_NAME "SHUTDOWN_ACK_ID"
+#define PLATFORM_VIBRATION_ENGINE_VIB_ENG_STATE_NAME "VIB_ENG_STATE"
+#define PLATFORM_VIBRATION_ENGINE_VIB_ENG_RMS_X_NAME "VIB_ENG_RMS_X"
+#define PLATFORM_VIBRATION_ENGINE_VIB_ENG_RMS_Y_NAME "VIB_ENG_RMS_Y"
+#define PLATFORM_VIBRATION_ENGINE_VIB_ENG_RMS_Z_NAME "VIB_ENG_RMS_Z"
+#define PLATFORM_VIBRATION_ENGINE_VIB_ENG_PEAK_FREQ_NAME "VIB_ENG_PEAK_FREQ"
+#define PLATFORM_VIBRATION_ENGINE_VIB_ENG_PEAK_AMP_NAME "VIB_ENG_PEAK_AMP"
+#define PLATFORM_VIBRATION_ENGINE_VIB_ENG_CREST_NAME "VIB_ENG_CREST"
+#define PLATFORM_VIBRATION_SWINGARM_VIB_ARM_STATE_NAME "VIB_ARM_STATE"
+#define PLATFORM_VIBRATION_SWINGARM_VIB_ARM_RMS_X_NAME "VIB_ARM_RMS_X"
+#define PLATFORM_VIBRATION_SWINGARM_VIB_ARM_RMS_Y_NAME "VIB_ARM_RMS_Y"
+#define PLATFORM_VIBRATION_SWINGARM_VIB_ARM_RMS_Z_NAME "VIB_ARM_RMS_Z"
+#define PLATFORM_VIBRATION_SWINGARM_VIB_ARM_PEAK_FREQ_NAME "VIB_ARM_PEAK_FREQ"
+#define PLATFORM_VIBRATION_SWINGARM_VIB_ARM_PEAK_AMP_NAME "VIB_ARM_PEAK_AMP"
+#define PLATFORM_VIBRATION_SWINGARM_VIB_ARM_CREST_NAME "VIB_ARM_CREST"
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_VIB_ORD_STATE_NAME "VIB_ORD_STATE"
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_VIB_ORD_HALF_NAME "VIB_ORD_HALF"
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_VIB_ORD_FIRST_NAME "VIB_ORD_FIRST"
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_VIB_ORD_SECOND_NAME "VIB_ORD_SECOND"
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_VIB_BAND_LOW_NAME "VIB_BAND_LOW"
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_VIB_BAND_MID_NAME "VIB_BAND_MID"
+#define PLATFORM_VIBRATION_ENGINE_ORDERS_VIB_BAND_HIGH_NAME "VIB_BAND_HIGH"
+#define PLATFORM_SPARK_IGNITION_SPARK_STATE_NAME "SPARK_STATE"
+#define PLATFORM_SPARK_IGNITION_SPARK_MISSED_LAST_SECOND_NAME "SPARK_MISSED_LAST_SECOND"
+#define PLATFORM_SPARK_IGNITION_SPARK_RPM_NAME "SPARK_RPM"
+#define PLATFORM_SPARK_IGNITION_SPARK_MISSED_TOTAL_NAME "SPARK_MISSED_TOTAL"
+#define PLATFORM_SPARK_IGNITION_SPARK_INTERVAL_CV_NAME "SPARK_INTERVAL_CV"
+#define PLATFORM_CHARGING_RIPPLE_RIPPLE_STATE_NAME "RIPPLE_STATE"
+#define PLATFORM_CHARGING_RIPPLE_RIPPLE_PEAK_TO_PEAK_NAME "RIPPLE_PEAK_TO_PEAK"
+#define PLATFORM_CHARGING_RIPPLE_RIPPLE_FREQ_NAME "RIPPLE_FREQ"
+#define PLATFORM_CHARGING_RIPPLE_RIPPLE_MEAN_VOLTAGE_NAME "RIPPLE_MEAN_VOLTAGE"
 
 /**
  * Signals in message EkfLean.
@@ -937,6 +1017,321 @@ struct platform_shutdown_ack_t {
      * Offset: 0
      */
     uint8_t shutdown_ack_id;
+};
+
+/**
+ * Signals in message VibrationEngine.
+ *
+ * Engine-block accelerometer features (D-044, D-156). QM telemetry from rt-core (D-044, D-156 PROVISIONAL): computed on the H743 at a priority below the EKF; never an input of a safety decision and never read by the safety MCU. No E2E (telemetry range 0x400-0x5FF). Raw vibration never goes on this bus; it stays in the rt-core ride log. One frame per 100 ms; each spectrum is a 512-point FFT over the last 0.32 s (ODR and window in D-156, PROVISIONAL). Raw 0 of VIB_ENG_STATE is UNAVAILABLE, so a never-written frame reads as no information.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct platform_vibration_engine_t {
+    /**
+     * UNAVAILABLE = no sensor, sensor not configured or window not yet full (raw 0); VALID = all fields hold the last window; SATURATED = at least one sample hit the +-16 g full scale in the window (values are lower bounds); FAULT = sensor read errors or a stuck output. Only VALID values feed models; any other state means ignore the numeric fields.
+     *
+     * Range: 0..3 (0..3 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t vib_eng_state;
+
+    /**
+     * Root mean square of the X-axis acceleration over the window, gravity and DC removed (mean subtracted). Axes as mounted on the engine hanger; the mounting is documented with the M-sheet. Saturates at 20.47 g.
+     *
+     * Range: 0..2047 (0..20.47 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_eng_rms_x;
+
+    /**
+     * Y-axis RMS, as VIB_ENG_RMS_X.
+     *
+     * Range: 0..2047 (0..20.47 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_eng_rms_y;
+
+    /**
+     * Z-axis RMS, as VIB_ENG_RMS_X.
+     *
+     * Range: 0..2047 (0..20.47 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_eng_rms_z;
+
+    /**
+     * Frequency of the largest bin of the summed three-axis power spectrum, 3.125 Hz bins up to the 800 Hz Nyquist limit, bins below 10 Hz excluded; rounded to 1 Hz.
+     *
+     * Range: 0..1023 (0..1023 Hz)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint16_t vib_eng_peak_freq;
+
+    /**
+     * RMS amplitude of that spectral peak (the peak bin and its two neighbours, all three axes).
+     *
+     * Range: 0..1023 (0..10.23 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_eng_peak_amp;
+
+    /**
+     * Crest factor of the acceleration magnitude (peak / RMS, DC removed) over the window; large values mean knocks or impacts. Saturates at 25.5.
+     *
+     * Range: 0..255 (0..25.5 -)
+     * Scale: 0.1
+     * Offset: 0
+     */
+    uint8_t vib_eng_crest;
+};
+
+/**
+ * Signals in message VibrationSwingarm.
+ *
+ * Swingarm accelerometer features (chain, rear wheel, D-156). Same layout, rate and rules as VibrationEngine 0x400; mounted on the rear swingarm.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct platform_vibration_swingarm_t {
+    /**
+     * As VIB_ENG_STATE.
+     *
+     * Range: 0..3 (0..3 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t vib_arm_state;
+
+    /**
+     * As VIB_ENG_RMS_X for the swingarm sensor.
+     *
+     * Range: 0..2047 (0..20.47 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_arm_rms_x;
+
+    /**
+     * As VIB_ENG_RMS_Y for the swingarm sensor.
+     *
+     * Range: 0..2047 (0..20.47 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_arm_rms_y;
+
+    /**
+     * As VIB_ENG_RMS_Z for the swingarm sensor.
+     *
+     * Range: 0..2047 (0..20.47 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_arm_rms_z;
+
+    /**
+     * As VIB_ENG_PEAK_FREQ for the swingarm sensor.
+     *
+     * Range: 0..1023 (0..1023 Hz)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint16_t vib_arm_peak_freq;
+
+    /**
+     * As VIB_ENG_PEAK_AMP for the swingarm sensor.
+     *
+     * Range: 0..1023 (0..10.23 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_arm_peak_amp;
+
+    /**
+     * As VIB_ENG_CREST for the swingarm sensor.
+     *
+     * Range: 0..255 (0..25.5 -)
+     * Scale: 0.1
+     * Offset: 0
+     */
+    uint8_t vib_arm_crest;
+};
+
+/**
+ * Signals in message VibrationEngineOrders.
+ *
+ * Engine-order and band features of the engine-block accelerometer (D-156): the same window as VibrationEngine 0x400, order frequencies from SPARK_RPM (0x403). QM telemetry from rt-core (D-044, D-156 PROVISIONAL): computed on the H743 at a priority below the EKF; never an input of a safety decision and never read by the safety MCU. No E2E (telemetry range 0x400-0x5FF).
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct platform_vibration_engine_orders_t {
+    /**
+     * UNAVAILABLE = no sensor or window not full (raw 0); VALID = orders and bands valid; NO_RPM = bands valid, orders 0 because SPARK_STATE is not VALID; FAULT = as VIB_ENG_STATE FAULT.
+     *
+     * Range: 0..3 (0..3 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t vib_ord_state;
+
+    /**
+     * RMS amplitude at 0.5 x engine speed (the firing frequency of a single-cylinder four-stroke), summed over three axes, bins within +-1 bin of the order frequency.
+     *
+     * Range: 0..1023 (0..10.23 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_ord_half;
+
+    /**
+     * RMS amplitude at 1 x engine speed (crank imbalance), as VIB_ORD_HALF.
+     *
+     * Range: 0..1023 (0..10.23 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_ord_first;
+
+    /**
+     * RMS amplitude at 2 x engine speed, as VIB_ORD_HALF.
+     *
+     * Range: 0..1023 (0..10.23 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_ord_second;
+
+    /**
+     * RMS in the 10-100 Hz band (frame, mounts, low engine orders), three axes.
+     *
+     * Range: 0..1023 (0..10.23 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_band_low;
+
+    /**
+     * RMS in the 100-300 Hz band, three axes.
+     *
+     * Range: 0..1023 (0..10.23 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_band_mid;
+
+    /**
+     * RMS in the 300-800 Hz band (valve train, bearings), three axes.
+     *
+     * Range: 0..1023 (0..10.23 g)
+     * Scale: 0.01
+     * Offset: 0
+     */
+    uint16_t vib_band_high;
+};
+
+/**
+ * Signals in message SparkIgnition.
+ *
+ * Engine speed and missed ignition pulses measured from the inductive spark-lead clip (TIM4 input capture, D-156). QM telemetry from rt-core (D-044, D-156 PROVISIONAL): computed on the H743 at a priority below the EKF; never an input of a safety decision and never read by the safety MCU. No E2E (telemetry range 0x400-0x5FF). Independent of the ECU: ENGINE_SPEED in 0x110 is the ECU value read over UDS; this one is per-pulse and needs no tester. A missed pulse means no ignition pulse was seen; it says nothing about combustion, which only the vibration features can hint at.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct platform_spark_ignition_t {
+    /**
+     * UNAVAILABLE = input not configured (raw 0); VALID = pulses within the plausible engine-speed range; STOPPED = no pulse for longer than the stop timeout (engine off, SPARK_RPM 0); FAULT = pulse rate implausible (noise or a broken conditioner).
+     *
+     * Range: 0..3 (0..3 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t spark_state;
+
+    /**
+     * Pulses missing in the last second: an interval longer than 1.5 x the median of the last 16 intervals, at a steady engine speed, counts round(interval / median) - 1 missed pulses. Saturates at 255.
+     *
+     * Range: 0..255 (0..255 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t spark_missed_last_second;
+
+    /**
+     * Engine speed from the median pulse interval and the pulses per revolution (D-156: CONFIRM on the CL250 whether it fires once per revolution (wasted spark) or once per cycle).
+     *
+     * Range: 0..65535 (0..16383.75 rpm)
+     * Scale: 0.25
+     * Offset: 0
+     */
+    uint16_t spark_rpm;
+
+    /**
+     * Missed pulses since rt-core boot; saturates at 65535.
+     *
+     * Range: 0..65535 (0..65535 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint16_t spark_missed_total;
+
+    /**
+     * Coefficient of variation of the pulse interval over the last second (standard deviation / mean), a rough-running indicator. Saturates at 25.5 %.
+     *
+     * Range: 0..255 (0..25.5 %)
+     * Scale: 0.1
+     * Offset: 0
+     */
+    uint8_t spark_interval_cv;
+};
+
+/**
+ * Signals in message ChargingRipple.
+ *
+ * Charging-system ripple from a high-rate battery ADC burst (Q-036, D-156). QM telemetry from rt-core (D-044, D-156 PROVISIONAL): computed on the H743 at a priority below the EKF; never an input of a safety decision and never read by the safety MCU. No E2E (telemetry range 0x400-0x5FF). Sent every 1 s with the result of the last burst; the burst rate, length and period stay open in Q-036 until rt-core's ADC/DMA load is measured, so the first images send RIPPLE_STATE = UNAVAILABLE.
+ *
+ * All signal values are as on the CAN bus.
+ */
+struct platform_charging_ripple_t {
+    /**
+     * UNAVAILABLE = burst not implemented or not yet run (raw 0); VALID = the last burst is younger than 10 s; NOT_CHARGING = engine stopped (SPARK_STATE not VALID), values 0; FAULT = ADC or DMA error.
+     *
+     * Range: 0..3 (0..3 -)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint8_t ripple_state;
+
+    /**
+     * Battery voltage peak-to-peak over the burst, after removing the mean. A failing regulator/rectifier diode raises it.
+     *
+     * Range: 0..4095 (0..8.19 V)
+     * Scale: 0.002
+     * Offset: 0
+     */
+    uint16_t ripple_peak_to_peak;
+
+    /**
+     * Dominant ripple frequency of the burst spectrum; proportional to engine speed for a healthy alternator.
+     *
+     * Range: 0..16383 (0..16383 Hz)
+     * Scale: 1
+     * Offset: 0
+     */
+    uint16_t ripple_freq;
+
+    /**
+     * Mean battery voltage over the burst (the same divider as the 1 kHz battery input).
+     *
+     * Range: 0..65535 (0..65.535 V)
+     * Scale: 0.001
+     * Offset: 0
+     */
+    uint16_t ripple_mean_voltage;
 };
 
 /**
@@ -3984,6 +4379,1391 @@ bool platform_shutdown_ack_shutdown_ack_id_is_in_range(uint8_t value);
 bool platform_shutdown_ack_shutdown_ack_id_is_in_phys_range(float value);
 
 /**
+ * Pack message VibrationEngine.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int platform_vibration_engine_pack(
+    uint8_t *dst_p,
+    const struct platform_vibration_engine_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message VibrationEngine.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int platform_vibration_engine_unpack(
+    struct platform_vibration_engine_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from VibrationEngine.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int platform_vibration_engine_init(struct platform_vibration_engine_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t platform_vibration_engine_vib_eng_state_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_vib_eng_state_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_state_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_state_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_engine_vib_eng_rms_x_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_vib_eng_rms_x_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_rms_x_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_rms_x_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_engine_vib_eng_rms_y_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_vib_eng_rms_y_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_rms_y_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_rms_y_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_engine_vib_eng_rms_z_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_vib_eng_rms_z_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_rms_z_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_rms_z_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_engine_vib_eng_peak_freq_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_vib_eng_peak_freq_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_peak_freq_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_peak_freq_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_engine_vib_eng_peak_amp_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_vib_eng_peak_amp_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_peak_amp_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_peak_amp_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t platform_vibration_engine_vib_eng_crest_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_vib_eng_crest_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_crest_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_crest_is_in_phys_range(float value);
+
+/**
+ * Pack message VibrationSwingarm.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int platform_vibration_swingarm_pack(
+    uint8_t *dst_p,
+    const struct platform_vibration_swingarm_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message VibrationSwingarm.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int platform_vibration_swingarm_unpack(
+    struct platform_vibration_swingarm_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from VibrationSwingarm.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int platform_vibration_swingarm_init(struct platform_vibration_swingarm_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t platform_vibration_swingarm_vib_arm_state_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_swingarm_vib_arm_state_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_state_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_state_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_swingarm_vib_arm_rms_x_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_swingarm_vib_arm_rms_x_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_rms_x_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_rms_x_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_swingarm_vib_arm_rms_y_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_swingarm_vib_arm_rms_y_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_rms_y_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_rms_y_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_swingarm_vib_arm_rms_z_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_swingarm_vib_arm_rms_z_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_rms_z_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_rms_z_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_swingarm_vib_arm_peak_freq_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_swingarm_vib_arm_peak_freq_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_peak_freq_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_peak_freq_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_swingarm_vib_arm_peak_amp_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_swingarm_vib_arm_peak_amp_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_peak_amp_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_peak_amp_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t platform_vibration_swingarm_vib_arm_crest_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_swingarm_vib_arm_crest_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_crest_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_crest_is_in_phys_range(float value);
+
+/**
+ * Pack message VibrationEngineOrders.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int platform_vibration_engine_orders_pack(
+    uint8_t *dst_p,
+    const struct platform_vibration_engine_orders_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message VibrationEngineOrders.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int platform_vibration_engine_orders_unpack(
+    struct platform_vibration_engine_orders_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from VibrationEngineOrders.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int platform_vibration_engine_orders_init(struct platform_vibration_engine_orders_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t platform_vibration_engine_orders_vib_ord_state_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_orders_vib_ord_state_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_ord_state_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_ord_state_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_engine_orders_vib_ord_half_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_orders_vib_ord_half_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_ord_half_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_ord_half_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_engine_orders_vib_ord_first_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_orders_vib_ord_first_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_ord_first_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_ord_first_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_engine_orders_vib_ord_second_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_orders_vib_ord_second_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_ord_second_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_ord_second_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_engine_orders_vib_band_low_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_orders_vib_band_low_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_band_low_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_band_low_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_engine_orders_vib_band_mid_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_orders_vib_band_mid_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_band_mid_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_band_mid_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_vibration_engine_orders_vib_band_high_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_vibration_engine_orders_vib_band_high_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_band_high_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_band_high_is_in_phys_range(float value);
+
+/**
+ * Pack message SparkIgnition.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int platform_spark_ignition_pack(
+    uint8_t *dst_p,
+    const struct platform_spark_ignition_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message SparkIgnition.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int platform_spark_ignition_unpack(
+    struct platform_spark_ignition_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from SparkIgnition.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int platform_spark_ignition_init(struct platform_spark_ignition_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t platform_spark_ignition_spark_state_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_spark_ignition_spark_state_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_spark_ignition_spark_state_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_spark_ignition_spark_state_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t platform_spark_ignition_spark_missed_last_second_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_spark_ignition_spark_missed_last_second_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_spark_ignition_spark_missed_last_second_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_spark_ignition_spark_missed_last_second_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_spark_ignition_spark_rpm_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_spark_ignition_spark_rpm_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_spark_ignition_spark_rpm_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_spark_ignition_spark_rpm_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_spark_ignition_spark_missed_total_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_spark_ignition_spark_missed_total_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_spark_ignition_spark_missed_total_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_spark_ignition_spark_missed_total_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t platform_spark_ignition_spark_interval_cv_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_spark_ignition_spark_interval_cv_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_spark_ignition_spark_interval_cv_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_spark_ignition_spark_interval_cv_is_in_phys_range(float value);
+
+/**
+ * Pack message ChargingRipple.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code.
+ */
+int platform_charging_ripple_pack(
+    uint8_t *dst_p,
+    const struct platform_charging_ripple_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message ChargingRipple.
+ *
+ * @param[out] dst_p Object to unpack the message into.
+ * @param[in] src_p Message to unpack.
+ * @param[in] size Size of src_p.
+ *
+ * @return zero(0) or negative error code.
+ */
+int platform_charging_ripple_unpack(
+    struct platform_charging_ripple_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Init message fields to default values from ChargingRipple.
+ *
+ * @param[in] msg_p Message to init.
+ *
+ * @return zero(0) on success or (-1) in case of nullptr argument.
+ */
+int platform_charging_ripple_init(struct platform_charging_ripple_t *msg_p);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint8_t platform_charging_ripple_ripple_state_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_charging_ripple_ripple_state_decode(uint8_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_charging_ripple_ripple_state_is_in_range(uint8_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_charging_ripple_ripple_state_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_charging_ripple_ripple_peak_to_peak_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_charging_ripple_ripple_peak_to_peak_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_charging_ripple_ripple_peak_to_peak_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_charging_ripple_ripple_peak_to_peak_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_charging_ripple_ripple_freq_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_charging_ripple_ripple_freq_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_charging_ripple_ripple_freq_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_charging_ripple_ripple_freq_is_in_phys_range(float value);
+
+/**
+ * Encode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to encode.
+ *
+ * @return Encoded signal.
+ */
+uint16_t platform_charging_ripple_ripple_mean_voltage_encode(float value);
+
+/**
+ * Decode given signal by applying scaling and offset.
+ *
+ * @param[in] value Signal to decode.
+ *
+ * @return Decoded signal.
+ */
+float platform_charging_ripple_ripple_mean_voltage_decode(uint16_t value);
+
+/**
+ * Check that given signal is in allowed range.
+ *
+ * @param[in] value Signal to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_charging_ripple_ripple_mean_voltage_is_in_range(uint16_t value);
+
+/**
+ * Check that given physical value is in allowed range before encoding.
+ *
+ * Use this BEFORE calling _encode() to avoid silent integer overflow:
+ *   encode(-1.0) on a [0,100] signal wraps to 255 and passes is_in_range().
+ *   is_in_phys_range(-1.0) correctly returns false.
+ *
+ * @param[in] value Physical signal value to check.
+ *
+ * @return true if in range, false otherwise.
+ */
+bool platform_charging_ripple_ripple_mean_voltage_is_in_phys_range(float value);
+
+/**
  * Check that given EkfLean.LEAN_ANGLE_STATE raw value is a defined enum value
  * (a value-table name other than RESERVED).
  *
@@ -4545,6 +6325,191 @@ bool platform_shutdown_ack_shutdown_ack_state_is_defined(uint8_t value);
 int platform_shutdown_ack_pack_checked(
     uint8_t *dst_p,
     const struct platform_shutdown_ack_t *src_p,
+    size_t size);
+
+/**
+ * Check that given VibrationEngine.VIB_ENG_STATE raw value is a defined enum value
+ * (a value-table name other than RESERVED).
+ *
+ * @param[in] value Raw signal value to check.
+ *
+ * @return true if defined, false otherwise.
+ */
+bool platform_vibration_engine_vib_eng_state_is_defined(uint8_t value);
+
+/**
+ * Pack message VibrationEngine after checking every signal.
+ *
+ * Like the plain pack, but nothing is written to dst_p unless every signal passes
+ * its is_in_range() check and every enum signal holds a defined value (the plain
+ * pack masks a value into its bit field). E2E CRC and counter are checked for
+ * range only; they are the E2E wrapper's job.
+ *
+ * Every signal is checked on its own. Rules across fields (e.g. 0x023
+ * CORNERING_LEVEL GREEN with CORNERING_SOURCE NONE) are not checked here.
+ *
+ * On a negative return dst_p is unchanged and must not be E2E-protected or
+ * transmitted; send the message's defined fallback (e.g. 0x020 LEAN_ANGLE_STATE =
+ * INVALID, 0x023 all raw 0) or nothing.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code (-EINVAL: bad argument,
+ *         value out of range, undefined enum value or buffer too small).
+ */
+int platform_vibration_engine_pack_checked(
+    uint8_t *dst_p,
+    const struct platform_vibration_engine_t *src_p,
+    size_t size);
+
+/**
+ * Check that given VibrationSwingarm.VIB_ARM_STATE raw value is a defined enum value
+ * (a value-table name other than RESERVED).
+ *
+ * @param[in] value Raw signal value to check.
+ *
+ * @return true if defined, false otherwise.
+ */
+bool platform_vibration_swingarm_vib_arm_state_is_defined(uint8_t value);
+
+/**
+ * Pack message VibrationSwingarm after checking every signal.
+ *
+ * Like the plain pack, but nothing is written to dst_p unless every signal passes
+ * its is_in_range() check and every enum signal holds a defined value (the plain
+ * pack masks a value into its bit field). E2E CRC and counter are checked for
+ * range only; they are the E2E wrapper's job.
+ *
+ * Every signal is checked on its own. Rules across fields (e.g. 0x023
+ * CORNERING_LEVEL GREEN with CORNERING_SOURCE NONE) are not checked here.
+ *
+ * On a negative return dst_p is unchanged and must not be E2E-protected or
+ * transmitted; send the message's defined fallback (e.g. 0x020 LEAN_ANGLE_STATE =
+ * INVALID, 0x023 all raw 0) or nothing.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code (-EINVAL: bad argument,
+ *         value out of range, undefined enum value or buffer too small).
+ */
+int platform_vibration_swingarm_pack_checked(
+    uint8_t *dst_p,
+    const struct platform_vibration_swingarm_t *src_p,
+    size_t size);
+
+/**
+ * Check that given VibrationEngineOrders.VIB_ORD_STATE raw value is a defined enum value
+ * (a value-table name other than RESERVED).
+ *
+ * @param[in] value Raw signal value to check.
+ *
+ * @return true if defined, false otherwise.
+ */
+bool platform_vibration_engine_orders_vib_ord_state_is_defined(uint8_t value);
+
+/**
+ * Pack message VibrationEngineOrders after checking every signal.
+ *
+ * Like the plain pack, but nothing is written to dst_p unless every signal passes
+ * its is_in_range() check and every enum signal holds a defined value (the plain
+ * pack masks a value into its bit field). E2E CRC and counter are checked for
+ * range only; they are the E2E wrapper's job.
+ *
+ * Every signal is checked on its own. Rules across fields (e.g. 0x023
+ * CORNERING_LEVEL GREEN with CORNERING_SOURCE NONE) are not checked here.
+ *
+ * On a negative return dst_p is unchanged and must not be E2E-protected or
+ * transmitted; send the message's defined fallback (e.g. 0x020 LEAN_ANGLE_STATE =
+ * INVALID, 0x023 all raw 0) or nothing.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code (-EINVAL: bad argument,
+ *         value out of range, undefined enum value or buffer too small).
+ */
+int platform_vibration_engine_orders_pack_checked(
+    uint8_t *dst_p,
+    const struct platform_vibration_engine_orders_t *src_p,
+    size_t size);
+
+/**
+ * Check that given SparkIgnition.SPARK_STATE raw value is a defined enum value
+ * (a value-table name other than RESERVED).
+ *
+ * @param[in] value Raw signal value to check.
+ *
+ * @return true if defined, false otherwise.
+ */
+bool platform_spark_ignition_spark_state_is_defined(uint8_t value);
+
+/**
+ * Pack message SparkIgnition after checking every signal.
+ *
+ * Like the plain pack, but nothing is written to dst_p unless every signal passes
+ * its is_in_range() check and every enum signal holds a defined value (the plain
+ * pack masks a value into its bit field). E2E CRC and counter are checked for
+ * range only; they are the E2E wrapper's job.
+ *
+ * Every signal is checked on its own. Rules across fields (e.g. 0x023
+ * CORNERING_LEVEL GREEN with CORNERING_SOURCE NONE) are not checked here.
+ *
+ * On a negative return dst_p is unchanged and must not be E2E-protected or
+ * transmitted; send the message's defined fallback (e.g. 0x020 LEAN_ANGLE_STATE =
+ * INVALID, 0x023 all raw 0) or nothing.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code (-EINVAL: bad argument,
+ *         value out of range, undefined enum value or buffer too small).
+ */
+int platform_spark_ignition_pack_checked(
+    uint8_t *dst_p,
+    const struct platform_spark_ignition_t *src_p,
+    size_t size);
+
+/**
+ * Check that given ChargingRipple.RIPPLE_STATE raw value is a defined enum value
+ * (a value-table name other than RESERVED).
+ *
+ * @param[in] value Raw signal value to check.
+ *
+ * @return true if defined, false otherwise.
+ */
+bool platform_charging_ripple_ripple_state_is_defined(uint8_t value);
+
+/**
+ * Pack message ChargingRipple after checking every signal.
+ *
+ * Like the plain pack, but nothing is written to dst_p unless every signal passes
+ * its is_in_range() check and every enum signal holds a defined value (the plain
+ * pack masks a value into its bit field). E2E CRC and counter are checked for
+ * range only; they are the E2E wrapper's job.
+ *
+ * Every signal is checked on its own. Rules across fields (e.g. 0x023
+ * CORNERING_LEVEL GREEN with CORNERING_SOURCE NONE) are not checked here.
+ *
+ * On a negative return dst_p is unchanged and must not be E2E-protected or
+ * transmitted; send the message's defined fallback (e.g. 0x020 LEAN_ANGLE_STATE =
+ * INVALID, 0x023 all raw 0) or nothing.
+ *
+ * @param[out] dst_p Buffer to pack the message into.
+ * @param[in] src_p Data to pack.
+ * @param[in] size Size of dst_p.
+ *
+ * @return Size of packed data, or negative error code (-EINVAL: bad argument,
+ *         value out of range, undefined enum value or buffer too small).
+ */
+int platform_charging_ripple_pack_checked(
+    uint8_t *dst_p,
+    const struct platform_charging_ripple_t *src_p,
     size_t size);
 /**
  * Encode EkfLean.LEAN_ANGLE_STATE after checking the value.
@@ -5156,6 +7121,396 @@ int platform_shutdown_ack_shutdown_ack_state_encode_checked(float value, uint8_t
  * @return 0 on success, -EINVAL otherwise.
  */
 int platform_shutdown_ack_shutdown_ack_id_encode_checked(float value, uint8_t *raw_p);
+
+/**
+ * Encode VibrationEngine.VIB_ENG_STATE after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_vib_eng_state_encode_checked(float value, uint8_t *raw_p);
+
+/**
+ * Encode VibrationEngine.VIB_ENG_RMS_X after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_vib_eng_rms_x_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationEngine.VIB_ENG_RMS_Y after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_vib_eng_rms_y_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationEngine.VIB_ENG_RMS_Z after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_vib_eng_rms_z_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationEngine.VIB_ENG_PEAK_FREQ after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_vib_eng_peak_freq_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationEngine.VIB_ENG_PEAK_AMP after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_vib_eng_peak_amp_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationEngine.VIB_ENG_CREST after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_vib_eng_crest_encode_checked(float value, uint8_t *raw_p);
+
+/**
+ * Encode VibrationSwingarm.VIB_ARM_STATE after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_swingarm_vib_arm_state_encode_checked(float value, uint8_t *raw_p);
+
+/**
+ * Encode VibrationSwingarm.VIB_ARM_RMS_X after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_swingarm_vib_arm_rms_x_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationSwingarm.VIB_ARM_RMS_Y after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_swingarm_vib_arm_rms_y_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationSwingarm.VIB_ARM_RMS_Z after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_swingarm_vib_arm_rms_z_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationSwingarm.VIB_ARM_PEAK_FREQ after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_swingarm_vib_arm_peak_freq_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationSwingarm.VIB_ARM_PEAK_AMP after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_swingarm_vib_arm_peak_amp_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationSwingarm.VIB_ARM_CREST after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_swingarm_vib_arm_crest_encode_checked(float value, uint8_t *raw_p);
+
+/**
+ * Encode VibrationEngineOrders.VIB_ORD_STATE after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_orders_vib_ord_state_encode_checked(float value, uint8_t *raw_p);
+
+/**
+ * Encode VibrationEngineOrders.VIB_ORD_HALF after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_orders_vib_ord_half_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationEngineOrders.VIB_ORD_FIRST after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_orders_vib_ord_first_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationEngineOrders.VIB_ORD_SECOND after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_orders_vib_ord_second_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationEngineOrders.VIB_BAND_LOW after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_orders_vib_band_low_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationEngineOrders.VIB_BAND_MID after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_orders_vib_band_mid_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode VibrationEngineOrders.VIB_BAND_HIGH after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_vibration_engine_orders_vib_band_high_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode SparkIgnition.SPARK_STATE after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_spark_ignition_spark_state_encode_checked(float value, uint8_t *raw_p);
+
+/**
+ * Encode SparkIgnition.SPARK_MISSED_LAST_SECOND after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_spark_ignition_spark_missed_last_second_encode_checked(float value, uint8_t *raw_p);
+
+/**
+ * Encode SparkIgnition.SPARK_RPM after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_spark_ignition_spark_rpm_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode SparkIgnition.SPARK_MISSED_TOTAL after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_spark_ignition_spark_missed_total_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode SparkIgnition.SPARK_INTERVAL_CV after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_spark_ignition_spark_interval_cv_encode_checked(float value, uint8_t *raw_p);
+
+/**
+ * Encode ChargingRipple.RIPPLE_STATE after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_charging_ripple_ripple_state_encode_checked(float value, uint8_t *raw_p);
+
+/**
+ * Encode ChargingRipple.RIPPLE_PEAK_TO_PEAK after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_charging_ripple_ripple_peak_to_peak_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode ChargingRipple.RIPPLE_FREQ after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_charging_ripple_ripple_freq_encode_checked(float value, uint16_t *raw_p);
+
+/**
+ * Encode ChargingRipple.RIPPLE_MEAN_VOLTAGE after checking the value.
+ *
+ * Rejects NaN, +-Inf and any value outside the DBC physical range; on a
+ * negative return *raw_p is unchanged (the plain encode turns NaN into 0).
+ *
+ * @param[in] value Physical value to encode.
+ * @param[out] raw_p Raw value on success.
+ *
+ * @return 0 on success, -EINVAL otherwise.
+ */
+int platform_charging_ripple_ripple_mean_voltage_encode_checked(float value, uint16_t *raw_p);
 /**
  * Unpack message EkfLean after checking its length and every signal.
  *
@@ -5393,6 +7748,106 @@ int platform_shutdown_request_unpack_checked(
  */
 int platform_shutdown_ack_unpack_checked(
     struct platform_shutdown_ack_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message VibrationEngine after checking its length and every signal.
+ *
+ * size must be exactly PLATFORM_VIBRATION_ENGINE_LENGTH (the DBC DLC) and every signal must
+ * pass its is_in_range() check. dst_p is written only on success. Undefined enum
+ * values are not rejected (the receiver applies the documented fallback). Run the
+ * E2E wrapper check first.
+ *
+ * @param[out] dst_p Object to unpack into.
+ * @param[in] src_p Frame data.
+ * @param[in] size Size of src_p.
+ *
+ * @return 0 on success, -EINVAL on a bad argument, wrong length or a value out of
+ *         range.
+ */
+int platform_vibration_engine_unpack_checked(
+    struct platform_vibration_engine_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message VibrationSwingarm after checking its length and every signal.
+ *
+ * size must be exactly PLATFORM_VIBRATION_SWINGARM_LENGTH (the DBC DLC) and every signal must
+ * pass its is_in_range() check. dst_p is written only on success. Undefined enum
+ * values are not rejected (the receiver applies the documented fallback). Run the
+ * E2E wrapper check first.
+ *
+ * @param[out] dst_p Object to unpack into.
+ * @param[in] src_p Frame data.
+ * @param[in] size Size of src_p.
+ *
+ * @return 0 on success, -EINVAL on a bad argument, wrong length or a value out of
+ *         range.
+ */
+int platform_vibration_swingarm_unpack_checked(
+    struct platform_vibration_swingarm_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message VibrationEngineOrders after checking its length and every signal.
+ *
+ * size must be exactly PLATFORM_VIBRATION_ENGINE_ORDERS_LENGTH (the DBC DLC) and every signal must
+ * pass its is_in_range() check. dst_p is written only on success. Undefined enum
+ * values are not rejected (the receiver applies the documented fallback). Run the
+ * E2E wrapper check first.
+ *
+ * @param[out] dst_p Object to unpack into.
+ * @param[in] src_p Frame data.
+ * @param[in] size Size of src_p.
+ *
+ * @return 0 on success, -EINVAL on a bad argument, wrong length or a value out of
+ *         range.
+ */
+int platform_vibration_engine_orders_unpack_checked(
+    struct platform_vibration_engine_orders_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message SparkIgnition after checking its length and every signal.
+ *
+ * size must be exactly PLATFORM_SPARK_IGNITION_LENGTH (the DBC DLC) and every signal must
+ * pass its is_in_range() check. dst_p is written only on success. Undefined enum
+ * values are not rejected (the receiver applies the documented fallback). Run the
+ * E2E wrapper check first.
+ *
+ * @param[out] dst_p Object to unpack into.
+ * @param[in] src_p Frame data.
+ * @param[in] size Size of src_p.
+ *
+ * @return 0 on success, -EINVAL on a bad argument, wrong length or a value out of
+ *         range.
+ */
+int platform_spark_ignition_unpack_checked(
+    struct platform_spark_ignition_t *dst_p,
+    const uint8_t *src_p,
+    size_t size);
+
+/**
+ * Unpack message ChargingRipple after checking its length and every signal.
+ *
+ * size must be exactly PLATFORM_CHARGING_RIPPLE_LENGTH (the DBC DLC) and every signal must
+ * pass its is_in_range() check. dst_p is written only on success. Undefined enum
+ * values are not rejected (the receiver applies the documented fallback). Run the
+ * E2E wrapper check first.
+ *
+ * @param[out] dst_p Object to unpack into.
+ * @param[in] src_p Frame data.
+ * @param[in] size Size of src_p.
+ *
+ * @return 0 on success, -EINVAL on a bad argument, wrong length or a value out of
+ *         range.
+ */
+int platform_charging_ripple_unpack_checked(
+    struct platform_charging_ripple_t *dst_p,
     const uint8_t *src_p,
     size_t size);
 

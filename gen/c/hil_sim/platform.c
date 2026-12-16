@@ -2509,6 +2509,1127 @@ bool platform_shutdown_ack_shutdown_ack_id_is_in_phys_range(float value)
     return ((value >= 0.0f) && (value <= 15.0f));
 }
 
+int platform_vibration_engine_pack(
+    uint8_t *dst_p,
+    const struct platform_vibration_engine_t *src_p,
+    size_t size)
+{
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    (void)memset(&dst_p[0], 0, 8);
+
+    dst_p[0] |= pack_left_shift_u8(src_p->vib_eng_state, 0u, 0x03u);
+    dst_p[0] |= pack_left_shift_u16(src_p->vib_eng_rms_x, 2u, 0xfcu);
+    dst_p[1] |= pack_right_shift_u16(src_p->vib_eng_rms_x, 6u, 0x1fu);
+    dst_p[1] |= pack_left_shift_u16(src_p->vib_eng_rms_y, 5u, 0xe0u);
+    dst_p[2] |= pack_right_shift_u16(src_p->vib_eng_rms_y, 3u, 0xffu);
+    dst_p[3] |= pack_left_shift_u16(src_p->vib_eng_rms_z, 0u, 0xffu);
+    dst_p[4] |= pack_right_shift_u16(src_p->vib_eng_rms_z, 8u, 0x07u);
+    dst_p[4] |= pack_left_shift_u16(src_p->vib_eng_peak_freq, 3u, 0xf8u);
+    dst_p[5] |= pack_right_shift_u16(src_p->vib_eng_peak_freq, 5u, 0x1fu);
+    dst_p[5] |= pack_left_shift_u16(src_p->vib_eng_peak_amp, 5u, 0xe0u);
+    dst_p[6] |= pack_right_shift_u16(src_p->vib_eng_peak_amp, 3u, 0x7fu);
+    dst_p[7] |= pack_left_shift_u8(src_p->vib_eng_crest, 0u, 0xffu);
+
+    return (8);
+}
+
+int platform_vibration_engine_unpack(
+    struct platform_vibration_engine_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    dst_p->vib_eng_state = unpack_right_shift_u8(src_p[0], 0u, 0x03u);
+    dst_p->vib_eng_rms_x = unpack_right_shift_u16(src_p[0], 2u, 0xfcu);
+    dst_p->vib_eng_rms_x |= unpack_left_shift_u16(src_p[1], 6u, 0x1fu);
+    dst_p->vib_eng_rms_y = unpack_right_shift_u16(src_p[1], 5u, 0xe0u);
+    dst_p->vib_eng_rms_y |= unpack_left_shift_u16(src_p[2], 3u, 0xffu);
+    dst_p->vib_eng_rms_z = unpack_right_shift_u16(src_p[3], 0u, 0xffu);
+    dst_p->vib_eng_rms_z |= unpack_left_shift_u16(src_p[4], 8u, 0x07u);
+    dst_p->vib_eng_peak_freq = unpack_right_shift_u16(src_p[4], 3u, 0xf8u);
+    dst_p->vib_eng_peak_freq |= unpack_left_shift_u16(src_p[5], 5u, 0x1fu);
+    dst_p->vib_eng_peak_amp = unpack_right_shift_u16(src_p[5], 5u, 0xe0u);
+    dst_p->vib_eng_peak_amp |= unpack_left_shift_u16(src_p[6], 3u, 0x7fu);
+    dst_p->vib_eng_crest = unpack_right_shift_u8(src_p[7], 0u, 0xffu);
+
+    return (0);
+}
+
+int platform_vibration_engine_init(struct platform_vibration_engine_t *msg_p)
+{
+    if (msg_p == NULL) {
+        return -1;
+    }
+
+    (void)memset(msg_p, 0, sizeof(struct platform_vibration_engine_t));
+
+    return 0;
+}
+
+uint8_t platform_vibration_engine_vib_eng_state_encode(float value)
+{
+    const float raw = value;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 255.0f) ? 255.0f : (raw + 0.5f);
+    }
+
+    return (uint8_t)rounded;
+}
+
+float platform_vibration_engine_vib_eng_state_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool platform_vibration_engine_vib_eng_state_is_in_range(uint8_t value)
+{
+    return (value <= 3u);
+}
+
+bool platform_vibration_engine_vib_eng_state_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 3.0f));
+}
+
+uint16_t platform_vibration_engine_vib_eng_rms_x_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_engine_vib_eng_rms_x_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_engine_vib_eng_rms_x_is_in_range(uint16_t value)
+{
+    return (value <= 2047u);
+}
+
+bool platform_vibration_engine_vib_eng_rms_x_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 20.47f));
+}
+
+uint16_t platform_vibration_engine_vib_eng_rms_y_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_engine_vib_eng_rms_y_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_engine_vib_eng_rms_y_is_in_range(uint16_t value)
+{
+    return (value <= 2047u);
+}
+
+bool platform_vibration_engine_vib_eng_rms_y_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 20.47f));
+}
+
+uint16_t platform_vibration_engine_vib_eng_rms_z_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_engine_vib_eng_rms_z_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_engine_vib_eng_rms_z_is_in_range(uint16_t value)
+{
+    return (value <= 2047u);
+}
+
+bool platform_vibration_engine_vib_eng_rms_z_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 20.47f));
+}
+
+uint16_t platform_vibration_engine_vib_eng_peak_freq_encode(float value)
+{
+    const float raw = value;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_engine_vib_eng_peak_freq_decode(uint16_t value)
+{
+    return ((float)value);
+}
+
+bool platform_vibration_engine_vib_eng_peak_freq_is_in_range(uint16_t value)
+{
+    return (value <= 1023u);
+}
+
+bool platform_vibration_engine_vib_eng_peak_freq_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 1023.0f));
+}
+
+uint16_t platform_vibration_engine_vib_eng_peak_amp_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_engine_vib_eng_peak_amp_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_engine_vib_eng_peak_amp_is_in_range(uint16_t value)
+{
+    return (value <= 1023u);
+}
+
+bool platform_vibration_engine_vib_eng_peak_amp_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 10.23f));
+}
+
+uint8_t platform_vibration_engine_vib_eng_crest_encode(float value)
+{
+    const float raw = value / 0.1f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 255.0f) ? 255.0f : (raw + 0.5f);
+    }
+
+    return (uint8_t)rounded;
+}
+
+float platform_vibration_engine_vib_eng_crest_decode(uint8_t value)
+{
+    return ((float)value * 0.1f);
+}
+
+bool platform_vibration_engine_vib_eng_crest_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool platform_vibration_engine_vib_eng_crest_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 25.5f));
+}
+
+int platform_vibration_swingarm_pack(
+    uint8_t *dst_p,
+    const struct platform_vibration_swingarm_t *src_p,
+    size_t size)
+{
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    (void)memset(&dst_p[0], 0, 8);
+
+    dst_p[0] |= pack_left_shift_u8(src_p->vib_arm_state, 0u, 0x03u);
+    dst_p[0] |= pack_left_shift_u16(src_p->vib_arm_rms_x, 2u, 0xfcu);
+    dst_p[1] |= pack_right_shift_u16(src_p->vib_arm_rms_x, 6u, 0x1fu);
+    dst_p[1] |= pack_left_shift_u16(src_p->vib_arm_rms_y, 5u, 0xe0u);
+    dst_p[2] |= pack_right_shift_u16(src_p->vib_arm_rms_y, 3u, 0xffu);
+    dst_p[3] |= pack_left_shift_u16(src_p->vib_arm_rms_z, 0u, 0xffu);
+    dst_p[4] |= pack_right_shift_u16(src_p->vib_arm_rms_z, 8u, 0x07u);
+    dst_p[4] |= pack_left_shift_u16(src_p->vib_arm_peak_freq, 3u, 0xf8u);
+    dst_p[5] |= pack_right_shift_u16(src_p->vib_arm_peak_freq, 5u, 0x1fu);
+    dst_p[5] |= pack_left_shift_u16(src_p->vib_arm_peak_amp, 5u, 0xe0u);
+    dst_p[6] |= pack_right_shift_u16(src_p->vib_arm_peak_amp, 3u, 0x7fu);
+    dst_p[7] |= pack_left_shift_u8(src_p->vib_arm_crest, 0u, 0xffu);
+
+    return (8);
+}
+
+int platform_vibration_swingarm_unpack(
+    struct platform_vibration_swingarm_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    dst_p->vib_arm_state = unpack_right_shift_u8(src_p[0], 0u, 0x03u);
+    dst_p->vib_arm_rms_x = unpack_right_shift_u16(src_p[0], 2u, 0xfcu);
+    dst_p->vib_arm_rms_x |= unpack_left_shift_u16(src_p[1], 6u, 0x1fu);
+    dst_p->vib_arm_rms_y = unpack_right_shift_u16(src_p[1], 5u, 0xe0u);
+    dst_p->vib_arm_rms_y |= unpack_left_shift_u16(src_p[2], 3u, 0xffu);
+    dst_p->vib_arm_rms_z = unpack_right_shift_u16(src_p[3], 0u, 0xffu);
+    dst_p->vib_arm_rms_z |= unpack_left_shift_u16(src_p[4], 8u, 0x07u);
+    dst_p->vib_arm_peak_freq = unpack_right_shift_u16(src_p[4], 3u, 0xf8u);
+    dst_p->vib_arm_peak_freq |= unpack_left_shift_u16(src_p[5], 5u, 0x1fu);
+    dst_p->vib_arm_peak_amp = unpack_right_shift_u16(src_p[5], 5u, 0xe0u);
+    dst_p->vib_arm_peak_amp |= unpack_left_shift_u16(src_p[6], 3u, 0x7fu);
+    dst_p->vib_arm_crest = unpack_right_shift_u8(src_p[7], 0u, 0xffu);
+
+    return (0);
+}
+
+int platform_vibration_swingarm_init(struct platform_vibration_swingarm_t *msg_p)
+{
+    if (msg_p == NULL) {
+        return -1;
+    }
+
+    (void)memset(msg_p, 0, sizeof(struct platform_vibration_swingarm_t));
+
+    return 0;
+}
+
+uint8_t platform_vibration_swingarm_vib_arm_state_encode(float value)
+{
+    const float raw = value;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 255.0f) ? 255.0f : (raw + 0.5f);
+    }
+
+    return (uint8_t)rounded;
+}
+
+float platform_vibration_swingarm_vib_arm_state_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool platform_vibration_swingarm_vib_arm_state_is_in_range(uint8_t value)
+{
+    return (value <= 3u);
+}
+
+bool platform_vibration_swingarm_vib_arm_state_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 3.0f));
+}
+
+uint16_t platform_vibration_swingarm_vib_arm_rms_x_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_swingarm_vib_arm_rms_x_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_swingarm_vib_arm_rms_x_is_in_range(uint16_t value)
+{
+    return (value <= 2047u);
+}
+
+bool platform_vibration_swingarm_vib_arm_rms_x_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 20.47f));
+}
+
+uint16_t platform_vibration_swingarm_vib_arm_rms_y_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_swingarm_vib_arm_rms_y_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_swingarm_vib_arm_rms_y_is_in_range(uint16_t value)
+{
+    return (value <= 2047u);
+}
+
+bool platform_vibration_swingarm_vib_arm_rms_y_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 20.47f));
+}
+
+uint16_t platform_vibration_swingarm_vib_arm_rms_z_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_swingarm_vib_arm_rms_z_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_swingarm_vib_arm_rms_z_is_in_range(uint16_t value)
+{
+    return (value <= 2047u);
+}
+
+bool platform_vibration_swingarm_vib_arm_rms_z_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 20.47f));
+}
+
+uint16_t platform_vibration_swingarm_vib_arm_peak_freq_encode(float value)
+{
+    const float raw = value;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_swingarm_vib_arm_peak_freq_decode(uint16_t value)
+{
+    return ((float)value);
+}
+
+bool platform_vibration_swingarm_vib_arm_peak_freq_is_in_range(uint16_t value)
+{
+    return (value <= 1023u);
+}
+
+bool platform_vibration_swingarm_vib_arm_peak_freq_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 1023.0f));
+}
+
+uint16_t platform_vibration_swingarm_vib_arm_peak_amp_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_swingarm_vib_arm_peak_amp_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_swingarm_vib_arm_peak_amp_is_in_range(uint16_t value)
+{
+    return (value <= 1023u);
+}
+
+bool platform_vibration_swingarm_vib_arm_peak_amp_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 10.23f));
+}
+
+uint8_t platform_vibration_swingarm_vib_arm_crest_encode(float value)
+{
+    const float raw = value / 0.1f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 255.0f) ? 255.0f : (raw + 0.5f);
+    }
+
+    return (uint8_t)rounded;
+}
+
+float platform_vibration_swingarm_vib_arm_crest_decode(uint8_t value)
+{
+    return ((float)value * 0.1f);
+}
+
+bool platform_vibration_swingarm_vib_arm_crest_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool platform_vibration_swingarm_vib_arm_crest_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 25.5f));
+}
+
+int platform_vibration_engine_orders_pack(
+    uint8_t *dst_p,
+    const struct platform_vibration_engine_orders_t *src_p,
+    size_t size)
+{
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    (void)memset(&dst_p[0], 0, 8);
+
+    dst_p[0] |= pack_left_shift_u8(src_p->vib_ord_state, 0u, 0x03u);
+    dst_p[0] |= pack_left_shift_u16(src_p->vib_ord_half, 2u, 0xfcu);
+    dst_p[1] |= pack_right_shift_u16(src_p->vib_ord_half, 6u, 0x0fu);
+    dst_p[1] |= pack_left_shift_u16(src_p->vib_ord_first, 4u, 0xf0u);
+    dst_p[2] |= pack_right_shift_u16(src_p->vib_ord_first, 4u, 0x3fu);
+    dst_p[2] |= pack_left_shift_u16(src_p->vib_ord_second, 6u, 0xc0u);
+    dst_p[3] |= pack_right_shift_u16(src_p->vib_ord_second, 2u, 0xffu);
+    dst_p[4] |= pack_left_shift_u16(src_p->vib_band_low, 0u, 0xffu);
+    dst_p[5] |= pack_right_shift_u16(src_p->vib_band_low, 8u, 0x03u);
+    dst_p[5] |= pack_left_shift_u16(src_p->vib_band_mid, 2u, 0xfcu);
+    dst_p[6] |= pack_right_shift_u16(src_p->vib_band_mid, 6u, 0x0fu);
+    dst_p[6] |= pack_left_shift_u16(src_p->vib_band_high, 4u, 0xf0u);
+    dst_p[7] |= pack_right_shift_u16(src_p->vib_band_high, 4u, 0x3fu);
+
+    return (8);
+}
+
+int platform_vibration_engine_orders_unpack(
+    struct platform_vibration_engine_orders_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    dst_p->vib_ord_state = unpack_right_shift_u8(src_p[0], 0u, 0x03u);
+    dst_p->vib_ord_half = unpack_right_shift_u16(src_p[0], 2u, 0xfcu);
+    dst_p->vib_ord_half |= unpack_left_shift_u16(src_p[1], 6u, 0x0fu);
+    dst_p->vib_ord_first = unpack_right_shift_u16(src_p[1], 4u, 0xf0u);
+    dst_p->vib_ord_first |= unpack_left_shift_u16(src_p[2], 4u, 0x3fu);
+    dst_p->vib_ord_second = unpack_right_shift_u16(src_p[2], 6u, 0xc0u);
+    dst_p->vib_ord_second |= unpack_left_shift_u16(src_p[3], 2u, 0xffu);
+    dst_p->vib_band_low = unpack_right_shift_u16(src_p[4], 0u, 0xffu);
+    dst_p->vib_band_low |= unpack_left_shift_u16(src_p[5], 8u, 0x03u);
+    dst_p->vib_band_mid = unpack_right_shift_u16(src_p[5], 2u, 0xfcu);
+    dst_p->vib_band_mid |= unpack_left_shift_u16(src_p[6], 6u, 0x0fu);
+    dst_p->vib_band_high = unpack_right_shift_u16(src_p[6], 4u, 0xf0u);
+    dst_p->vib_band_high |= unpack_left_shift_u16(src_p[7], 4u, 0x3fu);
+
+    return (0);
+}
+
+int platform_vibration_engine_orders_init(struct platform_vibration_engine_orders_t *msg_p)
+{
+    if (msg_p == NULL) {
+        return -1;
+    }
+
+    (void)memset(msg_p, 0, sizeof(struct platform_vibration_engine_orders_t));
+
+    return 0;
+}
+
+uint8_t platform_vibration_engine_orders_vib_ord_state_encode(float value)
+{
+    const float raw = value;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 255.0f) ? 255.0f : (raw + 0.5f);
+    }
+
+    return (uint8_t)rounded;
+}
+
+float platform_vibration_engine_orders_vib_ord_state_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool platform_vibration_engine_orders_vib_ord_state_is_in_range(uint8_t value)
+{
+    return (value <= 3u);
+}
+
+bool platform_vibration_engine_orders_vib_ord_state_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 3.0f));
+}
+
+uint16_t platform_vibration_engine_orders_vib_ord_half_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_engine_orders_vib_ord_half_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_engine_orders_vib_ord_half_is_in_range(uint16_t value)
+{
+    return (value <= 1023u);
+}
+
+bool platform_vibration_engine_orders_vib_ord_half_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 10.23f));
+}
+
+uint16_t platform_vibration_engine_orders_vib_ord_first_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_engine_orders_vib_ord_first_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_engine_orders_vib_ord_first_is_in_range(uint16_t value)
+{
+    return (value <= 1023u);
+}
+
+bool platform_vibration_engine_orders_vib_ord_first_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 10.23f));
+}
+
+uint16_t platform_vibration_engine_orders_vib_ord_second_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_engine_orders_vib_ord_second_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_engine_orders_vib_ord_second_is_in_range(uint16_t value)
+{
+    return (value <= 1023u);
+}
+
+bool platform_vibration_engine_orders_vib_ord_second_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 10.23f));
+}
+
+uint16_t platform_vibration_engine_orders_vib_band_low_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_engine_orders_vib_band_low_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_engine_orders_vib_band_low_is_in_range(uint16_t value)
+{
+    return (value <= 1023u);
+}
+
+bool platform_vibration_engine_orders_vib_band_low_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 10.23f));
+}
+
+uint16_t platform_vibration_engine_orders_vib_band_mid_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_engine_orders_vib_band_mid_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_engine_orders_vib_band_mid_is_in_range(uint16_t value)
+{
+    return (value <= 1023u);
+}
+
+bool platform_vibration_engine_orders_vib_band_mid_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 10.23f));
+}
+
+uint16_t platform_vibration_engine_orders_vib_band_high_encode(float value)
+{
+    const float raw = value / 0.01f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_vibration_engine_orders_vib_band_high_decode(uint16_t value)
+{
+    return ((float)value * 0.01f);
+}
+
+bool platform_vibration_engine_orders_vib_band_high_is_in_range(uint16_t value)
+{
+    return (value <= 1023u);
+}
+
+bool platform_vibration_engine_orders_vib_band_high_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 10.23f));
+}
+
+int platform_spark_ignition_pack(
+    uint8_t *dst_p,
+    const struct platform_spark_ignition_t *src_p,
+    size_t size)
+{
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    (void)memset(&dst_p[0], 0, 8);
+
+    dst_p[0] |= pack_left_shift_u8(src_p->spark_state, 0u, 0x03u);
+    dst_p[1] |= pack_left_shift_u8(src_p->spark_missed_last_second, 0u, 0xffu);
+    dst_p[2] |= pack_left_shift_u16(src_p->spark_rpm, 0u, 0xffu);
+    dst_p[3] |= pack_right_shift_u16(src_p->spark_rpm, 8u, 0xffu);
+    dst_p[4] |= pack_left_shift_u16(src_p->spark_missed_total, 0u, 0xffu);
+    dst_p[5] |= pack_right_shift_u16(src_p->spark_missed_total, 8u, 0xffu);
+    dst_p[6] |= pack_left_shift_u8(src_p->spark_interval_cv, 0u, 0xffu);
+
+    return (8);
+}
+
+int platform_spark_ignition_unpack(
+    struct platform_spark_ignition_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    dst_p->spark_state = unpack_right_shift_u8(src_p[0], 0u, 0x03u);
+    dst_p->spark_missed_last_second = unpack_right_shift_u8(src_p[1], 0u, 0xffu);
+    dst_p->spark_rpm = unpack_right_shift_u16(src_p[2], 0u, 0xffu);
+    dst_p->spark_rpm |= unpack_left_shift_u16(src_p[3], 8u, 0xffu);
+    dst_p->spark_missed_total = unpack_right_shift_u16(src_p[4], 0u, 0xffu);
+    dst_p->spark_missed_total |= unpack_left_shift_u16(src_p[5], 8u, 0xffu);
+    dst_p->spark_interval_cv = unpack_right_shift_u8(src_p[6], 0u, 0xffu);
+
+    return (0);
+}
+
+int platform_spark_ignition_init(struct platform_spark_ignition_t *msg_p)
+{
+    if (msg_p == NULL) {
+        return -1;
+    }
+
+    (void)memset(msg_p, 0, sizeof(struct platform_spark_ignition_t));
+
+    return 0;
+}
+
+uint8_t platform_spark_ignition_spark_state_encode(float value)
+{
+    const float raw = value;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 255.0f) ? 255.0f : (raw + 0.5f);
+    }
+
+    return (uint8_t)rounded;
+}
+
+float platform_spark_ignition_spark_state_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool platform_spark_ignition_spark_state_is_in_range(uint8_t value)
+{
+    return (value <= 3u);
+}
+
+bool platform_spark_ignition_spark_state_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 3.0f));
+}
+
+uint8_t platform_spark_ignition_spark_missed_last_second_encode(float value)
+{
+    const float raw = value;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 255.0f) ? 255.0f : (raw + 0.5f);
+    }
+
+    return (uint8_t)rounded;
+}
+
+float platform_spark_ignition_spark_missed_last_second_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool platform_spark_ignition_spark_missed_last_second_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool platform_spark_ignition_spark_missed_last_second_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 255.0f));
+}
+
+uint16_t platform_spark_ignition_spark_rpm_encode(float value)
+{
+    const float raw = value / 0.25f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_spark_ignition_spark_rpm_decode(uint16_t value)
+{
+    return ((float)value * 0.25f);
+}
+
+bool platform_spark_ignition_spark_rpm_is_in_range(uint16_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool platform_spark_ignition_spark_rpm_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 16383.75f));
+}
+
+uint16_t platform_spark_ignition_spark_missed_total_encode(float value)
+{
+    const float raw = value;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_spark_ignition_spark_missed_total_decode(uint16_t value)
+{
+    return ((float)value);
+}
+
+bool platform_spark_ignition_spark_missed_total_is_in_range(uint16_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool platform_spark_ignition_spark_missed_total_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 65535.0f));
+}
+
+uint8_t platform_spark_ignition_spark_interval_cv_encode(float value)
+{
+    const float raw = value / 0.1f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 255.0f) ? 255.0f : (raw + 0.5f);
+    }
+
+    return (uint8_t)rounded;
+}
+
+float platform_spark_ignition_spark_interval_cv_decode(uint8_t value)
+{
+    return ((float)value * 0.1f);
+}
+
+bool platform_spark_ignition_spark_interval_cv_is_in_range(uint8_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool platform_spark_ignition_spark_interval_cv_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 25.5f));
+}
+
+int platform_charging_ripple_pack(
+    uint8_t *dst_p,
+    const struct platform_charging_ripple_t *src_p,
+    size_t size)
+{
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    (void)memset(&dst_p[0], 0, 8);
+
+    dst_p[0] |= pack_left_shift_u8(src_p->ripple_state, 0u, 0x03u);
+    dst_p[0] |= pack_left_shift_u16(src_p->ripple_peak_to_peak, 2u, 0xfcu);
+    dst_p[1] |= pack_right_shift_u16(src_p->ripple_peak_to_peak, 6u, 0x3fu);
+    dst_p[2] |= pack_left_shift_u16(src_p->ripple_freq, 0u, 0xffu);
+    dst_p[3] |= pack_right_shift_u16(src_p->ripple_freq, 8u, 0x3fu);
+    dst_p[4] |= pack_left_shift_u16(src_p->ripple_mean_voltage, 0u, 0xffu);
+    dst_p[5] |= pack_right_shift_u16(src_p->ripple_mean_voltage, 8u, 0xffu);
+
+    return (8);
+}
+
+int platform_charging_ripple_unpack(
+    struct platform_charging_ripple_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    if (size < 8u) {
+        return (-EINVAL);
+    }
+
+    dst_p->ripple_state = unpack_right_shift_u8(src_p[0], 0u, 0x03u);
+    dst_p->ripple_peak_to_peak = unpack_right_shift_u16(src_p[0], 2u, 0xfcu);
+    dst_p->ripple_peak_to_peak |= unpack_left_shift_u16(src_p[1], 6u, 0x3fu);
+    dst_p->ripple_freq = unpack_right_shift_u16(src_p[2], 0u, 0xffu);
+    dst_p->ripple_freq |= unpack_left_shift_u16(src_p[3], 8u, 0x3fu);
+    dst_p->ripple_mean_voltage = unpack_right_shift_u16(src_p[4], 0u, 0xffu);
+    dst_p->ripple_mean_voltage |= unpack_left_shift_u16(src_p[5], 8u, 0xffu);
+
+    return (0);
+}
+
+int platform_charging_ripple_init(struct platform_charging_ripple_t *msg_p)
+{
+    if (msg_p == NULL) {
+        return -1;
+    }
+
+    (void)memset(msg_p, 0, sizeof(struct platform_charging_ripple_t));
+
+    return 0;
+}
+
+uint8_t platform_charging_ripple_ripple_state_encode(float value)
+{
+    const float raw = value;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 255.0f) ? 255.0f : (raw + 0.5f);
+    }
+
+    return (uint8_t)rounded;
+}
+
+float platform_charging_ripple_ripple_state_decode(uint8_t value)
+{
+    return ((float)value);
+}
+
+bool platform_charging_ripple_ripple_state_is_in_range(uint8_t value)
+{
+    return (value <= 3u);
+}
+
+bool platform_charging_ripple_ripple_state_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 3.0f));
+}
+
+uint16_t platform_charging_ripple_ripple_peak_to_peak_encode(float value)
+{
+    const float raw = value / 0.002f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_charging_ripple_ripple_peak_to_peak_decode(uint16_t value)
+{
+    return ((float)value * 0.002f);
+}
+
+bool platform_charging_ripple_ripple_peak_to_peak_is_in_range(uint16_t value)
+{
+    return (value <= 4095u);
+}
+
+bool platform_charging_ripple_ripple_peak_to_peak_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 8.19f));
+}
+
+uint16_t platform_charging_ripple_ripple_freq_encode(float value)
+{
+    const float raw = value;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_charging_ripple_ripple_freq_decode(uint16_t value)
+{
+    return ((float)value);
+}
+
+bool platform_charging_ripple_ripple_freq_is_in_range(uint16_t value)
+{
+    return (value <= 16383u);
+}
+
+bool platform_charging_ripple_ripple_freq_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 16383.0f));
+}
+
+uint16_t platform_charging_ripple_ripple_mean_voltage_encode(float value)
+{
+    const float raw = value / 0.001f;
+    float rounded = 0.0f;
+
+    if (raw > 0.0f) { /* raw <= 0 or NaN: 0 */
+        rounded = (raw >= 65535.0f) ? 65535.0f : (raw + 0.5f);
+    }
+
+    return (uint16_t)rounded;
+}
+
+float platform_charging_ripple_ripple_mean_voltage_decode(uint16_t value)
+{
+    return ((float)value * 0.001f);
+}
+
+bool platform_charging_ripple_ripple_mean_voltage_is_in_range(uint16_t value)
+{
+    (void)value;
+
+    return (true);
+}
+
+bool platform_charging_ripple_ripple_mean_voltage_is_in_phys_range(float value)
+{
+    return ((value >= 0.0f) && (value <= 65.535f));
+}
+
 bool platform_ekf_lean_lean_angle_state_is_defined(uint8_t value)
 {
     return ((value == 0u) || (value == 1u) || (value == 3u));
@@ -2893,6 +4014,141 @@ int platform_shutdown_ack_pack_checked(
         platform_shutdown_ack_shutdown_ack_state_is_defined(src_p->shutdown_ack_state) &&
         platform_shutdown_ack_shutdown_ack_id_is_in_range(src_p->shutdown_ack_id)) {
         result = platform_shutdown_ack_pack(dst_p, src_p, size);
+    }
+
+    return (result);
+}
+
+bool platform_vibration_engine_vib_eng_state_is_defined(uint8_t value)
+{
+    return ((value == 0u) || (value == 1u) || (value == 2u) || (value == 3u));
+}
+
+int platform_vibration_engine_pack_checked(
+    uint8_t *dst_p,
+    const struct platform_vibration_engine_t *src_p,
+    size_t size)
+{
+    int result = (-EINVAL);
+
+    if ((dst_p != NULL) &&
+        (src_p != NULL) &&
+        platform_vibration_engine_vib_eng_state_is_in_range(src_p->vib_eng_state) &&
+        platform_vibration_engine_vib_eng_state_is_defined(src_p->vib_eng_state) &&
+        platform_vibration_engine_vib_eng_rms_x_is_in_range(src_p->vib_eng_rms_x) &&
+        platform_vibration_engine_vib_eng_rms_y_is_in_range(src_p->vib_eng_rms_y) &&
+        platform_vibration_engine_vib_eng_rms_z_is_in_range(src_p->vib_eng_rms_z) &&
+        platform_vibration_engine_vib_eng_peak_freq_is_in_range(src_p->vib_eng_peak_freq) &&
+        platform_vibration_engine_vib_eng_peak_amp_is_in_range(src_p->vib_eng_peak_amp) &&
+        platform_vibration_engine_vib_eng_crest_is_in_range(src_p->vib_eng_crest)) {
+        result = platform_vibration_engine_pack(dst_p, src_p, size);
+    }
+
+    return (result);
+}
+
+bool platform_vibration_swingarm_vib_arm_state_is_defined(uint8_t value)
+{
+    return ((value == 0u) || (value == 1u) || (value == 2u) || (value == 3u));
+}
+
+int platform_vibration_swingarm_pack_checked(
+    uint8_t *dst_p,
+    const struct platform_vibration_swingarm_t *src_p,
+    size_t size)
+{
+    int result = (-EINVAL);
+
+    if ((dst_p != NULL) &&
+        (src_p != NULL) &&
+        platform_vibration_swingarm_vib_arm_state_is_in_range(src_p->vib_arm_state) &&
+        platform_vibration_swingarm_vib_arm_state_is_defined(src_p->vib_arm_state) &&
+        platform_vibration_swingarm_vib_arm_rms_x_is_in_range(src_p->vib_arm_rms_x) &&
+        platform_vibration_swingarm_vib_arm_rms_y_is_in_range(src_p->vib_arm_rms_y) &&
+        platform_vibration_swingarm_vib_arm_rms_z_is_in_range(src_p->vib_arm_rms_z) &&
+        platform_vibration_swingarm_vib_arm_peak_freq_is_in_range(src_p->vib_arm_peak_freq) &&
+        platform_vibration_swingarm_vib_arm_peak_amp_is_in_range(src_p->vib_arm_peak_amp) &&
+        platform_vibration_swingarm_vib_arm_crest_is_in_range(src_p->vib_arm_crest)) {
+        result = platform_vibration_swingarm_pack(dst_p, src_p, size);
+    }
+
+    return (result);
+}
+
+bool platform_vibration_engine_orders_vib_ord_state_is_defined(uint8_t value)
+{
+    return ((value == 0u) || (value == 1u) || (value == 2u) || (value == 3u));
+}
+
+int platform_vibration_engine_orders_pack_checked(
+    uint8_t *dst_p,
+    const struct platform_vibration_engine_orders_t *src_p,
+    size_t size)
+{
+    int result = (-EINVAL);
+
+    if ((dst_p != NULL) &&
+        (src_p != NULL) &&
+        platform_vibration_engine_orders_vib_ord_state_is_in_range(src_p->vib_ord_state) &&
+        platform_vibration_engine_orders_vib_ord_state_is_defined(src_p->vib_ord_state) &&
+        platform_vibration_engine_orders_vib_ord_half_is_in_range(src_p->vib_ord_half) &&
+        platform_vibration_engine_orders_vib_ord_first_is_in_range(src_p->vib_ord_first) &&
+        platform_vibration_engine_orders_vib_ord_second_is_in_range(src_p->vib_ord_second) &&
+        platform_vibration_engine_orders_vib_band_low_is_in_range(src_p->vib_band_low) &&
+        platform_vibration_engine_orders_vib_band_mid_is_in_range(src_p->vib_band_mid) &&
+        platform_vibration_engine_orders_vib_band_high_is_in_range(src_p->vib_band_high)) {
+        result = platform_vibration_engine_orders_pack(dst_p, src_p, size);
+    }
+
+    return (result);
+}
+
+bool platform_spark_ignition_spark_state_is_defined(uint8_t value)
+{
+    return ((value == 0u) || (value == 1u) || (value == 2u) || (value == 3u));
+}
+
+int platform_spark_ignition_pack_checked(
+    uint8_t *dst_p,
+    const struct platform_spark_ignition_t *src_p,
+    size_t size)
+{
+    int result = (-EINVAL);
+
+    if ((dst_p != NULL) &&
+        (src_p != NULL) &&
+        platform_spark_ignition_spark_state_is_in_range(src_p->spark_state) &&
+        platform_spark_ignition_spark_state_is_defined(src_p->spark_state) &&
+        platform_spark_ignition_spark_missed_last_second_is_in_range(src_p->spark_missed_last_second) &&
+        platform_spark_ignition_spark_rpm_is_in_range(src_p->spark_rpm) &&
+        platform_spark_ignition_spark_missed_total_is_in_range(src_p->spark_missed_total) &&
+        platform_spark_ignition_spark_interval_cv_is_in_range(src_p->spark_interval_cv)) {
+        result = platform_spark_ignition_pack(dst_p, src_p, size);
+    }
+
+    return (result);
+}
+
+bool platform_charging_ripple_ripple_state_is_defined(uint8_t value)
+{
+    return ((value == 0u) || (value == 1u) || (value == 2u) || (value == 3u));
+}
+
+int platform_charging_ripple_pack_checked(
+    uint8_t *dst_p,
+    const struct platform_charging_ripple_t *src_p,
+    size_t size)
+{
+    int result = (-EINVAL);
+
+    if ((dst_p != NULL) &&
+        (src_p != NULL) &&
+        platform_charging_ripple_ripple_state_is_in_range(src_p->ripple_state) &&
+        platform_charging_ripple_ripple_state_is_defined(src_p->ripple_state) &&
+        platform_charging_ripple_ripple_peak_to_peak_is_in_range(src_p->ripple_peak_to_peak) &&
+        platform_charging_ripple_ripple_freq_is_in_range(src_p->ripple_freq) &&
+        platform_charging_ripple_ripple_mean_voltage_is_in_range(src_p->ripple_mean_voltage)) {
+        result = platform_charging_ripple_pack(dst_p, src_p, size);
     }
 
     return (result);
@@ -3556,6 +4812,426 @@ int platform_shutdown_ack_shutdown_ack_id_encode_checked(float value, uint8_t *r
     return (result);
 }
 
+int platform_vibration_engine_vib_eng_state_encode_checked(float value, uint8_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_vib_eng_state_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_vib_eng_state_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_vib_eng_rms_x_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_vib_eng_rms_x_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_vib_eng_rms_x_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_vib_eng_rms_y_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_vib_eng_rms_y_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_vib_eng_rms_y_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_vib_eng_rms_z_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_vib_eng_rms_z_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_vib_eng_rms_z_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_vib_eng_peak_freq_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_vib_eng_peak_freq_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_vib_eng_peak_freq_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_vib_eng_peak_amp_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_vib_eng_peak_amp_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_vib_eng_peak_amp_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_vib_eng_crest_encode_checked(float value, uint8_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_vib_eng_crest_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_vib_eng_crest_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_swingarm_vib_arm_state_encode_checked(float value, uint8_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_swingarm_vib_arm_state_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_swingarm_vib_arm_state_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_swingarm_vib_arm_rms_x_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_swingarm_vib_arm_rms_x_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_swingarm_vib_arm_rms_x_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_swingarm_vib_arm_rms_y_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_swingarm_vib_arm_rms_y_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_swingarm_vib_arm_rms_y_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_swingarm_vib_arm_rms_z_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_swingarm_vib_arm_rms_z_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_swingarm_vib_arm_rms_z_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_swingarm_vib_arm_peak_freq_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_swingarm_vib_arm_peak_freq_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_swingarm_vib_arm_peak_freq_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_swingarm_vib_arm_peak_amp_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_swingarm_vib_arm_peak_amp_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_swingarm_vib_arm_peak_amp_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_swingarm_vib_arm_crest_encode_checked(float value, uint8_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_swingarm_vib_arm_crest_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_swingarm_vib_arm_crest_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_orders_vib_ord_state_encode_checked(float value, uint8_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_orders_vib_ord_state_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_orders_vib_ord_state_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_orders_vib_ord_half_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_orders_vib_ord_half_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_orders_vib_ord_half_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_orders_vib_ord_first_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_orders_vib_ord_first_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_orders_vib_ord_first_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_orders_vib_ord_second_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_orders_vib_ord_second_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_orders_vib_ord_second_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_orders_vib_band_low_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_orders_vib_band_low_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_orders_vib_band_low_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_orders_vib_band_mid_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_orders_vib_band_mid_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_orders_vib_band_mid_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_orders_vib_band_high_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_vibration_engine_orders_vib_band_high_is_in_phys_range(value)) {
+        *raw_p = platform_vibration_engine_orders_vib_band_high_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_spark_ignition_spark_state_encode_checked(float value, uint8_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_spark_ignition_spark_state_is_in_phys_range(value)) {
+        *raw_p = platform_spark_ignition_spark_state_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_spark_ignition_spark_missed_last_second_encode_checked(float value, uint8_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_spark_ignition_spark_missed_last_second_is_in_phys_range(value)) {
+        *raw_p = platform_spark_ignition_spark_missed_last_second_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_spark_ignition_spark_rpm_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_spark_ignition_spark_rpm_is_in_phys_range(value)) {
+        *raw_p = platform_spark_ignition_spark_rpm_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_spark_ignition_spark_missed_total_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_spark_ignition_spark_missed_total_is_in_phys_range(value)) {
+        *raw_p = platform_spark_ignition_spark_missed_total_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_spark_ignition_spark_interval_cv_encode_checked(float value, uint8_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_spark_ignition_spark_interval_cv_is_in_phys_range(value)) {
+        *raw_p = platform_spark_ignition_spark_interval_cv_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_charging_ripple_ripple_state_encode_checked(float value, uint8_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_charging_ripple_ripple_state_is_in_phys_range(value)) {
+        *raw_p = platform_charging_ripple_ripple_state_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_charging_ripple_ripple_peak_to_peak_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_charging_ripple_ripple_peak_to_peak_is_in_phys_range(value)) {
+        *raw_p = platform_charging_ripple_ripple_peak_to_peak_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_charging_ripple_ripple_freq_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_charging_ripple_ripple_freq_is_in_phys_range(value)) {
+        *raw_p = platform_charging_ripple_ripple_freq_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
+int platform_charging_ripple_ripple_mean_voltage_encode_checked(float value, uint16_t *raw_p)
+{
+    int result = (-EINVAL);
+
+    if ((raw_p != NULL) && (value >= -3.4028234e+38f) &&
+        (value <= 3.4028234e+38f) &&
+        platform_charging_ripple_ripple_mean_voltage_is_in_phys_range(value)) {
+        *raw_p = platform_charging_ripple_ripple_mean_voltage_encode(value);
+        result = 0;
+    }
+
+    return (result);
+}
+
 int platform_ekf_lean_unpack_checked(
     struct platform_ekf_lean_t *dst_p,
     const uint8_t *src_p,
@@ -3851,6 +5527,136 @@ int platform_shutdown_ack_unpack_checked(
         result = platform_shutdown_ack_unpack(&tmp, src_p, size);
         if (!(platform_shutdown_ack_shutdown_ack_state_is_in_range(tmp.shutdown_ack_state) &&
             platform_shutdown_ack_shutdown_ack_id_is_in_range(tmp.shutdown_ack_id))) {
+            result = (-EINVAL);
+        }
+        if (result == 0) {
+            *dst_p = tmp;
+        }
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_unpack_checked(
+    struct platform_vibration_engine_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    int result = (-EINVAL);
+    struct platform_vibration_engine_t tmp = {0};
+
+    if ((dst_p != NULL) && (src_p != NULL) && (size == PLATFORM_VIBRATION_ENGINE_LENGTH)) {
+        result = platform_vibration_engine_unpack(&tmp, src_p, size);
+        if (!(platform_vibration_engine_vib_eng_state_is_in_range(tmp.vib_eng_state) &&
+            platform_vibration_engine_vib_eng_rms_x_is_in_range(tmp.vib_eng_rms_x) &&
+            platform_vibration_engine_vib_eng_rms_y_is_in_range(tmp.vib_eng_rms_y) &&
+            platform_vibration_engine_vib_eng_rms_z_is_in_range(tmp.vib_eng_rms_z) &&
+            platform_vibration_engine_vib_eng_peak_freq_is_in_range(tmp.vib_eng_peak_freq) &&
+            platform_vibration_engine_vib_eng_peak_amp_is_in_range(tmp.vib_eng_peak_amp) &&
+            platform_vibration_engine_vib_eng_crest_is_in_range(tmp.vib_eng_crest))) {
+            result = (-EINVAL);
+        }
+        if (result == 0) {
+            *dst_p = tmp;
+        }
+    }
+
+    return (result);
+}
+
+int platform_vibration_swingarm_unpack_checked(
+    struct platform_vibration_swingarm_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    int result = (-EINVAL);
+    struct platform_vibration_swingarm_t tmp = {0};
+
+    if ((dst_p != NULL) && (src_p != NULL) && (size == PLATFORM_VIBRATION_SWINGARM_LENGTH)) {
+        result = platform_vibration_swingarm_unpack(&tmp, src_p, size);
+        if (!(platform_vibration_swingarm_vib_arm_state_is_in_range(tmp.vib_arm_state) &&
+            platform_vibration_swingarm_vib_arm_rms_x_is_in_range(tmp.vib_arm_rms_x) &&
+            platform_vibration_swingarm_vib_arm_rms_y_is_in_range(tmp.vib_arm_rms_y) &&
+            platform_vibration_swingarm_vib_arm_rms_z_is_in_range(tmp.vib_arm_rms_z) &&
+            platform_vibration_swingarm_vib_arm_peak_freq_is_in_range(tmp.vib_arm_peak_freq) &&
+            platform_vibration_swingarm_vib_arm_peak_amp_is_in_range(tmp.vib_arm_peak_amp) &&
+            platform_vibration_swingarm_vib_arm_crest_is_in_range(tmp.vib_arm_crest))) {
+            result = (-EINVAL);
+        }
+        if (result == 0) {
+            *dst_p = tmp;
+        }
+    }
+
+    return (result);
+}
+
+int platform_vibration_engine_orders_unpack_checked(
+    struct platform_vibration_engine_orders_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    int result = (-EINVAL);
+    struct platform_vibration_engine_orders_t tmp = {0};
+
+    if ((dst_p != NULL) && (src_p != NULL) && (size == PLATFORM_VIBRATION_ENGINE_ORDERS_LENGTH)) {
+        result = platform_vibration_engine_orders_unpack(&tmp, src_p, size);
+        if (!(platform_vibration_engine_orders_vib_ord_state_is_in_range(tmp.vib_ord_state) &&
+            platform_vibration_engine_orders_vib_ord_half_is_in_range(tmp.vib_ord_half) &&
+            platform_vibration_engine_orders_vib_ord_first_is_in_range(tmp.vib_ord_first) &&
+            platform_vibration_engine_orders_vib_ord_second_is_in_range(tmp.vib_ord_second) &&
+            platform_vibration_engine_orders_vib_band_low_is_in_range(tmp.vib_band_low) &&
+            platform_vibration_engine_orders_vib_band_mid_is_in_range(tmp.vib_band_mid) &&
+            platform_vibration_engine_orders_vib_band_high_is_in_range(tmp.vib_band_high))) {
+            result = (-EINVAL);
+        }
+        if (result == 0) {
+            *dst_p = tmp;
+        }
+    }
+
+    return (result);
+}
+
+int platform_spark_ignition_unpack_checked(
+    struct platform_spark_ignition_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    int result = (-EINVAL);
+    struct platform_spark_ignition_t tmp = {0};
+
+    if ((dst_p != NULL) && (src_p != NULL) && (size == PLATFORM_SPARK_IGNITION_LENGTH)) {
+        result = platform_spark_ignition_unpack(&tmp, src_p, size);
+        if (!(platform_spark_ignition_spark_state_is_in_range(tmp.spark_state) &&
+            platform_spark_ignition_spark_missed_last_second_is_in_range(tmp.spark_missed_last_second) &&
+            platform_spark_ignition_spark_rpm_is_in_range(tmp.spark_rpm) &&
+            platform_spark_ignition_spark_missed_total_is_in_range(tmp.spark_missed_total) &&
+            platform_spark_ignition_spark_interval_cv_is_in_range(tmp.spark_interval_cv))) {
+            result = (-EINVAL);
+        }
+        if (result == 0) {
+            *dst_p = tmp;
+        }
+    }
+
+    return (result);
+}
+
+int platform_charging_ripple_unpack_checked(
+    struct platform_charging_ripple_t *dst_p,
+    const uint8_t *src_p,
+    size_t size)
+{
+    int result = (-EINVAL);
+    struct platform_charging_ripple_t tmp = {0};
+
+    if ((dst_p != NULL) && (src_p != NULL) && (size == PLATFORM_CHARGING_RIPPLE_LENGTH)) {
+        result = platform_charging_ripple_unpack(&tmp, src_p, size);
+        if (!(platform_charging_ripple_ripple_state_is_in_range(tmp.ripple_state) &&
+            platform_charging_ripple_ripple_peak_to_peak_is_in_range(tmp.ripple_peak_to_peak) &&
+            platform_charging_ripple_ripple_freq_is_in_range(tmp.ripple_freq) &&
+            platform_charging_ripple_ripple_mean_voltage_is_in_range(tmp.ripple_mean_voltage))) {
             result = (-EINVAL);
         }
         if (result == 0) {
