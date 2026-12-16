@@ -70,6 +70,16 @@ SHUTDOWN_REQUEST_FRAME_ID = 0x121
 SHUTDOWN_REQUEST_CYCLE_TIME_MS = 100
 SHUTDOWN_ACK_FRAME_ID = 0x122
 SHUTDOWN_ACK_CYCLE_TIME_MS = 100
+VIBRATION_ENGINE_FRAME_ID = 0x400
+VIBRATION_ENGINE_CYCLE_TIME_MS = 100
+VIBRATION_SWINGARM_FRAME_ID = 0x401
+VIBRATION_SWINGARM_CYCLE_TIME_MS = 100
+VIBRATION_ENGINE_ORDERS_FRAME_ID = 0x402
+VIBRATION_ENGINE_ORDERS_CYCLE_TIME_MS = 100
+SPARK_IGNITION_FRAME_ID = 0x403
+SPARK_IGNITION_CYCLE_TIME_MS = 100
+CHARGING_RIPPLE_FRAME_ID = 0x404
+CHARGING_RIPPLE_CYCLE_TIME_MS = 1000
 
 MESSAGES = {
     "EkfLean": {"frame_id": 0x020, "length": 8, "cycle_time_ms": 20, "sender": "RT_CORE", "e2e_data_id": 0x1020},
@@ -84,6 +94,11 @@ MESSAGES = {
     "SafetyRequest": {"frame_id": 0x120, "length": 8, "cycle_time_ms": 100, "sender": "RT_CORE", "e2e_data_id": 0x1120},
     "ShutdownRequest": {"frame_id": 0x121, "length": 8, "cycle_time_ms": 100, "sender": "RT_CORE", "e2e_data_id": None},
     "ShutdownAck": {"frame_id": 0x122, "length": 8, "cycle_time_ms": 100, "sender": "LINUX", "e2e_data_id": None},
+    "VibrationEngine": {"frame_id": 0x400, "length": 8, "cycle_time_ms": 100, "sender": "RT_CORE", "e2e_data_id": None},
+    "VibrationSwingarm": {"frame_id": 0x401, "length": 8, "cycle_time_ms": 100, "sender": "RT_CORE", "e2e_data_id": None},
+    "VibrationEngineOrders": {"frame_id": 0x402, "length": 8, "cycle_time_ms": 100, "sender": "RT_CORE", "e2e_data_id": None},
+    "SparkIgnition": {"frame_id": 0x403, "length": 8, "cycle_time_ms": 100, "sender": "RT_CORE", "e2e_data_id": None},
+    "ChargingRipple": {"frame_id": 0x404, "length": 8, "cycle_time_ms": 1000, "sender": "RT_CORE", "e2e_data_id": None},
 }
 
 # message name -> signals in DBC (start-bit) order; keyed by name like MESSAGES
@@ -176,5 +191,45 @@ SIGNALS: dict[str, tuple[Signal, ...]] = {
     "ShutdownAck": (
         Signal('SHUTDOWN_ACK_STATE', 0, 2, 'little_endian', False, 1, 0, 0, 3, '', ('RT_CORE',), {0: 'NONE', 1: 'HALTING', 2: 'READY_TO_CUT', 3: 'RESERVED'}, False, None, None),
         Signal('SHUTDOWN_ACK_ID', 8, 4, 'little_endian', False, 1, 0, 0, 15, '', ('RT_CORE',), None, False, None, None),
+    ),
+    "VibrationEngine": (
+        Signal('VIB_ENG_STATE', 0, 2, 'little_endian', False, 1, 0, 0, 3, '', ('LINUX',), {0: 'UNAVAILABLE', 1: 'VALID', 2: 'SATURATED', 3: 'FAULT'}, False, None, None),
+        Signal('VIB_ENG_RMS_X', 2, 11, 'little_endian', False, 0.01, 0, 0, 20.47, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_ENG_RMS_Y', 13, 11, 'little_endian', False, 0.01, 0, 0, 20.47, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_ENG_RMS_Z', 24, 11, 'little_endian', False, 0.01, 0, 0, 20.47, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_ENG_PEAK_FREQ', 35, 10, 'little_endian', False, 1, 0, 0, 1023, 'Hz', ('LINUX',), None, False, None, None),
+        Signal('VIB_ENG_PEAK_AMP', 45, 10, 'little_endian', False, 0.01, 0, 0, 10.23, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_ENG_CREST', 56, 8, 'little_endian', False, 0.1, 0, 0, 25.5, '', ('LINUX',), None, False, None, None),
+    ),
+    "VibrationSwingarm": (
+        Signal('VIB_ARM_STATE', 0, 2, 'little_endian', False, 1, 0, 0, 3, '', ('LINUX',), {0: 'UNAVAILABLE', 1: 'VALID', 2: 'SATURATED', 3: 'FAULT'}, False, None, None),
+        Signal('VIB_ARM_RMS_X', 2, 11, 'little_endian', False, 0.01, 0, 0, 20.47, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_ARM_RMS_Y', 13, 11, 'little_endian', False, 0.01, 0, 0, 20.47, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_ARM_RMS_Z', 24, 11, 'little_endian', False, 0.01, 0, 0, 20.47, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_ARM_PEAK_FREQ', 35, 10, 'little_endian', False, 1, 0, 0, 1023, 'Hz', ('LINUX',), None, False, None, None),
+        Signal('VIB_ARM_PEAK_AMP', 45, 10, 'little_endian', False, 0.01, 0, 0, 10.23, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_ARM_CREST', 56, 8, 'little_endian', False, 0.1, 0, 0, 25.5, '', ('LINUX',), None, False, None, None),
+    ),
+    "VibrationEngineOrders": (
+        Signal('VIB_ORD_STATE', 0, 2, 'little_endian', False, 1, 0, 0, 3, '', ('LINUX',), {0: 'UNAVAILABLE', 1: 'VALID', 2: 'NO_RPM', 3: 'FAULT'}, False, None, None),
+        Signal('VIB_ORD_HALF', 2, 10, 'little_endian', False, 0.01, 0, 0, 10.23, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_ORD_FIRST', 12, 10, 'little_endian', False, 0.01, 0, 0, 10.23, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_ORD_SECOND', 22, 10, 'little_endian', False, 0.01, 0, 0, 10.23, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_BAND_LOW', 32, 10, 'little_endian', False, 0.01, 0, 0, 10.23, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_BAND_MID', 42, 10, 'little_endian', False, 0.01, 0, 0, 10.23, 'g', ('LINUX',), None, False, None, None),
+        Signal('VIB_BAND_HIGH', 52, 10, 'little_endian', False, 0.01, 0, 0, 10.23, 'g', ('LINUX',), None, False, None, None),
+    ),
+    "SparkIgnition": (
+        Signal('SPARK_STATE', 0, 2, 'little_endian', False, 1, 0, 0, 3, '', ('LINUX',), {0: 'UNAVAILABLE', 1: 'VALID', 2: 'STOPPED', 3: 'FAULT'}, False, None, None),
+        Signal('SPARK_MISSED_LAST_SECOND', 8, 8, 'little_endian', False, 1, 0, 0, 255, '', ('LINUX',), None, False, None, None),
+        Signal('SPARK_RPM', 16, 16, 'little_endian', False, 0.25, 0, 0, 16383.75, 'rpm', ('LINUX',), None, False, None, None),
+        Signal('SPARK_MISSED_TOTAL', 32, 16, 'little_endian', False, 1, 0, 0, 65535, '', ('LINUX',), None, False, None, None),
+        Signal('SPARK_INTERVAL_CV', 48, 8, 'little_endian', False, 0.1, 0, 0, 25.5, '%', ('LINUX',), None, False, None, None),
+    ),
+    "ChargingRipple": (
+        Signal('RIPPLE_STATE', 0, 2, 'little_endian', False, 1, 0, 0, 3, '', ('LINUX',), {0: 'UNAVAILABLE', 1: 'VALID', 2: 'NOT_CHARGING', 3: 'FAULT'}, False, None, None),
+        Signal('RIPPLE_PEAK_TO_PEAK', 2, 12, 'little_endian', False, 0.002, 0, 0, 8.19, 'V', ('LINUX',), None, False, None, None),
+        Signal('RIPPLE_FREQ', 16, 14, 'little_endian', False, 1, 0, 0, 16383, 'Hz', ('LINUX',), None, False, None, None),
+        Signal('RIPPLE_MEAN_VOLTAGE', 32, 16, 'little_endian', False, 0.001, 0, 0, 65.535, 'V', ('LINUX',), None, False, None, None),
     ),
 }
