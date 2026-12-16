@@ -39,30 +39,30 @@ Read one entry with `Read docs/DECISIONS.md` using the line number as `offset`.
 | D-153 | 2026-12-05 | Phone app updates come from our own vehicle-server; one fixed signing key; the dark cockpit theme is the default | 1265 |
 | D-154 | 2026-12-13 | rt-core ride log: self-contained 4 KB blocks, one preallocated file per session, the writer in the lowest-priority task | 1272 |
 | D-155 | 2026-12-13 | rt-core counts every unplanned reset; three in a row keep the vehicle tester off, one leaves out the QM tasks | 1281 |
+| D-156 | 2026-12-16 | Vibration, spark and charging-ripple features are computed on the H743 and only features go on the platform bus; resolves Q-025 except the… | 1288 |
+| D-157 | 2026-12-16 | BLE pairing: LESC Just Works inside a physical pairing window now, numeric comparison once a bike display exists; resolves Q-041 | 1296 |
 
 ## Open questions
 
 | ID | Question | When | Line |
 |---|---|---|---|
-| Q-001 | resolved by D-019; still open: does any passive broadcast traffic exist? | Before starting cl250.dbc (signal-map extraction, vehicle-w… | 1292 |
-| Q-005 | Will archive/tr/bitirme-projesi-kapsam.md be updated per D-001 and re-presented to the advisor? When will the H7 hardwa… | before the advisor meeting | 1296 |
-| Q-008 | Time synchronization: how is GPS PPS/NTP distributed to the MCUs? (2026-11-28: the user leans to the phased proposal of… | Logging system (WP-4) | 1299 |
-| Q-009 | Realism level resolved by D-035 (log replay and live model as separate modes). Still open: the first target test functi… | while setting up the hil-bench host | 1300 |
-| Q-010 | Will suspension potentiometers be added? | Group 11 | 1301 |
-| Q-014 | Provisional answer in D-029 (DEFAULT µ 0.5 + min rule, no default lean, mass 252 kg). Final values after measurement | with the measurement system | 1305 |
-| Q-015 | Provisional answer in D-029 (speed poll 100 ms, 110 ms since D-053, TPS 200 ms, speed age ≤ 400 ms + accel margin; sinc… | with the measurement system | 1306 |
-| Q-022 | Should Layer 1 check the friction circle √(tan²θ + (a_x/g)²) ≤ µ (braking or accelerating in a curve)? a_x source: the… | after the D-042 fallback is validated | 1313 |
-| Q-023 | safety-node fallback details: (1) a continuous cross-check of its own lean estimate against rt-core's (tolerance, react… | f | 1314 |
-| Q-025 | Engine-vibration features: accelerometer part and rate, the feature set (RMS, crest factor, band energies, FFT peaks),… | before the anomaly work (rt-core safety net + linux-node mo… | 1316 |
-| Q-031 | How do we get clutch, neutral, side stand, gear, brake switches and wheel speeds (none is a J1979 PID)? (a) the Q-001 l… | After the Q-001 capture | 1322 |
-| Q-032 | Helmet HUD (D-073): end-to-end latency budget bike → HUD, which warnings appear on the HUD, push-to-talk location (helm… | after HUD stages H0/H1 | 1323 |
-| Q-034 | Where do the main enclosure (H755 Nucleo, two transceivers, power chain, microSD) and the IMUs go on the CL250? There i… | before the Wave 1 on-bike build | 1325 |
-| Q-035 | When is D-076's position relaxation revisited, and what replaces it? First candidate: position on the user's servers on… | At the first of: a second user or a fleet, hosting the user… | 1326 |
-| Q-036 | A high-rate ADC burst (for example 20–50 kHz for 100 ms every few seconds) for charging-ripple analysis, and raw SD log… | after rt-core runs on the H755 and its CPU/DMA and SD load… | 1327 |
-| Q-041 | BLE pairing and bonding method for the phone ↔ connectivity node link (T28/T29): LESC Just Works, a per-device static p… | before T28 | 1332 |
-| Q-042 | Manufacturer-specific DIDs of the CL250 ECU (2026-11-30, user: "we will try it later"): can the tester discover Honda's… | after G1 capture / the D-059 discovery scan results | 1333 |
-| Q-043 | Engine-block ADXL345 (D-044): the SPI/I2C run to the Main Box may exceed the 30 cm rule (hardware-integration.md §3.4),… | After the run length is measured on the bike (M-sheet) and… | 1334 |
-| Q-046 | Host of the cloud LLM for general questions (D-149 item 4): DeepSeek's own API (servers in China, lowest price), the sa… | Before D-149 item 2 is enabled for anyone but the user | 1337 |
+| Q-001 | resolved by D-019; still open: does any passive broadcast traffic exist? | Before starting cl250.dbc (signal-map extraction, vehicle-w… | 1306 |
+| Q-005 | Will archive/tr/bitirme-projesi-kapsam.md be updated per D-001 and re-presented to the advisor? When will the H7 hardwa… | before the advisor meeting | 1310 |
+| Q-008 | Time synchronization: how is GPS PPS/NTP distributed to the MCUs? (2026-11-28: the user leans to the phased proposal of… | Logging system (WP-4) | 1313 |
+| Q-009 | Realism level resolved by D-035 (log replay and live model as separate modes). Still open: the first target test functi… | while setting up the hil-bench host | 1314 |
+| Q-010 | Will suspension potentiometers be added? | Group 11 | 1315 |
+| Q-014 | Provisional answer in D-029 (DEFAULT µ 0.5 + min rule, no default lean, mass 252 kg). Final values after measurement | with the measurement system | 1319 |
+| Q-015 | Provisional answer in D-029 (speed poll 100 ms, 110 ms since D-053, TPS 200 ms, speed age ≤ 400 ms + accel margin; sinc… | with the measurement system | 1320 |
+| Q-022 | Should Layer 1 check the friction circle √(tan²θ + (a_x/g)²) ≤ µ (braking or accelerating in a curve)? a_x source: the… | after the D-042 fallback is validated | 1327 |
+| Q-023 | safety-node fallback details: (1) a continuous cross-check of its own lean estimate against rt-core's (tolerance, react… | f | 1328 |
+| Q-031 | How do we get clutch, neutral, side stand, gear, brake switches and wheel speeds (none is a J1979 PID)? (a) the Q-001 l… | After the Q-001 capture | 1336 |
+| Q-032 | Helmet HUD (D-073): end-to-end latency budget bike → HUD, which warnings appear on the HUD, push-to-talk location (helm… | after HUD stages H0/H1 | 1337 |
+| Q-034 | Where do the main enclosure (H755 Nucleo, two transceivers, power chain, microSD) and the IMUs go on the CL250? There i… | before the Wave 1 on-bike build | 1339 |
+| Q-035 | When is D-076's position relaxation revisited, and what replaces it? First candidate: position on the user's servers on… | At the first of: a second user or a fleet, hosting the user… | 1340 |
+| Q-036 | A high-rate ADC burst (for example 20–50 kHz for 100 ms every few seconds) for charging-ripple analysis, and raw SD log… | after rt-core runs on the H755 and its CPU/DMA and SD load… | 1341 |
+| Q-042 | Manufacturer-specific DIDs of the CL250 ECU (2026-11-30, user: "we will try it later"): can the tester discover Honda's… | after G1 capture / the D-059 discovery scan results | 1347 |
+| Q-043 | Engine-block ADXL345 (D-044): the SPI/I2C run to the Main Box may exceed the 30 cm rule (hardware-integration.md §3.4),… | After the run length is measured on the bike (M-sheet) and… | 1348 |
+| Q-046 | Host of the cloud LLM for general questions (D-149 item 4): DeepSeek's own API (servers in China, lowest price), the sa… | Before D-149 item 2 is enabled for anyone but the user | 1351 |
 
 ## All decisions
 
@@ -222,7 +222,9 @@ Read one entry with `Read docs/DECISIONS.md` using the line number as `offset`.
 | D-153 | 2026-12-05 | provisional | Phone app updates come from our own vehicle-server; one fixed signing key; the dark cockpit theme is the default | 1265 |
 | D-154 | 2026-12-13 | provisional | rt-core ride log: self-contained 4 KB blocks, one preallocated file per session, the writer in the lowest-priority task | 1272 |
 | D-155 | 2026-12-13 | provisional | rt-core counts every unplanned reset; three in a row keep the vehicle tester off, one leaves out the QM tasks | 1281 |
+| D-156 | 2026-12-16 | provisional | Vibration, spark and charging-ripple features are computed on the H743 and only features go on the platform bus; resolves Q-025 except the… | 1288 |
+| D-157 | 2026-12-16 | provisional | BLE pairing: LESC Just Works inside a physical pairing window now, numeric comparison once a bike display exists; resolves Q-041 | 1296 |
 
 ## Counts
 
-154 decisions, 30 provisional, 5 superseded, 19 open questions. Highest D-155, highest Q-046.
+156 decisions, 32 provisional, 5 superseded, 17 open questions. Highest D-157, highest Q-046.
