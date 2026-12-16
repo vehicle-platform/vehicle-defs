@@ -29,7 +29,7 @@ Held-out differences are 2 questions each way (+2 en, -2 tr): within noise, no n
 
 ## Latency
 
-One embedding call (single question, local llama-server, e5-small Q8) averaged about 9 ms; the cosine against 19 centroids of 384 dims in pure Python is well under 1 ms. Centroid build: about 330 example sentences in batches of 16, once per process.
+One embedding call (single question, local llama-server, e5-small Q8) averaged about 9 ms; the cosine against 18 centroids of 384 dims in pure Python is well under 1 ms. Centroid build: 258 example sentences in batches of 16, once per process.
 
 ## Conclusion
 
