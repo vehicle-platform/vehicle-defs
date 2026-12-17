@@ -33,3 +33,5 @@ fixed question set, so every assistant change has a before/after number (TASKS T
 | 2026-11-29 | T52 router/phraser split (single vs 0.5B router vs 1.5B router, `en`/`tr`, dev + held-out, k = 1) | [2026-11-29-router-split](2026-11-29-router-split/README.md) |
 | 2026-12-04 | T78 eval hardening (frozen held-out set, bootstrap CIs, CI gate; offline path only, live re-measure pending) | [2026-12-04-eval-hardening](2026-12-04-eval-hardening/README.md) |
 | 2026-12-06 | T83 template coverage (comparisons and LLM-chosen fact plans; offline share before/after) | [2026-12-06-template-coverage](2026-12-06-template-coverage/README.md) |
+| 2026-12-16 | T53 embedding intent router, e5-small (offline, dev-tuned, held-out once) | [2026-12-16-t53-embedding-router](2026-12-16-t53-embedding-router.md) |
+| 2026-12-17 | T53 follow-up: embeddinggemma, `symptom` intent, new examples (offline, dev-tuned, held-out once) | [2026-12-17-t53-embedding-router-gemma](2026-12-17-t53-embedding-router-gemma.md) |
