@@ -2,6 +2,19 @@
 
 > Created 2026-12-15 (user: all hardware is on hand; plan the breadboard first, validate on it, solder after). Working checklist, **not a decision**. It turns `hardware-bringup-test-plan.md` (T1-T19, S1-S9) into wiring tables. Pins come from `h743-pin-plan.md` and `g474-pin-plan.md` (PROVISIONAL rows stay PROVISIONAL), connector positions from the workspace file `models/kicad-projects/PIN-MAP.md` and UM1974 Table 21 / UM2505 Table 16. Where this file and a pin plan disagree, the pin plan wins: fix this file. Results go to `docs/test-results/bench-bringup/<date>/` (runbook section 6).
 
+## 0. Layout figures (`img/breadboard/`)
+
+Generated from this file's tables by `img/breadboard/gen_figures.py` (run `python3 docs/img/breadboard/gen_figures.py`; edit the data there when a table here changes). Boards on the left, parts on the breadboard on the right, one coloured channel per net.
+
+| Figure | Stage |
+|---|---|
+| [`bb-01-platform-bus.svg`](img/breadboard/bb-01-platform-bus.svg) | 5.1 platform bus H743 ↔ G474 (S3) |
+| [`bb-02-h743-i2c-spi.svg`](img/breadboard/bb-02-h743-i2c-spi.svg) | 5.2 H743 I2C1 + SPI1 sensors (T1-T7, T10) |
+| [`bb-03-h743-io-analog-sd.svg`](img/breadboard/bb-03-h743-io-analog-sd.svg) | 5.2 H743 UART, inputs, analog, microSD (T8, T9, T11, T12, T14, T18) |
+| [`bb-04-g474-safety-io.svg`](img/breadboard/bb-04-g474-safety-io.svg) | 5.3 G474 sensors and outputs (T2, T15, T16) |
+| [`bb-05-battery-sense-power-chain.svg`](img/breadboard/bb-05-battery-sense-power-chain.svg) | 6 battery / KL15 sensing, 7 power chain (B1) |
+| [`bb-06-battery-connection.svg`](img/breadboard/bb-06-battery-connection.svg) | 8 the battery: desk, then the bike |
+
 ## 1. Rules
 
 1. **The breadboard never sees a battery.** A motorcycle battery delivers hundreds of amperes into a short; breadboard contacts carry about 1 A. Every breadboard stage runs from USB or from a current-limited bench supply. The battery comes last (section 8), after the power chain is soldered and has passed gate B1.
