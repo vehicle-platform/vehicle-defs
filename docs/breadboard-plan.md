@@ -45,7 +45,7 @@ Generated from this file's tables by `img/breadboard/gen_figures.py` (run `pytho
 | microSD breakout **without** a level shifter (plain socket) + card | T18 | 1 | |
 | 100 k + 22 k + 10 nF + 3.3 V clamp (×2: `V_BAT_SENSE`, `KL15_SENSE`) | section 6 | 2 sets | |
 | Current-limited bench supply 0-16 V (or a 12 V 1-2 A adapter + 0.5 A fuse, section 7) | sections 6-8 | 1 | |
-| Power chain: 2 A blade fuse + waterproof holder, 1N5822 (or SS36/SB360), SMBJ30CA, L1 (≥ 3 A), 470 µF/50 V + 100 nF, buck HW-788 or LM2596HVS (input ≥ 53 V), screw terminals | section 7 | 1 set | |
+| Power chain: 2 A blade fuse + waterproof holder, 1N5822 (or SS36/SB360), SMBJ30CA, L1 (≥ 3 A), 470 µF/63 V (load dump, schematic S1) + 100 nF, buck HW-788 or LM2596HVS (input ≥ 53 V), screw terminals | section 7 | 1 set | |
 | MCP2515/TJA1050 module + level shifting for SO/INT (Pi) | S6 | 1 | |
 
 Anything missing: skip its row, note it, keep the order.
@@ -174,7 +174,7 @@ The 12 V chain is **not** built on the breadboard: the 1N5822 leads are too thic
 ```
  +12V in ─ F1 2 A ─ 1N5822 (or SS36) ─┬─ L1 ─┬─ buck in (HW-788 / LM2596HVS) ─ +5V out
                                       │      │
-                             SMBJ30CA to GND  470 µF/50 V ∥ 100 nF to GND
+                             SMBJ30CA to GND  470 µF/63 V ∥ 100 nF to GND
  GND in ────────────────────────────────────────── buck GND ─ star point
 ```
 
