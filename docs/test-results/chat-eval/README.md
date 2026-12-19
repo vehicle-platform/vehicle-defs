@@ -35,3 +35,4 @@ fixed question set, so every assistant change has a before/after number (TASKS T
 | 2026-12-06 | T83 template coverage (comparisons and LLM-chosen fact plans; offline share before/after) | [2026-12-06-template-coverage](2026-12-06-template-coverage/README.md) |
 | 2026-12-16 | T53 embedding intent router, e5-small (offline, dev-tuned, held-out once) | [2026-12-16-t53-embedding-router](2026-12-16-t53-embedding-router.md) |
 | 2026-12-17 | T53 follow-up: embeddinggemma, `symptom` intent, new examples (offline, dev-tuned, held-out once) | [2026-12-17-t53-embedding-router-gemma](2026-12-17-t53-embedding-router-gemma.md) |
+| 2026-12-19 | T53 regressions: tr guard wording, `ride_on` route (offline, dev-tuned, held-out once) | [2026-12-19-t53-regressions](2026-12-19-t53-regressions.md) |
