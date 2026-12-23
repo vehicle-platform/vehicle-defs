@@ -10,6 +10,7 @@ Single source of truth for signals in [vehicle-platform](https://github.com/vehi
 | `vss/overlay.vspec` | COVESA VSS 6.0 overlay + `dbc2vss` mappings for kuksa-can-provider |
 | `uds/dids.yaml` | UDS servers of our platform nodes: addressing, timing, services, DIDs, DTCs (RT_CORE so far, D-040) |
 | `uds/iso14229.yaml` | Generic ISO 14229-1 codes, generated as `uds_iso14229.h` (D-040) |
+| `log/ride_log.yaml` | Layout of the rt-core ride log on the microSD card; consumed by rt-core and vehicle-server through generated code (D-154, [`log/README.md`](log/README.md)) |
 | `ble/ble_schema.json` | BLE packet schema of vehicle-connectivity-node: telemetry versions 2/3/4, IMU block, GATT UUIDs; consumed by conn, vehicle-mobile and vehicle-server through generated code (D-061, [`ble/README.md`](ble/README.md)) |
 | `privacy/position_rule.yaml` | The position rule (D-076, invariant 7): token lists that mark a name as GPS position; generated into `vehicle_defs.position`; golden vectors in `privacy/position_vectors.json` that every consumer tests against (T22) |
 | `limits/platform_limits.yaml` | Layer 1 thresholds `k_yellow`/`k_red` (D-041), µ/mass fallback values, rt-core's speed-age rules, and a per-node `scope` (provisional, D-029, D-048) |

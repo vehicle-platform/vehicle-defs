@@ -18,6 +18,7 @@ from . import (
     gen_catalog_all,
     gen_position,
     gen_python,
+    gen_ride_log,
     gen_uds,
     gen_vss,
     ride_records,
@@ -81,6 +82,7 @@ def run_checks(with_vss: bool = True) -> list[str]:
                 iso,
                 load_yaml(config.VEHICLE_YAML),
             )
+    errors += gen_ride_log.check_ride_log(load_yaml(config.RIDE_LOG_YAML))
     errors += gen_catalog.check_catalog(
         load_yaml(config.OBD_CATALOG_YAML), load_yaml(config.VEHICLE_YAML)
     )
@@ -137,6 +139,9 @@ def render_all(with_vss: bool = True) -> dict[Path, str]:
             )
         for name, text in parts.items():
             files[out / name] = text
+    ride_log = load_yaml(config.RIDE_LOG_YAML)
+    for name, text in gen_ride_log.generate_c(ride_log).items():  # only rt-core writes the log
+        files[Path("c") / "rt_core" / name] = text
     ble = gen_ble.load_schema()
     for name, text in gen_ble.generate_c(ble).items():
         files[Path("c") / "conn" / name] = text
@@ -161,6 +166,7 @@ def render_all(with_vss: bool = True) -> dict[Path, str]:
     files[py / "uds.py"] = gen_uds.generate_uds_py(iso, dids, vehicle)
     files[py / "position.py"] = gen_position.generate_python(gen_position.load_rule())
     files[py / "ble.py"] = gen_ble.generate_python(ble)
+    files[py / "ride_log.py"] = gen_ride_log.generate_python(ride_log, derived, vehicle)
     files[py / "vehicle_catalog.py"] = gen_catalog.generate_python(cand, vehicle, iso)
     files[py / "faults.py"] = faults.generate_python(
         load_yaml(config.FAULT_CATALOG_YAML),

@@ -1,0 +1,86 @@
+# On-card layout of the rt-core ride log, version 1 (D-045, D-154, PROVISIONAL).
+#
+# Single source for the writer (vehicle-rt-core, gen/c/rt_core/ride_log_format.h) and the readers
+# (vehicle-server, gen/python/vehicle_defs/ride_log.py). Moved here from rt-core
+# src/services/log_format.h with the first reader outside rt-core. Rules: log/README.md.
+#
+# All integers are little-endian, floats IEEE 754 binary32, times the rt-core timebase in ms
+# (u32, wraps after 49.7 days). Offsets in bytes.
+
+magic: RLG1            # also the version: a layout change that old readers cannot skip gets a new one
+block_bytes: 4096      # every block is decodable on its own
+crc_offset: 4092       # CRC-32/ISO-HDLC (zip, zlib) of the bytes before it, u32
+
+header_bytes: 32
+header:                # block header; the bytes that no field covers are zero
+  - {name: magic, offset: 0, type: u32}
+  - {name: header_len, offset: 4, type: u16}
+  - {name: used, offset: 6, type: u16}        # bytes of records behind the header
+  - {name: session, offset: 8, type: u32}
+  - {name: seq, offset: 12, type: u32}        # block sequence in the session, from 0
+  - {name: first_ms, offset: 16, type: u32}   # block start time
+  - {name: dropped, offset: 20, type: u32}    # records dropped since boot
+  - {name: table_id, offset: 24, type: u32}   # derived count << 16 | DID count of the firmware's defs
+  - {name: flags, offset: 28, type: u8}
+flags:
+  last: 0x01           # last block of a session that was closed
+
+record_header_bytes: 6 # type u8, payload length u8, time stamp u32
+record_payload_max: 32
+
+# Record types. 0 is padding (end of the records). A reader skips an unknown type by its length, so
+# a new type needs no new magic; an existing payload never changes.
+records:
+  meta:    {type: 1, text: true}   # firmware version, ASCII, no terminator; gives the defs pin
+  did:                             # one sample of the vehicle tester
+    type: 2
+    fields:
+      - {name: did, type: u16}
+      - {name: state, type: u8, enum: did_state}
+      - {name: value, type: f32}   # physical value
+  derived:                         # a class-A derived signal: a valid value or a status change
+    type: 3
+    fields:
+      - {name: index, type: u16}   # position in the generated derived table (classes A and B)
+      - {name: status, type: u8, enum: derived_status}
+      - {name: flag, type: u8, enum: derived_flag}
+      - {name: value, type: f32}
+  ride:                            # a class-B ride summary
+    type: 4
+    fields:
+      - {name: index, type: u16}
+      - {name: closed, type: u8}   # 0 = the ride is still open, 1 = closed
+      - {name: status, type: u8, enum: derived_status}
+      - {name: flag, type: u8, enum: derived_flag}
+      - {name: value, type: f32}
+  epoch:                           # ride (tester epoch) boundary
+    type: 5
+    fields:
+      - {name: counter, type: u16}
+      - {name: open, type: u8}
+
+# Codes as rt-core writes them. Codes are never reused.
+enums:
+  did_state: {none: 0, valid: 1, stale: 2}
+  derived_status: {not_computed: 0, no_data: 1, valid: 2, invalid: 3}
+  derived_flag:                    # why a value is invalid; the numbering of the golden vectors
+    none: 0
+    stale_input: 1
+    invalid_input: 2
+    insufficient_samples: 3
+    out_of_range: 4
+    math_error: 5
+    standstill: 6
+    straight_line: 7
+    no_consumption: 8
+    no_power: 9
+    engine_off: 10
+    not_moving: 11
+    no_gear: 12
+    not_applicable: 13
+    no_data: 14
+    starts_warm: 16
+    never_warm: 17
+    no_fan_step: 19
+    no_window: 20
+    poll_too_slow: 21

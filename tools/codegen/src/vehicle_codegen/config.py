@@ -30,6 +30,7 @@ FAULTS_CL250_YAML = REPO_ROOT / "vehicle" / "cl250_faults.yaml"  # D-084 item 2,
 CATALOG_MD = REPO_ROOT / "docs" / "vehicle-data-catalog.md"  # derived `catalog` rows
 OVERLAY_VSPEC = REPO_ROOT / "vss" / "overlay.vspec"
 BLE_SCHEMA = REPO_ROOT / "ble" / "ble_schema.json"
+RIDE_LOG_YAML = REPO_ROOT / "log" / "ride_log.yaml"  # D-154
 GEN_DIR = REPO_ROOT / "gen"
 
 # Node name -> node_id (ARCHITECTURE section 4).
