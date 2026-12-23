@@ -14,6 +14,13 @@ All notable changes to vehicle-defs. Semver (see CLAUDE.md): new message/signal 
 - **DBC `platform.dbc`:** telemetry frames RT_CORE -> LINUX, no E2E: `VibrationEngine` 0x400 and `VibrationSwingarm` 0x401 (state, per-axis RMS, spectral peak frequency and amplitude, crest factor; 100 ms), `VibrationEngineOrders` 0x402 (0.5x/1x/2x engine-order amplitudes, three band RMS values; 100 ms), `SparkIgnition` 0x403 (engine speed from the spark clip, missed pulses in the last second and since boot, interval variation; 100 ms), `ChargingRipple` 0x404 (peak-to-peak, frequency, mean voltage; 1 s, UNAVAILABLE until Q-036). Raw 0 of every state is UNAVAILABLE.
 - Generated C for rt_core and hil_sim and the Python constants are regenerated; safety and conn output unchanged. Consumer: rt-core (T88) when it pins the new tag.
 
+**MINOR (additive; D-154, PROVISIONAL).** The layout of the rt-core ride log moves here from rt-core `src/services/log_format.h`, because vehicle-server becomes its second reader. The bytes on the card do not change.
+
+- **`log/ride_log.yaml`** (rules: `log/README.md`): block header, record types and the state, status and flag codes.
+- **C (rt_core only):** `ride_log_format.h`, macros with the names rt-core already uses.
+- **Python:** `vehicle_defs.ride_log`: `read_log()`, `TABLE_ID`, `DERIVED_NAMES`.
+- Consumers: vehicle-server (converter) and rt-core (drop its own header) when they pin the new tag.
+
 ## [0.36.0] — 2026-12-04
 
 **MINOR (additive metadata; the phone Signals screen shows every signal).** One category taxonomy for all signals and the sensors and derived catalog in Dart. No CAN frame, DID, BLE layout, `tester_policy` or C output change. Do not tag without the user (release-tags-by-user).

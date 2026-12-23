@@ -7,4 +7,5 @@
 # vehicle_derived (derived signal definitions, D-070),
 # faults (fault catalog and CL250 applicability, D-084),
 # alert_rules (in-ride alert rules and gates, D-129),
-# position (the D-076 position rule: is_position_key, redact; T22).
+# position (the D-076 position rule: is_position_key, redact; T22),
+# ride_log (reader of the rt-core ride log, D-154).
