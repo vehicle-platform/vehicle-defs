@@ -14,6 +14,8 @@ All notable changes to vehicle-defs. Semver (see CLAUDE.md): new message/signal 
 - **DBC `platform.dbc`:** telemetry frames RT_CORE -> LINUX, no E2E: `VibrationEngine` 0x400 and `VibrationSwingarm` 0x401 (state, per-axis RMS, spectral peak frequency and amplitude, crest factor; 100 ms), `VibrationEngineOrders` 0x402 (0.5x/1x/2x engine-order amplitudes, three band RMS values; 100 ms), `SparkIgnition` 0x403 (engine speed from the spark clip, missed pulses in the last second and since boot, interval variation; 100 ms), `ChargingRipple` 0x404 (peak-to-peak, frequency, mean voltage; 1 s, UNAVAILABLE until Q-036). Raw 0 of every state is UNAVAILABLE.
 - Generated C for rt_core and hil_sim and the Python constants are regenerated; safety and conn output unchanged. Consumer: rt-core (T88) when it pins the new tag.
 
+**PATCH (complaint phrases only).** Four fault entries get one more English and Turkish rider phrase each: BAT-002, LUB-001, CLU-001 and BRK-003 (no crank, oil leak, clutch slip, brakes that do not hold). No signal, ID, layout, severity or `displayable` change.
+
 ## [0.36.0] — 2026-12-04
 
 **MINOR (additive metadata; the phone Signals screen shows every signal).** One category taxonomy for all signals and the sensors and derived catalog in Dart. No CAN frame, DID, BLE layout, `tester_policy` or C output change. Do not tag without the user (release-tags-by-user).

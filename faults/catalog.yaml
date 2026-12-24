@@ -160,7 +160,7 @@ entries:
   - id: BAT-002
     # an absent starter current needs the planned battery-current sensor (ACS758, Wave 2)
     subsystem: battery_starting
-    complaints: ["clicking sound when starting", "click but no crank", "starter does not turn"]
+    complaints: ["clicking sound when starting", "click but no crank", "starter does not turn", "starter does nothing"]
     root_cause: Starter relay contacts worn or relay coil starved (click, no crank)
     symptoms:
       - signal: did.ENGINE_SPEED
@@ -593,7 +593,7 @@ entries:
 
   - id: LUB-001
     subsystem: lubrication
-    complaints: ["oil light on", "oil level low", "oil warning light flickers"]
+    complaints: ["oil light on", "oil level low", "oil warning light flickers", "engine leaks oil"]
     root_cause: Low engine oil level (consumption or leak)
     symptoms:
       - {signal: derived.coolant_rate, direction: up, condition: "warm_idle, faster heating from extra friction (inference, weak indicator)"}
@@ -661,7 +661,7 @@ entries:
 
   - id: CLU-001
     subsystem: clutch_gearbox
-    complaints: ["clutch slipping", "revs rise but the bike does not accelerate", "burning smell from the clutch"]
+    complaints: ["clutch slipping", "revs rise but the bike does not accelerate", "burning smell from the clutch", "clutch slips under load"]
     root_cause: Clutch slip from worn friction plates, fatigued springs or wrong oil (friction modifiers)
     symptoms:
       - {signal: derived.clutch_slip_ratio, direction: up, condition: ratio rises under high throttle in higher gears while clutch lever is released (inference from Haynes symptom text)}
@@ -870,7 +870,7 @@ entries:
 
   - id: BRK-003
     subsystem: brakes_abs
-    complaints: ["spongy brake lever", "brake lever goes to the bar", "weak brakes"]
+    complaints: ["spongy brake lever", "brake lever goes to the bar", "weak brakes", "brakes do not hold"]
     root_cause: Air in the brake lines (after service or leak) giving soft lever and weaker braking
     symptoms:
       - {signal: derived.vehicle_accel, direction: down, condition: deceleration lower for the same lever travel (inference)}
